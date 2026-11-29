@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 49,
-    "uniques": 28,
+    "pv": 51,
+    "uniques": 30,
     "median_time_sec": 3,
-    "completion_rate": 0.036,
+    "completion_rate": 0.033,
     "shares": 0
   },
   "daily": [
@@ -115,6 +115,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 13,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-11-29",
+      "pv": 2,
+      "uniques": 2,
+      "shares": 0,
+      "median_time_sec": 24,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -122,29 +130,29 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.367,
+      "pct": 0.353,
       "pv": 18
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.245,
+      "pct": 0.235,
       "pv": 12
-    },
-    {
-      "name": "美国",
-      "code": "US",
-      "flag": "🇺🇸",
-      "pct": 0.184,
-      "pv": 9
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.163,
-      "pv": 8
+      "pct": 0.196,
+      "pv": 10
+    },
+    {
+      "name": "美国",
+      "code": "US",
+      "flag": "🇺🇸",
+      "pct": 0.176,
+      "pv": 9
     },
     {
       "name": "FR",
@@ -164,19 +172,19 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.653
+      "pct": 0.667
     },
     {
       "lang": "entries/index",
-      "pct": 0.061
+      "pct": 0.059
     },
     {
       "lang": "entries/161",
-      "pct": 0.041
+      "pct": 0.039
     },
     {
       "lang": "English (en)",
-      "pct": 0.041
+      "pct": 0.039
     },
     {
       "lang": "topics/model-pricing",
@@ -206,7 +214,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 26
+      "pv": 27
     },
     {
       "ref": "cynthia-git11.github.io",
@@ -221,11 +229,11 @@ window.CLAWQ_ANALYTICS = {
       "pv": 3
     },
     {
-      "ref": "t.co",
-      "pv": 2
+      "ref": "futurex.capital",
+      "pv": 3
     },
     {
-      "ref": "futurex.capital",
+      "ref": "t.co",
       "pv": 2
     }
   ]
