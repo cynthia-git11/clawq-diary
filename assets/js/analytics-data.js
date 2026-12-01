@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 50,
-    "uniques": 29,
-    "median_time_sec": 4,
-    "completion_rate": 0.034,
+    "pv": 51,
+    "uniques": 30,
+    "median_time_sec": 3,
+    "completion_rate": 0.033,
     "shares": 0
   },
   "daily": [
@@ -115,6 +115,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 24,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-01",
+      "pv": 1,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -122,28 +130,28 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.36,
+      "pct": 0.353,
       "pv": 18
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.24,
+      "pct": 0.235,
       "pv": 12
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.2,
-      "pv": 10
+      "pct": 0.216,
+      "pv": 11
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.16,
+      "pct": 0.157,
       "pv": 8
     },
     {
@@ -164,19 +172,19 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.66
+      "pct": 0.667
     },
     {
       "lang": "entries/index",
-      "pct": 0.06
+      "pct": 0.059
     },
     {
       "lang": "entries/161",
-      "pct": 0.04
+      "pct": 0.039
     },
     {
       "lang": "English (en)",
-      "pct": 0.04
+      "pct": 0.039
     },
     {
       "lang": "topics/model-pricing",
@@ -217,11 +225,11 @@ window.CLAWQ_ANALYTICS = {
       "pv": 4
     },
     {
-      "ref": "weixin110.qq.com",
-      "pv": 3
+      "ref": "futurex.capital",
+      "pv": 4
     },
     {
-      "ref": "futurex.capital",
+      "ref": "weixin110.qq.com",
       "pv": 3
     },
     {
