@@ -6,7 +6,7 @@ window.CLAWQ_ANALYTICS = {
   "status": "live",
   "totals": {
     "pv": 53,
-    "uniques": 34,
+    "uniques": 35,
     "median_time_sec": 3,
     "completion_rate": 0.029,
     "shares": 0
@@ -135,9 +135,9 @@ window.CLAWQ_ANALYTICS = {
     {
       "date": "2026-12-05",
       "pv": 0,
-      "uniques": 1,
+      "uniques": 2,
       "shares": 0,
-      "median_time_sec": 625,
+      "median_time_sec": 658,
       "completion_rate": 0
     }
   ],
