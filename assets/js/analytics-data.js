@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 54,
-    "uniques": 37,
+    "pv": 56,
+    "uniques": 40,
     "median_time_sec": 3,
-    "completion_rate": 0.027,
+    "completion_rate": 0.025,
     "shares": 0
   },
   "daily": [
@@ -142,10 +142,10 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-06",
-      "pv": 1,
-      "uniques": 2,
+      "pv": 3,
+      "uniques": 5,
       "shares": 0,
-      "median_time_sec": 3,
+      "median_time_sec": 5,
       "completion_rate": 0
     }
   ],
@@ -154,91 +154,91 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.37,
-      "pv": 20
+      "pct": 0.375,
+      "pv": 21
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.222,
+      "pct": 0.214,
       "pv": 12
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.204,
+      "pct": 0.196,
       "pv": 11
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.167,
-      "pv": 9
+      "pct": 0.179,
+      "pv": 10
     },
     {
       "name": "FR",
       "code": "FR",
       "flag": "🌐",
-      "pct": 0.019,
+      "pct": 0.018,
       "pv": 1
     },
     {
       "name": "加拿大",
       "code": "CA",
       "flag": "🇨🇦",
-      "pct": 0.019,
+      "pct": 0.018,
       "pv": 1
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.648
+      "pct": 0.625
     },
     {
       "lang": "entries/index",
-      "pct": 0.056
+      "pct": 0.054
     },
     {
       "lang": "entries/161",
-      "pct": 0.037
+      "pct": 0.036
     },
     {
       "lang": "English (en)",
-      "pct": 0.037
+      "pct": 0.036
     },
     {
       "lang": "topics/model-pricing",
-      "pct": 0.019
+      "pct": 0.018
     },
     {
       "lang": "topics/index",
-      "pct": 0.019
+      "pct": 0.018
     },
     {
       "lang": "判断总账 (theses)",
-      "pct": 0.019
+      "pct": 0.018
+    },
+    {
+      "lang": "entries/9",
+      "pct": 0.018
     },
     {
       "lang": "entries/166",
-      "pct": 0.019
+      "pct": 0.018
     },
     {
       "lang": "entries/165",
-      "pct": 0.019
-    },
-    {
-      "lang": "entries/131",
-      "pct": 0.019
+      "pct": 0.018
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 29
+      "pv": 31
     },
     {
       "ref": "cynthia-git11.github.io",
