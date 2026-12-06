@@ -1,14 +1,14 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 53,
-    "uniques": 35,
+    "pv": 54,
+    "uniques": 37,
     "median_time_sec": 3,
-    "completion_rate": 0.029,
+    "completion_rate": 0.027,
     "shares": 0
   },
   "daily": [
@@ -139,6 +139,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 658,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-06",
+      "pv": 1,
+      "uniques": 2,
+      "shares": 0,
+      "median_time_sec": 3,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -146,28 +154,28 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.358,
-      "pv": 19
+      "pct": 0.37,
+      "pv": 20
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.226,
+      "pct": 0.222,
       "pv": 12
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.208,
+      "pct": 0.204,
       "pv": 11
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.17,
+      "pct": 0.167,
       "pv": 9
     },
     {
@@ -188,19 +196,19 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.66
+      "pct": 0.648
     },
     {
       "lang": "entries/index",
-      "pct": 0.057
+      "pct": 0.056
     },
     {
       "lang": "entries/161",
-      "pct": 0.038
+      "pct": 0.037
     },
     {
       "lang": "English (en)",
-      "pct": 0.038
+      "pct": 0.037
     },
     {
       "lang": "topics/model-pricing",
@@ -230,7 +238,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 28
+      "pv": 29
     },
     {
       "ref": "cynthia-git11.github.io",
