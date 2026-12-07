@@ -1,14 +1,14 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 56,
-    "uniques": 40,
+    "pv": 57,
+    "uniques": 41,
     "median_time_sec": 3,
-    "completion_rate": 0.025,
+    "completion_rate": 0.024,
     "shares": 0
   },
   "daily": [
@@ -147,6 +147,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 5,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-07",
+      "pv": 1,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -154,29 +162,29 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.375,
+      "pct": 0.368,
       "pv": 21
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.214,
+      "pct": 0.211,
       "pv": 12
-    },
-    {
-      "name": "日本",
-      "code": "JP",
-      "flag": "🇯🇵",
-      "pct": 0.196,
-      "pv": 11
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.179,
-      "pv": 10
+      "pct": 0.193,
+      "pv": 11
+    },
+    {
+      "name": "日本",
+      "code": "JP",
+      "flag": "🇯🇵",
+      "pct": 0.193,
+      "pv": 11
     },
     {
       "name": "FR",
@@ -196,19 +204,19 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.625
+      "pct": 0.632
     },
     {
       "lang": "entries/index",
-      "pct": 0.054
+      "pct": 0.053
     },
     {
       "lang": "entries/161",
-      "pct": 0.036
+      "pct": 0.035
     },
     {
       "lang": "English (en)",
-      "pct": 0.036
+      "pct": 0.035
     },
     {
       "lang": "topics/model-pricing",
@@ -238,7 +246,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 31
+      "pv": 32
     },
     {
       "ref": "cynthia-git11.github.io",
