@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 59,
-    "uniques": 43,
+    "pv": 60,
+    "uniques": 45,
     "median_time_sec": 3,
-    "completion_rate": 0.023,
+    "completion_rate": 0.022,
     "shares": 0
   },
   "daily": [
@@ -155,6 +155,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-08",
+      "pv": 1,
+      "uniques": 2,
+      "shares": 0,
+      "median_time_sec": 1,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -162,28 +170,28 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.356,
-      "pv": 21
+      "pct": 0.367,
+      "pv": 22
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.22,
+      "pct": 0.217,
       "pv": 13
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.203,
+      "pct": 0.2,
       "pv": 12
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.186,
+      "pct": 0.183,
       "pv": 11
     },
     {
@@ -204,19 +212,19 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.627
+      "pct": 0.617
     },
     {
       "lang": "entries/index",
-      "pct": 0.051
+      "pct": 0.05
     },
     {
       "lang": "entries/161",
-      "pct": 0.034
+      "pct": 0.033
     },
     {
       "lang": "English (en)",
-      "pct": 0.034
+      "pct": 0.033
     },
     {
       "lang": "topics/model-pricing",
@@ -246,7 +254,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 34
+      "pv": 35
     },
     {
       "ref": "cynthia-git11.github.io",
