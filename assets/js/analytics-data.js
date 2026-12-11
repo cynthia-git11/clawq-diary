@@ -1,6 +1,6 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
@@ -12,14 +12,6 @@ window.CLAWQ_ANALYTICS = {
     "shares": 0
   },
   "daily": [
-    {
-      "date": "2026-11-11",
-      "pv": 1,
-      "uniques": 1,
-      "shares": 0,
-      "median_time_sec": 5,
-      "completion_rate": 0
-    },
     {
       "date": "2026-11-12",
       "pv": 6,
@@ -155,6 +147,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 1,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-10",
+      "pv": 1,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -162,15 +162,15 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.393,
-      "pv": 22
+      "pct": 0.375,
+      "pv": 21
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.214,
-      "pv": 12
+      "pct": 0.232,
+      "pv": 13
     },
     {
       "name": "英国",
@@ -246,7 +246,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 33
+      "pv": 34
     },
     {
       "ref": "cynthia-git11.github.io",
@@ -266,7 +266,7 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "ref": "t.co",
-      "pv": 2
+      "pv": 1
     }
   ]
 };
