@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 49,
-    "uniques": 40,
-    "median_time_sec": 2,
-    "completion_rate": 0.025,
+    "pv": 50,
+    "uniques": 41,
+    "median_time_sec": 3,
+    "completion_rate": 0.024,
     "shares": 0
   },
   "daily": [
@@ -147,6 +147,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 3,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-14",
+      "pv": 1,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 6,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -154,28 +162,28 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.367,
+      "pct": 0.36,
       "pv": 18
-    },
-    {
-      "name": "英国",
-      "code": "GB",
-      "flag": "🇬🇧",
-      "pct": 0.245,
-      "pv": 12
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.224,
-      "pv": 11
+      "pct": 0.24,
+      "pv": 12
+    },
+    {
+      "name": "英国",
+      "code": "GB",
+      "flag": "🇬🇧",
+      "pct": 0.24,
+      "pv": 12
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.143,
+      "pct": 0.14,
       "pv": 7
     },
     {
@@ -189,15 +197,15 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.531
+      "pct": 0.52
     },
     {
       "lang": "entries/index",
-      "pct": 0.061
+      "pct": 0.06
     },
     {
       "lang": "entries/161",
-      "pct": 0.041
+      "pct": 0.04
     },
     {
       "lang": "topics/model-pricing",
@@ -212,6 +220,10 @@ window.CLAWQ_ANALYTICS = {
       "pct": 0.02
     },
     {
+      "lang": "press.html",
+      "pct": 0.02
+    },
+    {
       "lang": "entries/9",
       "pct": 0.02
     },
@@ -222,16 +234,12 @@ window.CLAWQ_ANALYTICS = {
     {
       "lang": "entries/165",
       "pct": 0.02
-    },
-    {
-      "lang": "entries/131",
-      "pct": 0.02
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 29
+      "pv": 30
     },
     {
       "ref": "cynthia-git11.github.io",
