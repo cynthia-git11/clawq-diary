@@ -1,25 +1,17 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 50,
-    "uniques": 41,
+    "pv": 47,
+    "uniques": 38,
     "median_time_sec": 3,
-    "completion_rate": 0.024,
+    "completion_rate": 0.053,
     "shares": 0
   },
   "daily": [
-    {
-      "date": "2026-11-15",
-      "pv": 5,
-      "uniques": 5,
-      "shares": 0,
-      "median_time_sec": 0,
-      "completion_rate": 0
-    },
     {
       "date": "2026-11-16",
       "pv": 4,
@@ -150,10 +142,18 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-14",
+      "pv": 2,
+      "uniques": 2,
+      "shares": 0,
+      "median_time_sec": 14,
+      "completion_rate": 0.5
+    },
+    {
+      "date": "2026-12-15",
       "pv": 1,
       "uniques": 1,
       "shares": 0,
-      "median_time_sec": 6,
+      "median_time_sec": 0,
       "completion_rate": 0
     }
   ],
@@ -162,84 +162,77 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.36,
+      "pct": 0.383,
       "pv": 18
-    },
-    {
-      "name": "美国",
-      "code": "US",
-      "flag": "🇺🇸",
-      "pct": 0.24,
-      "pv": 12
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.24,
+      "pct": 0.255,
       "pv": 12
+    },
+    {
+      "name": "美国",
+      "code": "US",
+      "flag": "🇺🇸",
+      "pct": 0.213,
+      "pv": 10
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.14,
+      "pct": 0.149,
       "pv": 7
-    },
-    {
-      "name": "FR",
-      "code": "FR",
-      "flag": "🌐",
-      "pct": 0.02,
-      "pv": 1
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.52
+      "pct": 0.447
     },
     {
       "lang": "entries/index",
-      "pct": 0.06
-    },
-    {
-      "lang": "entries/161",
-      "pct": 0.04
-    },
-    {
-      "lang": "topics/model-pricing",
-      "pct": 0.02
+      "pct": 0.064
     },
     {
       "lang": "topics/index",
-      "pct": 0.02
-    },
-    {
-      "lang": "判断总账 (theses)",
-      "pct": 0.02
-    },
-    {
-      "lang": "press.html",
-      "pct": 0.02
-    },
-    {
-      "lang": "entries/9",
-      "pct": 0.02
+      "pct": 0.043
     },
     {
       "lang": "entries/166",
-      "pct": 0.02
+      "pct": 0.043
+    },
+    {
+      "lang": "entries/161",
+      "pct": 0.043
+    },
+    {
+      "lang": "topics/model-pricing",
+      "pct": 0.021
+    },
+    {
+      "lang": "判断总账 (theses)",
+      "pct": 0.021
+    },
+    {
+      "lang": "press.html",
+      "pct": 0.021
+    },
+    {
+      "lang": "entries/9",
+      "pct": 0.021
     },
     {
       "lang": "entries/165",
-      "pct": 0.02
+      "pct": 0.021
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 30
+      "pv": 27
     },
     {
       "ref": "cynthia-git11.github.io",
