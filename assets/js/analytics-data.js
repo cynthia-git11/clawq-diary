@@ -1,14 +1,14 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 51,
-    "uniques": 42,
-    "median_time_sec": 3,
-    "completion_rate": 0.071,
+    "pv": 52,
+    "uniques": 43,
+    "median_time_sec": 2,
+    "completion_rate": 0.07,
     "shares": 0
   },
   "daily": [
@@ -155,6 +155,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0.25
+    },
+    {
+      "date": "2026-12-17",
+      "pv": 1,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -162,77 +170,84 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.373,
+      "pct": 0.365,
       "pv": 19
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.333,
+      "pct": 0.327,
       "pv": 17
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.235,
+      "pct": 0.231,
       "pv": 12
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.059,
+      "pct": 0.058,
       "pv": 3
+    },
+    {
+      "name": "VN",
+      "code": "VN",
+      "flag": "🌐",
+      "pct": 0.019,
+      "pv": 1
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.431
-    },
-    {
-      "lang": "entries/index",
-      "pct": 0.059
+      "pct": 0.423
     },
     {
       "lang": "topics/index",
-      "pct": 0.039
+      "pct": 0.058
+    },
+    {
+      "lang": "entries/index",
+      "pct": 0.058
     },
     {
       "lang": "判断总账 (theses)",
-      "pct": 0.039
+      "pct": 0.038
     },
     {
       "lang": "entries/166",
-      "pct": 0.039
+      "pct": 0.038
     },
     {
       "lang": "answers/index",
-      "pct": 0.039
+      "pct": 0.038
     },
     {
       "lang": "topics/model-pricing",
-      "pct": 0.02
+      "pct": 0.019
     },
     {
       "lang": "press.html",
-      "pct": 0.02
+      "pct": 0.019
     },
     {
       "lang": "entries/en/166",
-      "pct": 0.02
+      "pct": 0.019
     },
     {
       "lang": "entries/9",
-      "pct": 0.02
+      "pct": 0.019
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 28
+      "pv": 29
     },
     {
       "ref": "cynthia-git11.github.io",
