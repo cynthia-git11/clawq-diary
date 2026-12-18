@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 52,
-    "uniques": 43,
-    "median_time_sec": 2,
-    "completion_rate": 0.07,
+    "pv": 77,
+    "uniques": 69,
+    "median_time_sec": 0,
+    "completion_rate": 0.043,
     "shares": 0
   },
   "daily": [
@@ -163,91 +163,148 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-18",
+      "pv": 25,
+      "uniques": 26,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
     {
-      "name": "新加坡",
-      "code": "SG",
-      "flag": "🇸🇬",
-      "pct": 0.365,
-      "pv": 19
-    },
-    {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.327,
-      "pv": 17
+      "pct": 0.377,
+      "pv": 29
+    },
+    {
+      "name": "新加坡",
+      "code": "SG",
+      "flag": "🇸🇬",
+      "pct": 0.26,
+      "pv": 20
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.231,
-      "pv": 12
+      "pct": 0.169,
+      "pv": 13
+    },
+    {
+      "name": "TH",
+      "code": "TH",
+      "flag": "🌐",
+      "pct": 0.039,
+      "pv": 3
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.058,
+      "pct": 0.039,
       "pv": 3
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.019,
+      "pct": 0.026,
+      "pv": 2
+    },
+    {
+      "name": "ID",
+      "code": "ID",
+      "flag": "🌐",
+      "pct": 0.026,
+      "pv": 2
+    },
+    {
+      "name": "MY",
+      "code": "MY",
+      "flag": "🌐",
+      "pct": 0.013,
+      "pv": 1
+    },
+    {
+      "name": "MX",
+      "code": "MX",
+      "flag": "🌐",
+      "pct": 0.013,
+      "pv": 1
+    },
+    {
+      "name": "CR",
+      "code": "CR",
+      "flag": "🌐",
+      "pct": 0.013,
+      "pv": 1
+    },
+    {
+      "name": "BR",
+      "code": "BR",
+      "flag": "🌐",
+      "pct": 0.013,
+      "pv": 1
+    },
+    {
+      "name": "BD",
+      "code": "BD",
+      "flag": "🌐",
+      "pct": 0.013,
       "pv": 1
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.423
+      "pct": 0.286
     },
     {
       "lang": "topics/index",
-      "pct": 0.058
+      "pct": 0.039
     },
     {
       "lang": "entries/index",
-      "pct": 0.058
+      "pct": 0.039
     },
     {
       "lang": "判断总账 (theses)",
-      "pct": 0.038
+      "pct": 0.026
     },
     {
       "lang": "entries/166",
-      "pct": 0.038
+      "pct": 0.026
     },
     {
       "lang": "answers/index",
-      "pct": 0.038
+      "pct": 0.026
+    },
+    {
+      "lang": "topics/zhipu-glm",
+      "pct": 0.013
+    },
+    {
+      "lang": "topics/vercel-gateway",
+      "pct": 0.013
+    },
+    {
+      "lang": "topics/us-china-ai-policy",
+      "pct": 0.013
     },
     {
       "lang": "topics/model-pricing",
-      "pct": 0.019
-    },
-    {
-      "lang": "press.html",
-      "pct": 0.019
-    },
-    {
-      "lang": "entries/en/166",
-      "pct": 0.019
-    },
-    {
-      "lang": "entries/9",
-      "pct": 0.019
+      "pct": 0.013
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 29
+      "pv": 54
     },
     {
       "ref": "cynthia-git11.github.io",
