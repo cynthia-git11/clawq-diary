@@ -1,25 +1,17 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 77,
-    "uniques": 69,
+    "pv": 97,
+    "uniques": 92,
     "median_time_sec": 0,
-    "completion_rate": 0.043,
+    "completion_rate": 0.033,
     "shares": 0
   },
   "daily": [
-    {
-      "date": "2026-11-19",
-      "pv": 3,
-      "uniques": 1,
-      "shares": 0,
-      "median_time_sec": 455,
-      "completion_rate": 0
-    },
     {
       "date": "2026-11-22",
       "pv": 7,
@@ -166,8 +158,16 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-18",
-      "pv": 25,
-      "uniques": 26,
+      "pv": 44,
+      "uniques": 46,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
+    },
+    {
+      "date": "2026-12-19",
+      "pv": 4,
+      "uniques": 4,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -178,137 +178,137 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.377,
-      "pv": 29
+      "pct": 0.381,
+      "pv": 37
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.26,
-      "pv": 20
+      "pct": 0.216,
+      "pv": 21
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.169,
-      "pv": 13
+      "pct": 0.113,
+      "pv": 11
+    },
+    {
+      "name": "VN",
+      "code": "VN",
+      "flag": "🌐",
+      "pct": 0.031,
+      "pv": 3
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.039,
+      "pct": 0.031,
       "pv": 3
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.039,
+      "pct": 0.031,
       "pv": 3
-    },
-    {
-      "name": "VN",
-      "code": "VN",
-      "flag": "🌐",
-      "pct": 0.026,
-      "pv": 2
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.026,
-      "pv": 2
-    },
-    {
-      "name": "MY",
-      "code": "MY",
-      "flag": "🌐",
-      "pct": 0.013,
-      "pv": 1
+      "pct": 0.031,
+      "pv": 3
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.013,
-      "pv": 1
-    },
-    {
-      "name": "CR",
-      "code": "CR",
-      "flag": "🌐",
-      "pct": 0.013,
-      "pv": 1
-    },
-    {
-      "name": "BR",
-      "code": "BR",
-      "flag": "🌐",
-      "pct": 0.013,
-      "pv": 1
+      "pct": 0.021,
+      "pv": 2
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.013,
+      "pct": 0.021,
+      "pv": 2
+    },
+    {
+      "name": "PT",
+      "code": "PT",
+      "flag": "🌐",
+      "pct": 0.01,
+      "pv": 1
+    },
+    {
+      "name": "NP",
+      "code": "NP",
+      "flag": "🌐",
+      "pct": 0.01,
+      "pv": 1
+    },
+    {
+      "name": "MY",
+      "code": "MY",
+      "flag": "🌐",
+      "pct": 0.01,
       "pv": 1
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.286
+      "pct": 0.196
     },
     {
       "lang": "topics/index",
-      "pct": 0.039
+      "pct": 0.031
     },
     {
       "lang": "entries/index",
-      "pct": 0.039
-    },
-    {
-      "lang": "判断总账 (theses)",
-      "pct": 0.026
+      "pct": 0.031
     },
     {
       "lang": "entries/166",
-      "pct": 0.026
+      "pct": 0.031
+    },
+    {
+      "lang": "判断总账 (theses)",
+      "pct": 0.021
+    },
+    {
+      "lang": "entries/131",
+      "pct": 0.021
+    },
+    {
+      "lang": "answers/openai-80-percent-price-cut-pricing-power",
+      "pct": 0.021
     },
     {
       "lang": "answers/index",
-      "pct": 0.026
+      "pct": 0.021
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.013
+      "pct": 0.01
     },
     {
       "lang": "topics/vercel-gateway",
-      "pct": 0.013
-    },
-    {
-      "lang": "topics/us-china-ai-policy",
-      "pct": 0.013
-    },
-    {
-      "lang": "topics/model-pricing",
-      "pct": 0.013
+      "pct": 0.01
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 54
+      "pv": 76
     },
     {
       "ref": "cynthia-git11.github.io",
-      "pv": 12
+      "pv": 10
     },
     {
       "ref": "futurex.capital",
