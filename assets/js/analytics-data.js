@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 118,
-    "uniques": 116,
+    "pv": 122,
+    "uniques": 121,
     "median_time_sec": 0,
-    "completion_rate": 0.026,
+    "completion_rate": 0.025,
     "shares": 0
   },
   "daily": [
@@ -171,6 +171,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-20",
+      "pv": 4,
+      "uniques": 5,
+      "shares": 0,
+      "median_time_sec": 3,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -178,42 +186,42 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.373,
+      "pct": 0.361,
       "pv": 44
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.178,
-      "pv": 21
+      "pct": 0.189,
+      "pv": 23
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.102,
+      "pct": 0.098,
       "pv": 12
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.033,
       "pv": 4
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.033,
       "pv": 4
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.033,
       "pv": 4
     },
     {
@@ -238,31 +246,31 @@ window.CLAWQ_ANALYTICS = {
       "pv": 3
     },
     {
+      "name": "NL",
+      "code": "NL",
+      "flag": "🌐",
+      "pct": 0.016,
+      "pv": 2
+    },
+    {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.017,
+      "pct": 0.016,
       "pv": 2
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.017,
-      "pv": 2
-    },
-    {
-      "name": "加拿大",
-      "code": "CA",
-      "flag": "🇨🇦",
-      "pct": 0.017,
+      "pct": 0.016,
       "pv": 2
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.161
+      "pct": 0.18
     },
     {
       "lang": "topics/index",
@@ -278,33 +286,33 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.017
+      "pct": 0.016
     },
     {
       "lang": "判断总账 (theses)",
-      "pct": 0.017
+      "pct": 0.016
+    },
+    {
+      "lang": "entries/168",
+      "pct": 0.016
     },
     {
       "lang": "entries/165",
-      "pct": 0.017
+      "pct": 0.016
     },
     {
       "lang": "entries/131",
-      "pct": 0.017
+      "pct": 0.016
     },
     {
       "lang": "answers/openai-80-percent-price-cut-pricing-power",
-      "pct": 0.017
-    },
-    {
-      "lang": "answers/index",
-      "pct": 0.017
+      "pct": 0.016
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 97
+      "pv": 100
     },
     {
       "ref": "cynthia-git11.github.io",
@@ -312,7 +320,7 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "ref": "futurex.capital",
-      "pv": 6
+      "pv": 7
     },
     {
       "ref": "github.com",
