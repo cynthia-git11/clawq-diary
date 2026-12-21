@@ -1,12 +1,12 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
     "pv": 122,
-    "uniques": 121,
+    "uniques": 122,
     "median_time_sec": 0,
     "completion_rate": 0.025,
     "shares": 0
@@ -178,6 +178,14 @@ window.CLAWQ_ANALYTICS = {
       "uniques": 5,
       "shares": 0,
       "median_time_sec": 3,
+      "completion_rate": 0
+    },
+    {
+      "date": "2026-12-21",
+      "pv": 0,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 1,
       "completion_rate": 0
     }
   ],
