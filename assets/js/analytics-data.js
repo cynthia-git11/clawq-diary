@@ -1,25 +1,17 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 124,
-    "uniques": 125,
+    "pv": 117,
+    "uniques": 123,
     "median_time_sec": 0,
     "completion_rate": 0.024,
     "shares": 0
   },
   "daily": [
-    {
-      "date": "2026-11-22",
-      "pv": 7,
-      "uniques": 3,
-      "shares": 0,
-      "median_time_sec": 115,
-      "completion_rate": 0
-    },
     {
       "date": "2026-11-23",
       "pv": 12,
@@ -187,6 +179,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-22",
+      "pv": 0,
+      "uniques": 1,
+      "shares": 0,
+      "median_time_sec": 1,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -194,133 +194,133 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.371,
+      "pct": 0.393,
       "pv": 46
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.185,
+      "pct": 0.197,
       "pv": 23
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.097,
-      "pv": 12
+      "pct": 0.043,
+      "pv": 5
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.032,
+      "pct": 0.034,
       "pv": 4
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.032,
+      "pct": 0.034,
       "pv": 4
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.032,
+      "pct": 0.034,
       "pv": 4
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.024,
+      "pct": 0.026,
       "pv": 3
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.024,
+      "pct": 0.026,
       "pv": 3
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.024,
+      "pct": 0.026,
       "pv": 3
     },
     {
       "name": "NL",
       "code": "NL",
       "flag": "🌐",
-      "pct": 0.016,
+      "pct": 0.017,
       "pv": 2
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.016,
+      "pct": 0.017,
       "pv": 2
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.016,
+      "pct": 0.017,
       "pv": 2
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.185
+      "pct": 0.162
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.024
+      "pct": 0.026
     },
     {
       "lang": "topics/index",
-      "pct": 0.024
+      "pct": 0.026
     },
     {
       "lang": "entries/index",
-      "pct": 0.024
+      "pct": 0.026
     },
     {
       "lang": "entries/166",
-      "pct": 0.024
+      "pct": 0.026
     },
     {
       "lang": "判断总账 (theses)",
-      "pct": 0.016
+      "pct": 0.017
     },
     {
       "lang": "entries/168",
-      "pct": 0.016
-    },
-    {
-      "lang": "entries/165",
-      "pct": 0.016
-    },
-    {
-      "lang": "entries/131",
-      "pct": 0.016
+      "pct": 0.017
     },
     {
       "lang": "answers/openai-80-percent-price-cut-pricing-power",
-      "pct": 0.016
+      "pct": 0.017
+    },
+    {
+      "lang": "answers/index",
+      "pct": 0.017
+    },
+    {
+      "lang": "answers/claude-cache-read-price-cut-savings",
+      "pct": 0.017
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 102
+      "pv": 96
     },
     {
       "ref": "cynthia-git11.github.io",
@@ -328,7 +328,7 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "ref": "futurex.capital",
-      "pv": 7
+      "pv": 6
     },
     {
       "ref": "github.com",
