@@ -1,25 +1,17 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 118,
-    "uniques": 124,
+    "pv": 108,
+    "uniques": 123,
     "median_time_sec": 0,
-    "completion_rate": 0.024,
+    "completion_rate": 0.016,
     "shares": 0
   },
   "daily": [
-    {
-      "date": "2026-11-23",
-      "pv": 12,
-      "uniques": 3,
-      "shares": 0,
-      "median_time_sec": 67,
-      "completion_rate": 0.333
-    },
     {
       "date": "2026-11-24",
       "pv": 3,
@@ -182,8 +174,16 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-22",
+      "pv": 2,
+      "uniques": 3,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
+    },
+    {
+      "date": "2026-12-23",
       "pv": 1,
-      "uniques": 2,
+      "uniques": 1,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -194,148 +194,144 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.39,
-      "pv": 46
+      "pct": 0.417,
+      "pv": 45
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.195,
-      "pv": 23
+      "pct": 0.12,
+      "pv": 13
     },
     {
-      "name": "英国",
-      "code": "GB",
-      "flag": "🇬🇧",
-      "pct": 0.042,
+      "name": "ID",
+      "code": "ID",
+      "flag": "🌐",
+      "pct": 0.046,
       "pv": 5
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.037,
       "pv": 4
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.037,
       "pv": 4
     },
     {
-      "name": "ID",
-      "code": "ID",
-      "flag": "🌐",
-      "pct": 0.034,
+      "name": "英国",
+      "code": "GB",
+      "flag": "🇬🇧",
+      "pct": 0.037,
       "pv": 4
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.037,
       "pv": 4
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.025,
+      "pct": 0.028,
       "pv": 3
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.025,
+      "pct": 0.028,
       "pv": 3
     },
     {
       "name": "NL",
       "code": "NL",
       "flag": "🌐",
-      "pct": 0.017,
+      "pct": 0.019,
       "pv": 2
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.017,
+      "pct": 0.019,
       "pv": 2
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.017,
+      "pct": 0.019,
       "pv": 2
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.161
-    },
-    {
-      "lang": "topics/index",
-      "pct": 0.034
+      "pct": 0.157
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.025
+      "pct": 0.028
     },
     {
-      "lang": "entries/index",
-      "pct": 0.025
-    },
-    {
-      "lang": "entries/166",
-      "pct": 0.025
-    },
-    {
-      "lang": "判断总账 (theses)",
-      "pct": 0.017
+      "lang": "topics/index",
+      "pct": 0.028
     },
     {
       "lang": "entries/168",
-      "pct": 0.017
+      "pct": 0.019
     },
     {
-      "lang": "answers/openai-80-percent-price-cut-pricing-power",
-      "pct": 0.017
+      "lang": "entries/166",
+      "pct": 0.019
     },
     {
       "lang": "answers/index",
-      "pct": 0.017
+      "pct": 0.019
     },
     {
-      "lang": "answers/claude-cache-read-price-cut-savings",
-      "pct": 0.017
+      "lang": "topics/vercel-gateway",
+      "pct": 0.009
+    },
+    {
+      "lang": "topics/us-china-ai-policy",
+      "pct": 0.009
+    },
+    {
+      "lang": "topics/typesafe-jev",
+      "pct": 0.009
+    },
+    {
+      "lang": "topics/moonshot-kimi",
+      "pct": 0.009
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 97
-    },
-    {
-      "ref": "cynthia-git11.github.io",
-      "pv": 10
+      "pv": 99
     },
     {
       "ref": "futurex.capital",
-      "pv": 6
+      "pv": 5
+    },
+    {
+      "ref": "cynthia-git11.github.io",
+      "pv": 3
     },
     {
       "ref": "github.com",
-      "pv": 4
-    },
-    {
-      "ref": "t.co",
       "pv": 1
     }
   ]
