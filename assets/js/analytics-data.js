@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 168,
-    "uniques": 184,
+    "pv": 176,
+    "uniques": 194,
     "median_time_sec": 0,
-    "completion_rate": 0.011,
+    "completion_rate": 0.01,
     "shares": 0
   },
   "daily": [
@@ -182,8 +182,8 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-24",
-      "pv": 9,
-      "uniques": 9,
+      "pv": 17,
+      "uniques": 19,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -194,115 +194,115 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.387,
-      "pv": 65
+      "pct": 0.386,
+      "pv": 68
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.071,
-      "pv": 12
+      "pct": 0.074,
+      "pv": 13
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.071,
+      "pct": 0.068,
       "pv": 12
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.048,
+      "pct": 0.045,
       "pv": 8
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.048,
+      "pct": 0.045,
       "pv": 8
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.036,
+      "pct": 0.034,
       "pv": 6
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.036,
+      "pct": 0.034,
       "pv": 6
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.024,
-      "pv": 4
-    },
-    {
-      "name": "日本",
-      "code": "JP",
-      "flag": "🇯🇵",
-      "pct": 0.024,
-      "pv": 4
-    },
-    {
-      "name": "英国",
-      "code": "GB",
-      "flag": "🇬🇧",
-      "pct": 0.024,
-      "pv": 4
-    },
-    {
-      "name": "BR",
-      "code": "BR",
-      "flag": "🌐",
-      "pct": 0.024,
+      "pct": 0.023,
       "pv": 4
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.018,
-      "pv": 3
+      "pct": 0.023,
+      "pv": 4
+    },
+    {
+      "name": "日本",
+      "code": "JP",
+      "flag": "🇯🇵",
+      "pct": 0.023,
+      "pv": 4
+    },
+    {
+      "name": "英国",
+      "code": "GB",
+      "flag": "🇬🇧",
+      "pct": 0.023,
+      "pv": 4
+    },
+    {
+      "name": "EC",
+      "code": "EC",
+      "flag": "🌐",
+      "pct": 0.023,
+      "pv": 4
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.083
+      "pct": 0.085
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.024
+      "pct": 0.023
     },
     {
       "lang": "topics/index",
-      "pct": 0.018
+      "pct": 0.017
     },
     {
       "lang": "entries/168",
-      "pct": 0.012
+      "pct": 0.011
     },
     {
       "lang": "entries/166",
-      "pct": 0.012
+      "pct": 0.011
     },
     {
       "lang": "answers/index",
-      "pct": 0.012
+      "pct": 0.011
     },
     {
       "lang": "answers/anthropic-distillation-claims-chinese-labs-over~8fffc0d9",
-      "pct": 0.012
+      "pct": 0.011
     },
     {
       "lang": "topics/vercel-gateway",
@@ -320,7 +320,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 160
+      "pv": 168
     },
     {
       "ref": "futurex.capital",
