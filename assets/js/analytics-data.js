@@ -5,8 +5,8 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 176,
-    "uniques": 193,
+    "pv": 181,
+    "uniques": 198,
     "median_time_sec": 0,
     "completion_rate": 0.01,
     "shares": 0
@@ -179,6 +179,14 @@ window.CLAWQ_ANALYTICS = {
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
+    },
+    {
+      "date": "2026-12-25",
+      "pv": 5,
+      "uniques": 5,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -186,99 +194,107 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.386,
-      "pv": 68
+      "pct": 0.381,
+      "pv": 69
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.074,
+      "pct": 0.072,
       "pv": 13
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.068,
+      "pct": 0.066,
       "pv": 12
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.045,
+      "pct": 0.044,
       "pv": 8
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.045,
+      "pct": 0.044,
       "pv": 8
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.034,
-      "pv": 6
+      "pct": 0.039,
+      "pv": 7
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.033,
       "pv": 6
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.023,
+      "pct": 0.022,
       "pv": 4
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.023,
+      "pct": 0.022,
       "pv": 4
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.023,
+      "pct": 0.022,
       "pv": 4
     },
     {
       "name": "英国",
       "code": "GB",
       "flag": "🇬🇧",
-      "pct": 0.023,
+      "pct": 0.022,
       "pv": 4
     },
     {
       "name": "EC",
       "code": "EC",
       "flag": "🌐",
-      "pct": 0.023,
+      "pct": 0.022,
       "pv": 4
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.085
+      "pct": 0.083
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.023
+      "pct": 0.022
     },
     {
       "lang": "topics/index",
       "pct": 0.017
+    },
+    {
+      "lang": "topics/mistral",
+      "pct": 0.011
+    },
+    {
+      "lang": "entries/9",
+      "pct": 0.011
     },
     {
       "lang": "entries/168",
@@ -299,20 +315,12 @@ window.CLAWQ_ANALYTICS = {
     {
       "lang": "topics/vercel-gateway",
       "pct": 0.006
-    },
-    {
-      "lang": "topics/us-china-ai-policy",
-      "pct": 0.006
-    },
-    {
-      "lang": "topics/typesafe-jev",
-      "pct": 0.006
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 168
+      "pv": 173
     },
     {
       "ref": "futurex.capital",
