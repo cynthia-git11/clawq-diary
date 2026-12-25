@@ -1,25 +1,17 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
     "pv": 176,
-    "uniques": 194,
+    "uniques": 193,
     "median_time_sec": 0,
     "completion_rate": 0.01,
     "shares": 0
   },
   "daily": [
-    {
-      "date": "2026-11-25",
-      "pv": 0,
-      "uniques": 1,
-      "shares": 0,
-      "median_time_sec": 13,
-      "completion_rate": 0
-    },
     {
       "date": "2026-11-29",
       "pv": 2,
