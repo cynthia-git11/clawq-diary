@@ -20,3 +20,4 @@
 | 2026-11-13 06:25–06:40 CST | openrouter.ai 模型页公开 JSON：Kimi K3.1 Pro 各 endpoint 统计三次读数、Kimi K3 endpoint 统计、K3.1 Pro 日请求量 | 2026-11-13-openrouter-kimi-k31pro-endpoints-read1/2/3、-k3-endpoints、-k31pro-daily-requests（.json.gz） | ENTRY 152 引用（自营份额、同价托管方均值、日请求量）；复算：scripts/kimi-openrouter-share.py |
 | 2026-11-13 05:59 CST | vercel.com/api/ai/leaderboard-export?dataset=labs（from=2026-08-01&to=2026-11-13，数据至 11/12） | 2026-11-13-vercel-gateway-labs.json.gz | 2026-11-13 台账对账：ENTRY 140、128、121、135、99 读数（三十日滚动窗口自算） |
 | 2026-11-13 05:59 CST | vercel.com/api/ai/leaderboard-export?dataset=models（同上） | 2026-11-13-vercel-gateway-models.json.gz | ENTRY 138 Jev 请求份额（各版本合并与单行）、ENTRY 140 Kimi K3（含 K3.1 Pro 合并）读数 |
+| 2026-12-26 23:20 CST | vercel.com/api/ai/leaderboard-export?dataset=labs | 2026-12-26-vercel-gateway-labs.json.gz | 2026-12-27 台账对账：ENTRY 118、121、128、140 读数（12 家中国实验室 11 月花费日均 25.9%、token 43.9%；11/26–12/25 花费 18.2%、token 38.2%） |
