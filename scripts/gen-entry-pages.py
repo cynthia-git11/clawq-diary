@@ -337,6 +337,7 @@ def page(e, prev_e, next_e):
     if next_e: pn += f'<a rel="next" href="{next_e["n"]}.html" style="text-align:right">ENTRY {next_e["n"]} · {esc(next_e["title"])} →</a>'
     # entry block: drop the (最新) comment if any, keep classes; strip the ¶ permalink if present (page is the permalink)
     blk = re.sub(r'\s*<a class="ep-link"[^>]*>¶</a>', "", e["blk"])
+    blk = blk.replace('src="assets/', 'src="../assets/')   # pages live one level down (2026-12-27: images on 5, 14, 15 were broken)
     blk = blk.replace('<h3 class="entry-title">', '<h1 class="entry-title">', 1).replace("</h3>", "</h1>", 1) if '<h3 class="entry-title">' in blk else blk
     if lg_line:   # ledger status: one line between the title and .entry-body; the full strip goes into the reader fold below
         blk, k = re.subn(r'(\n[ \t]*)(<div class="entry-body">)', lambda m: m.group(1) + lg_line + m.group(1) + m.group(2), blk, count=1)

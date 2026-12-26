@@ -48,9 +48,10 @@ def backfill_written(blk, date_txt, date_d):
 # 「利益披露置尾注首项：…」) or in a dated 「更新」 footnote note (e.g. 「退出」 in a holdings update) is not a mention: otherwise
 # a holding inflates its own hub (2026-11-21: the Mistral hub counted 19 entries, 14 of them only through the disclosure).
 DISC_CLAUSE = re.compile(r'利益披露(?:置尾注首项)?：.*?(?=｜|<span class="ef-sep">|</div>|</p>)', re.S)
+DISC_SOURCE = re.compile(r'[^；。｜>]*(?:只用于利益冲突披露|持仓披露用)[^；。｜<]*')   # source items kept only for the disclosure (2026-12-27)
 def topic_text(blk):
     """plain text of one index.html entry block for topic matching, without disclosure clauses and dated 更新 notes"""
-    return strip(re.sub(r'｜\d{4}-\d{2}-\d{2} 更新：[^｜<]*', '', DISC_CLAUSE.sub("", blk)))
+    return strip(re.sub(r'｜\d{4}-\d{2}-\d{2} 更新：[^｜<]*', '', DISC_SOURCE.sub("", DISC_CLAUSE.sub("", blk))))
 
 def foot_of(blk):
     """(footnote html, footnote text) of one index.html entry block"""

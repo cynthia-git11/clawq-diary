@@ -93,6 +93,8 @@
   // ── Per-entry permalinks + share-this-entry button ──
   // Use ENTRY number from preceding HTML comment for STABLE IDs
   // (so #entry-40 always points to ENTRY 40 even after reordering or new inserts)
+  const oldHash = /^#entry-0(\d)$/.exec(location.hash);   // old shared links (#entry-01) keep working
+  if (oldHash) location.replace('#entry-' + oldHash[1]);
   document.querySelectorAll('.entry').forEach((entry, idx) => {
     const titleEl = entry.querySelector('.entry-title');
     if (!titleEl) return;
@@ -109,7 +111,8 @@
       }
       prev = prev.previousSibling;
     }
-    const slug = stableNum ? ('entry-' + stableNum.padStart(2, '0')) : ('entry-pos-' + (idx + 1).toString().padStart(2, '0'));
+    // keep the id already in the HTML (2026-12-27: renaming entry-1 to entry-01 and entry-98 to entry-pos-86 broke every link to them)
+    const slug = /^entry-\d+$/.test(entry.id) ? entry.id : (stableNum ? ('entry-' + stableNum) : ('entry-pos-' + (idx + 1).toString().padStart(2, '0')));
     entry.id = slug;
     // Insert share-this-entry button on the right of the title
     const card = entry.querySelector('.entry-card');

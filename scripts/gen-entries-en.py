@@ -76,7 +76,7 @@ for D, ridx in rday.items():
 
 CSS = """
     .ee-wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
-    .ee-nav{font-family:var(--sans,Inter,sans-serif);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px;color:var(--muted)}
+    .ee-nav{height:auto;min-height:64px;font-family:var(--sans,Inter,sans-serif);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px;color:var(--muted)}
     .ee-nav a{color:var(--claw2,#B8860B);text-decoration:none;font-weight:600}.ee-nav .ee-brand{font-weight:800;color:var(--text);font-size:15px}
     h1.ee-h1{font-size:26px;line-height:1.35;margin-bottom:10px}
     .ee-meta{font-family:var(--sans,Inter,sans-serif);font-size:12.5px;color:var(--muted2);margin-bottom:22px;line-height:1.8}.ee-meta a{color:var(--claw2,#B8860B);text-decoration:none}
