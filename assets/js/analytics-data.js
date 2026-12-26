@@ -1,12 +1,12 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 181,
-    "uniques": 198,
+    "pv": 185,
+    "uniques": 202,
     "median_time_sec": 0,
     "completion_rate": 0.01,
     "shares": 0
@@ -182,8 +182,16 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-25",
-      "pv": 5,
-      "uniques": 5,
+      "pv": 7,
+      "uniques": 7,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
+    },
+    {
+      "date": "2026-12-26",
+      "pv": 2,
+      "uniques": 2,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -194,49 +202,49 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.381,
-      "pv": 69
+      "pct": 0.384,
+      "pv": 71
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.072,
+      "pct": 0.07,
       "pv": 13
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.066,
+      "pct": 0.065,
       "pv": 12
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.044,
-      "pv": 8
+      "pct": 0.049,
+      "pv": 9
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.044,
+      "pct": 0.043,
       "pv": 8
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.039,
+      "pct": 0.038,
       "pv": 7
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.033,
+      "pct": 0.032,
       "pv": 6
     },
     {
@@ -278,7 +286,7 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.083
+      "pct": 0.081
     },
     {
       "lang": "topics/zhipu-glm",
@@ -286,7 +294,7 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "lang": "topics/index",
-      "pct": 0.017
+      "pct": 0.016
     },
     {
       "lang": "topics/mistral",
@@ -314,13 +322,13 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "lang": "topics/vercel-gateway",
-      "pct": 0.006
+      "pct": 0.005
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 173
+      "pv": 177
     },
     {
       "ref": "futurex.capital",
