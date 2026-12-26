@@ -4,7 +4,7 @@
 
 A public, auditable record of AI investment calls by Cynthia Zhang, founder of FutureX Capital. Each entry makes one call, shows its numbers, and states what would prove it wrong; corrections are made in public on the original entry.
 
-**网站 Site**：<https://cynthia-git11.github.io/clawq-diary/>　·　共 168 篇　·　94 个挂账判断
+**网站 Site**：<https://cynthia-git11.github.io/clawq-diary/>　·　共 183 篇　·　109 个挂账判断
 
 ## 怎么读 How to read
 
@@ -16,23 +16,23 @@ A public, auditable record of AI investment calls by Cynthia Zhang, founder of F
 
 ## 最新 15 篇 Latest entries
 
-- 2026-11-25 · [ENTRY 168 · 英伟达请回黄仁勋：我判错了，政府背书要当欠账估](https://cynthia-git11.github.io/clawq-diary/entries/168.html)
-- 2026-11-23 · [ENTRY 167 · OpenAI 首席科学家提议按困惑度限速，谁握尺子谁发牌照](https://cynthia-git11.github.io/clawq-diary/entries/167.html)
-- 2026-11-21 · [ENTRY 166 · 黎曼证明编译通过、复核未完：可机检的 AI 活会按通过检验计价](https://cynthia-git11.github.io/clawq-diary/entries/166.html)
-- 2026-11-20 · [ENTRY 165 · 给 AI 后期轮定价，用 Anthropic 的发行价，别用首日价](https://cynthia-git11.github.io/clawq-diary/entries/165.html)
-- 2026-11-18 · [ENTRY 164 · GPT-6.2 缓存价打四折：降价留给不中途换模型的长会话](https://cynthia-git11.github.io/clawq-diary/entries/164.html)
-- 2026-11-16 · [ENTRY 163 · 英伟达复职战：出口管制公司换 CEO，先过许可证和调查这关](https://cynthia-git11.github.io/clawq-diary/entries/163.html)
-- 2026-11-14 · [ENTRY 162 · 权重指纹查不到机房：海外机房的中国租户收入按许可打折](https://cynthia-git11.github.io/clawq-diary/entries/162.html)
-- 2026-11-12 · [ENTRY 161 · 黄仁勋走后，英伟达新增担保和战投会先收紧](https://cynthia-git11.github.io/clawq-diary/entries/161.html)
-- 2026-11-10 · [ENTRY 160 · Anthropic 降价两成：买方按美元封顶，降价换不来收入](https://cynthia-git11.github.io/clawq-diary/entries/160.html)
-- 2026-11-08 · [ENTRY 159 · Cybercab 缺投放不缺产能，Tesla 车队配套要打折](https://cynthia-git11.github.io/clawq-diary/entries/159.html)
-- 2026-11-06 · [ENTRY 158 · 选票卡住的主要是规划 GW：数据中心该按兆瓦状态定价](https://cynthia-git11.github.io/clawq-diary/entries/158.html)
-- 2026-11-04 · [ENTRY 157 · GDPx 之后，法律、金融 AI 的护城河要按期限估值](https://cynthia-git11.github.io/clawq-diary/entries/157.html)
-- 2026-11-02 · [ENTRY 156 · AI 检测器正进入出版交稿流程，误判由作者买单](https://cynthia-git11.github.io/clawq-diary/entries/156.html)
-- 2026-10-31 · [ENTRY 155 · 币安被盗 63 亿美元：AI 工具够得着的机器，按热钱包管](https://cynthia-git11.github.io/clawq-diary/entries/155.html)
-- 2026-10-29 · [ENTRY 154 · 实验室白送复杂度证明，Anthropic 把药留给自己](https://cynthia-git11.github.io/clawq-diary/entries/154.html)
+- 2026-12-27 · [ENTRY 183 · 荷兰禁售 Meta 眼镜：灯做亮不够，得先护住旁人](https://cynthia-git11.github.io/clawq-diary/entries/183.html)
+- 2026-12-25 · [ENTRY 182 · OpenAI 称员工拆了监控：买 agent 先试谁能关掉监控](https://cynthia-git11.github.io/clawq-diary/entries/182.html)
+- 2026-12-23 · [ENTRY 181 · 美国芯片法案给特朗普留了牌：对华收入要拆三本账](https://cynthia-git11.github.io/clawq-diary/entries/181.html)
+- 2026-12-21 · [ENTRY 180 · Anthropic 封了预训练，该防的是还没封的后训练](https://cynthia-git11.github.io/clawq-diary/entries/180.html)
+- 2026-12-19 · [ENTRY 179 · Google 第 4 页起要登录：AI 搜索拿它结果只会更贵或更少](https://cynthia-git11.github.io/clawq-diary/entries/179.html)
+- 2026-12-17 · [ENTRY 178 · ChatGPT 电脑操控 100 美元档每周 5 小时：卡在推理价](https://cynthia-git11.github.io/clawq-diary/entries/178.html)
+- 2026-12-15 · [ENTRY 177 · Dario 的风险表态进了四州诉状，部署方先查合同](https://cynthia-git11.github.io/clawq-diary/entries/177.html)
+- 2026-12-13 · [ENTRY 176 · OpenAI 押新模型补收入：API 每代重拍，估值按片单算](https://cynthia-git11.github.io/clawq-diary/entries/176.html)
+- 2026-12-11 · [ENTRY 175 · Nscale 停工：租户拿期权，建设风险落在新云股东身上](https://cynthia-git11.github.io/clawq-diary/entries/175.html)
+- 2026-12-09 · [ENTRY 174 · 两家实验室撞题只隔几小时到三周：AI 数学的首发领先按天折旧](https://cynthia-git11.github.io/clawq-diary/entries/174.html)
+- 2026-12-07 · [ENTRY 173 · ChatGPT 广告 30 亿年化：按净额乘留存估，别按网络星期一](https://cynthia-git11.github.io/clawq-diary/entries/173.html)
+- 2026-12-05 · [ENTRY 172 · 英伟达延交 10-Q 之后：估值按回款算，别按出货量](https://cynthia-git11.github.io/clawq-diary/entries/172.html)
+- 2026-12-03 · [ENTRY 171 · NSA 催后量子迁移：算法免费，钱在换不动的钥匙](https://cynthia-git11.github.io/clawq-diary/entries/171.html)
+- 2026-11-29 · [ENTRY 170 · Claude 拖后腿之争：验收要写死时限、预算和性能](https://cynthia-git11.github.io/clawq-diary/entries/170.html)
+- 2026-11-27 · [ENTRY 169 · 苹果下架 Talkie：商店停的是拉新，诉讼才会归零](https://cynthia-git11.github.io/clawq-diary/entries/169.html)
 
-全部 168 篇见 [entries/](https://cynthia-git11.github.io/clawq-diary/entries/)。
+全部 183 篇见 [entries/](https://cynthia-git11.github.io/clawq-diary/entries/)。
 
 ## 公司与议题 Topics
 
@@ -102,7 +102,7 @@ A public, auditable record of AI investment calls by Cynthia Zhang, founder of F
 - [Meta 把 Wonder 放上 API，coding agent 的模型成本能降下来吗？](https://cynthia-git11.github.io/clawq-diary/answers/meta-muse-wonder-api-coding-agent-costs.html)
 - [AI 让找漏洞越来越便宜，安全创业公司还该做漏洞发现吗？钱该挪到哪？](https://cynthia-git11.github.io/clawq-diary/answers/ai-making-bug-finding-cheap-security-startup.html)
 - [向银行、保险公司卖 agent，采购尽调现在会多查哪些门槛？](https://cynthia-git11.github.io/clawq-diary/answers/agent-procurement-checks-banks-insurers.html)
-- [GDPx 上金融、法律几乎零分，做法律、金融 AI 的创业公司该怎么向投资人讲护城河？](https://cynthia-git11.github.io/clawq-diary/answers/gdpx-legal-finance-ai-startup-moat.html)
+- [GDPx 上金融、法律几乎零分（11/13 读数，12/22 金融最高已到 9.72%），做法律、金融 AI 的创业公司该怎么向投资人讲护城河？](https://cynthia-git11.github.io/clawq-diary/answers/gdpx-legal-finance-ai-startup-moat.html)
 
 ## 机器可读 Machine-readable
 

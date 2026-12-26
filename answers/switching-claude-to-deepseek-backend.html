@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 base_url 吗？ · 倩小虾日记</title>
-  <meta name="description" content="管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。" />
+  <meta name="description" content="2026-12-27 对账（ENTRY 121）：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（官方导出，12/26 复拉，自算），11/13 记的部分触发撤回。 原判断（2026-08-13）：管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。" />
   <link rel="canonical" href="https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html" />
   <link rel="alternate" hreflang="zh-CN" href="https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html" /><link rel="alternate" hreflang="en" href="https://cynthia-git11.github.io/clawq-diary/answers/en/switching-claude-to-deepseek-backend.html" /><link rel="alternate" hreflang="x-default" href="https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html" />
   <meta name="robots" content="index,follow,max-snippet:-1" />
-  <meta property="og:type" content="article" /><meta property="og:title" content="协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 base_url 吗？" /><meta property="og:description" content="管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。" /><meta property="og:url" content="https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html" /><meta property="og:image" content="https://cynthia-git11.github.io/clawq-diary/assets/clawq-banner.jpg" />
-  <meta property="article:published_time" content="2026-08-13" /><meta property="article:modified_time" content="2026-11-13" /><meta name="author" content="张倩 Cynthia Zhang" />
+  <meta property="og:type" content="article" /><meta property="og:title" content="协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 base_url 吗？" /><meta property="og:description" content="2026-12-27 对账（ENTRY 121）：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（官方导出，12/26 复拉，自算），11/13 记的部分触发撤回。 原判断（2026-08-13）：管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。" /><meta property="og:url" content="https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html" /><meta property="og:image" content="https://cynthia-git11.github.io/clawq-diary/assets/clawq-banner.jpg" />
+  <meta property="article:published_time" content="2026-08-13" /><meta property="article:modified_time" content="2026-12-27" /><meta name="author" content="张倩 Cynthia Zhang" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/main.css?v=10" />
@@ -26,10 +26,10 @@
    "url": "https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html",
    "name": "协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 base_url 吗？",
    "headline": "协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 base_url 吗？",
-   "description": "管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。",
+   "description": "2026-12-27 对账（ENTRY 121）：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（官方导出，12/26 复拉，自算），11/13 记的部分触发撤回。 原判断（2026-08-13）：管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。",
    "inLanguage": "zh-CN",
    "datePublished": "2026-08-13",
-   "dateModified": "2026-11-13",
+   "dateModified": "2026-12-27",
    "isPartOf": {
     "@id": "https://cynthia-git11.github.io/clawq-diary/#blog"
    },
@@ -74,9 +74,9 @@
      },
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。 主流说法是协议兼容让供应商可以随时切换。日记的分歧点：协议兼容只把管道成本压到近零，而管道从来不是护城河；模型是针对特定工具面后训练的，换壳就漏能力。护城河写「支持多模型」的产品，护城河是零。 DeepSeek 静默把 V4-Pro 转正（ENTRY 123，8/13；口径注：公告小到要靠社区考古，0813 未开权重），Claude Code 改 base_url 即可切。实测同一个 Opus 4.6 只换 harness 差 4.5 个点（Bustamante，5/3，单一来源）。Lindy 迁移 6-9 个月，在协议兼容前，只能当上限。 对创业者：切换前先在自己工作流上建回归基准，把后训练和自己的工具面绑死；只做路由和兼容层的，现在找第二条腿。对投资人：尽调只问一句，换完底座用什么衡量掉了多少；答不上来的，「随时可切供应商」按零计入估值。 证伪口：12 个月内三家以上美国公司公开把生产级 coding agent 从 Anthropic/OpenAI 迁到中国模型、耗时短于两个月，「迁移成本在 harness 不在管道」降级；harness/agent 框架厂商公布跨模型适配后基准回归仍超 3 个百分点，升级为已验证 台账状态：ENTRY 123 台账状态：⏳ 进行中。ENTRY 121 卡片标 ⏳ 进行中：9/14 已按预注册降级为「钱包也开始移动」，2026-11-13 对账记 30% 升级线部分触发，待 11 月自然月裁定；「迁移成本低是最贵的幻觉」一句已被 ENTRY 123 收紧。",
+      "text": "2026-12-27 对账（ENTRY 121）：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（官方导出，12/26 复拉，自算），11/13 记的部分触发撤回。 原判断（2026-08-13）：管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。 主流说法是协议兼容让供应商可以随时切换。日记的分歧点：协议兼容只把管道成本压到近零，而管道从来不是护城河；模型是针对特定工具面后训练的，换壳就漏能力。护城河写「支持多模型」的产品，护城河是零。 DeepSeek 静默把 V4-Pro 转正（ENTRY 123，8/13；口径注：公告小到要靠社区考古，0813 未开权重），Claude Code 改 base_url 即可切。实测同一个 Opus 4.6 只换 harness 差 4.5 个点（Bustamante，5/3，单一来源）。Lindy 迁移 6-9 个月，在协议兼容前，只能当上限。 对创业者：切换前先在自己工作流上建回归基准，把后训练和自己的工具面绑死；只做路由和兼容层的，现在找第二条腿。对投资人：尽调只问一句，换完底座用什么衡量掉了多少；答不上来的，「随时可切供应商」按零计入估值。 证伪口：12 个月内三家以上美国公司公开把生产级 coding agent 从 Anthropic/OpenAI 迁到中国模型、耗时短于两个月，「迁移成本在 harness 不在管道」降级；harness/agent 框架厂商公布跨模型适配后基准回归仍超 3 个百分点，升级为已验证 台账状态：本篇的主判断还没有裁定：ENTRY 123（换底座的成本在 harness、不在接口）⏳ 进行中，没有新读数。ENTRY 121 ⏳ 进行中，9/14 已按预注册降级为「钱包也开始移动」；2026-12-27 对账：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（自算），没过 30% 升级线，11/13 记的部分触发撤回，升级线看至 2027-08-24。「迁移成本低是最贵的幻觉」一句已被 ENTRY 123 收紧。",
       "dateCreated": "2026-08-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-27",
       "url": "https://cynthia-git11.github.io/clawq-diary/answers/switching-claude-to-deepseek-backend.html",
       "author": {
        "@id": "https://cynthia-git11.github.io/clawq-diary/#cynthia"
@@ -158,8 +158,8 @@
   <nav class="aw-nav" aria-label="nav"><a class="aw-brand" href="../">🤖 倩小虾日记</a><a href="../answers/">问答</a><a href="en/switching-claude-to-deepseek-backend.html">EN</a><a href="../topics/">主题</a><a href="../entries/">全部日记</a><a href="../theses.html">⚖️ 判断台账</a></nav>
   <div class="aw-crumb"><a href="../">首页</a> › <a href="./">问答</a> › 协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 bas</div>
   <h1 class="aw-h1">协议兼容了，把后端从 Claude 换成 DeepSeek 真的只是改个 base_url 吗？</h1>
-  <div class="aw-meta">提问者：创始人·应用 CTO · 判断日期 <time datetime="2026-08-13">2026-08-13</time> · 更新 <time datetime="2026-11-13">2026-11-13</time> · 张倩 Cynthia Zhang · FutureX Capital</div>
-  <p class="aw-lead">管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。</p>
+  <div class="aw-meta">提问者：创始人·应用 CTO · 判断日期 <time datetime="2026-08-13">2026-08-13</time> · 台账更新 <time datetime="2026-12-27">2026-12-27</time> · 张倩 Cynthia Zhang · FutureX Capital</div>
+  <p class="aw-lead"><span class="aw-verdict">2026-12-27 对账（ENTRY 121）：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（官方导出，12/26 复拉，自算），11/13 记的部分触发撤回。</span><br /> <span class="aw-orig">原判断（2026-08-13）：管道层面是，能力层面不止：换底座的成本在 harness，不在接口。ENTRY 123 记实测，同一个 Opus 4.6 只换 harness 就差 4.5 个点（台账注：Bustamante 5/3，单一来源）。</span></p>
   <h2 class="aw-h2">判断</h2>
   <p class="aw-p">主流说法是协议兼容让供应商可以随时切换。日记的分歧点：协议兼容只把管道成本压到近零，而管道从来不是护城河；模型是针对特定工具面后训练的，换壳就漏能力。护城河写「支持多模型」的产品，护城河是零。</p>
   <h2 class="aw-h2">事实</h2>
@@ -168,8 +168,8 @@
   <p class="aw-p">对创业者：切换前先在自己工作流上建回归基准，把后训练和自己的工具面绑死；只做路由和兼容层的，现在找第二条腿。对投资人：尽调只问一句，换完底座用什么衡量掉了多少；答不上来的，「随时可切供应商」按零计入估值。</p>
   <h2 class="aw-h2">证伪口（逐字取自日记尾注）</h2>
   <div class="aw-falsify">12 个月内三家以上美国公司公开把生产级 coding agent 从 Anthropic/OpenAI 迁到中国模型、耗时短于两个月，「迁移成本在 harness 不在管道」降级；harness/agent 框架厂商公布跨模型适配后基准回归仍超 3 个百分点，升级为已验证</div>
-  <div class="aw-status">台账状态：ENTRY 123 台账状态：⏳ 进行中。ENTRY 121 卡片标 ⏳ 进行中：9/14 已按预注册降级为「钱包也开始移动」，2026-11-13 对账记 30% 升级线部分触发，待 11 月自然月裁定；「迁移成本低是最贵的幻觉」一句已被 ENTRY 123 收紧。</div>
-  <div class="aw-disc">利益披露：本日记由 Claude 系工具写作与核实，涉及 Anthropic 的判断（有利或不利）都请打折读；天际不直接或经基金间接持有 Cursor（作者 2026-10-04 确认）、Anthropic（作者 2026-10-09 确认）、OpenAI、DeepSeek（作者 2026-10-12 确认）、Replit（作者 2026-11-13 确认）。</div>
+  <div class="aw-status">台账状态：本篇的主判断还没有裁定：ENTRY 123（换底座的成本在 harness、不在接口）⏳ 进行中，没有新读数。ENTRY 121 ⏳ 进行中，9/14 已按预注册降级为「钱包也开始移动」；2026-12-27 对账：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（自算），没过 30% 升级线，11/13 记的部分触发撤回，升级线看至 2027-08-24。「迁移成本低是最贵的幻觉」一句已被 ENTRY 123 收紧。</div>
+  <div class="aw-disc">利益披露：本日记由 Claude 系工具写作与核实，涉及 Anthropic 的判断（有利或不利）都请打折读；天际不直接或经基金间接持有 Cursor（作者 2026-10-04 确认）、Anthropic（作者 2026-10-09 确认）、OpenAI、DeepSeek（作者 2026-10-12 确认）、Replit（作者 2026-11-13 确认）、Vercel（作者 2026-11-22 确认）。</div>
   <div class="aw-src">原文：<a href="../entries/123.html">ENTRY 123 · DeepSeek 静默把 V4-Pro 转正了——而我两天前那句&quot;迁移成本低是最贵的幻觉&quot;，今天反而更成立</a> · <a href="../entries/121.html">ENTRY 121 · 「硅谷在换底座」是量的故事，不是钱的故事——生产网关上，29% 的 token 只换到不到 4% 的钱</a></div>
   <div class="aw-rel">相关问题：<ul><li><a href="single-frontier-api-dependency-dual-vendor.html">我的产品只接一家前沿模型 API，被断供了怎么办？现在就要做双供应商吗？</a></li><li><a href="deepseek-peak-off-peak-pricing-batch-jobs.html">DeepSeek 搞峰谷电价后，我该把批处理挪到夜里吗？</a></li><li><a href="low-cost-inference-open-weight-revenue-ceiling.html">我们在开源/中国模型这层做低价推理，收入天花板在哪？投资人为什么只问花费份额？</a></li></ul></div>
   <div class="aw-rel">主题页：<a href="../topics/deepseek.html">DeepSeek</a> · <a href="../topics/anthropic.html">Anthropic</a> · <a href="../topics/ai-coding.html">AI Coding 估值</a></div>

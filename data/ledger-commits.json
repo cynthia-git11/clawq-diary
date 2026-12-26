@@ -563,5 +563,95 @@
   "date": "2026-11-25",
   "via": "title"
  },
+ "169": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "170": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "171": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "172": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "173": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "174": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "175": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "176": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "177": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "178": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "179": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "180": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "181": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "182": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
+ "183": {
+  "commit": "dd2d9ec78b45fe58acc01ad2d9bfd7445a580e05",
+  "at": "2026-12-27T01:03:54+09:00",
+  "date": "2026-12-27",
+  "via": "title"
+ },
  "_doc": "First public commit per ledger call, frozen 2026-11-21: `git log --reverse -S '<entry title>' -- index.html`, each checked by hand (the commit adds the title, its parent lacks it; commit date within two days of the entry date except marked backfills). ids were renumbered on 2026-06-13, so id=\"entry-N\" is not used for old entries. date = Beijing time (UTC+8). New calls are added by scripts/gen-ledger.py on the run after they are committed, only if that commit has id=\"entry-N\" with the same title."
 }
