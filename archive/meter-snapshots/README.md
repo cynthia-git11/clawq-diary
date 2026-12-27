@@ -25,3 +25,7 @@
 | 2026-10-31 13:13 CST | openrouter.ai/rankings | 2026-10-31-openrouter-rankings-wayback.html.gz | 互联网档案馆存档 web.archive.org/web/20261031051341，2026-12-28 补取，原始 2,538,948 bytes，页面数据到 2026-10-30；同上 |
 | 2026-11-30 11:00 CST | openrouter.ai/rankings | 2026-11-30-openrouter-rankings-wayback.html.gz | 互联网档案馆存档 web.archive.org/web/20261130030006，2026-12-28 补取，原始 813,043 bytes，页面数据到 2026-11-29；同上 |
 | 2026-12-28 01:19 CST | openrouter.ai/rankings | 2026-12-28-openrouter-rankings.html.gz | curl 直连，HTTP 200，原始 868,762 bytes，页面数据到 2026-12-26（ENTRY 127 承诺按月归档） |
+| 2026-12-19 00:49 CST | openrouter.ai 模型页公开 JSON：Kimi K3.1 Pro 各 endpoint 近 30 分钟请求数 | 2026-12-19-openrouter-kimi-k31pro-endpoints-0049.json.gz | ENTRY 152 的 12/27 读数引用，不在约定时段（北京 06:00–07:00）；月之暗面自营占 1.2% |
+| 2026-12-26 22:20、22:35 CST | openrouter.ai 模型页公开 JSON：Kimi K3.1 Pro 各 endpoint 近 30 分钟请求数 | 2026-12-26-openrouter-kimi-k31pro-endpoints-2220 / -2235（.json.gz） | 同上，不在约定时段；1.4%、1.1% |
+| 2026-12-28 00:56 CST | openrouter.ai 模型页公开 JSON：Kimi K3.1 Pro 各 endpoint 近 30 分钟请求数 | 2026-12-28-openrouter-kimi-k31pro-endpoints-0056.json.gz | 接口试拉，不在约定时段；2.0% |
+| 2026-12-28 06:32、06:50 CST | openrouter.ai 模型页公开 JSON：Kimi K3.1 Pro 各 endpoint 近 30 分钟请求数 | 2026-12-28-openrouter-kimi-k31pro-endpoints-0632 / -0650（.json.gz） | ENTRY 152 在 11/13 之后第一次按约定时段存档；7.4%、7.3%（自营两个 endpoint 请求数之和 ÷ 全部 endpoint；接口缓存标称 5 分钟，过期后最多还可再用 10 分钟，06:50 那次拿到的是约 5 分半前的缓存，仍在约定时段内；06:05 那次没拉到） |
