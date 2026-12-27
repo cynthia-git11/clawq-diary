@@ -120,7 +120,7 @@ for m in re.finditer(r'<div id="entry-(\d+)"[^>]*>', idx):
     # scripts/entry_dates.py written_of, the same rule the machine timestamps use (scripts/machine_dates.py)
     try: written = ED.written_of(blk, dtxt, date_d)
     except ValueError as e: die(f"ENTRY {n}: {e}")
-    E[n] = dict(raw=raw.strip(), title=strip(raw), date=date_d, written=written)
+    E[n] = dict(raw=raw.strip(), title=strip(raw), date=date_d, written=written, text=strip(blk))
 import hub_sync as HS
 import llms_sections as LS
 try: SITE = HS.site_state(idx)
@@ -137,6 +137,15 @@ BADGE = {v: k for k, v in STATUS.items()}
 themes = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(r'<h2 class="theme">(.*?)<span class="en">(.*?)</span></h2>', th)]
 over = json.load(open(os.path.join(ROOT, "data/ledger-overrides.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/ledger-overrides.json")) else {}
 CORR = {int(k): v for k, v in over.get("correction_entry", {}).items()}
+# 2026-12-28: resolution dates copied by hand for cards that state them in free wording (RB_RE only reads fixed forms). Each row must quote
+# the card or the entry verbatim (words) and is removed once that part is settled; a row left behind after its date counts as overdue.
+RDATES = {int(k): v for k, v in over.get("resolve_dates", {}).items() if k.isdigit()}
+# window=true: last day of an observation window (ruled when the data is out), never overdue. resolve_done: a date still printed on the card for a
+# part that is already settled (same verbatim rule). short_zh: readable names for the due list where the claim line is too long.
+RDONE = {int(k): v for k, v in over.get("resolve_done", {}).items() if k.isdigit()}
+SHORT = {int(k): v for k, v in over.get("short_zh", {}).items() if k.isdigit()}
+PEND = {int(k): v for k, v in over.get("status_pending", {}).items() if k.isdigit()}   # window over, reconciled, status left to the author
+squash = lambda x: re.sub(r"\s+", "", x)
 en_map = json.load(open(os.path.join(ROOT, "data/entries-en-map.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/entries-en-map.json")) else {}
 calls = []
 for m in CARD_RE.finditer(th):
@@ -179,7 +188,19 @@ for m in CARD_RE.finditer(th):
         rtext = rest[:j]
     rds = sorted(READ_RE.findall(ev)); last_reading = rds[-1] if rds else None
     rb = sorted({x for g in RB_RE.findall(ev) for x in g if x})
+    hand = RDATES.get(n, [])   # also on a settled card when one part of it is still being watched
+    hay = squash(ev) + "\n" + squash(E[n]["text"])
+    for x in hand:
+        if squash(x["words"]) not in hay: die(f"card {n}: ledger-overrides resolve_dates {x['date']} quotes words that are on neither the card nor the entry")
+    done = RDONE.get(n, [])
+    for x in done:
+        if squash(x["words"]) not in hay: die(f"card {n}: ledger-overrides resolve_done {x['date']} quotes words that are on neither the card nor the entry")
+    rb = sorted((set(rb) - {x["date"] for x in done}) | {x["date"] for x in hand})
+    soft = {x["date"] for x in hand if x.get("window")} - {x["date"] for x in hand if not x.get("window")}
+    what = {}
+    for x in hand: what[x["date"]] = "；".join(dict.fromkeys([w for w in (what.get(x["date"]), x["what"]) if w]))
     resolve_by = rb[-1] if rb else None
+    late = sorted({x["date"] for x in hand if x["date"] < TODAY and not x.get("window")} | ({resolve_by} if status == "open" and resolve_by and resolve_by < TODAY and resolve_by not in soft else set()))
     next_res = next((x for x in rb if x >= TODAY), None)
     rr = RETR_RE.findall(rtext) if rtext else []
     retracted = rr[0] if rr and status == "corrected" else None
@@ -200,7 +221,9 @@ for m in CARD_RE.finditer(th):
         written_date=written, backfill=written > event, status=status, reconciled=reconciled, reconcile_note=rtext or None,
         last_reading=last_reading, resolve_dates=rb, resolve_by=resolve_by, next_resolution=next_res,
         unresolvable=bool(re.search(r"对账：[^）]*裁定源缺失", ev)),
-        overdue=bool(status == "open" and resolve_by and resolve_by < TODAY), correction_entry=ce, corrected_on=corrected_on,
+        resolve_what=what or None,
+        overdue=bool(late), late_dates=late or None,
+        window_passed=sorted(d for d in soft if d < TODAY) or None, correction_entry=ce, corrected_on=corrected_on,
         retracted=retracted, subclaim_judged_wrong=judged_wrong, falsifier="证伪口" in ev,
         acceptance_line=("证伪口" not in ev) and bool(re.search(r"验收|回滚", ev)), coi=bool(COI_RE.search(claim_zh + ev)),
         url_zh=f"{BASE}entries/{n}.html", url_en=url_en, claim_zh=claim_zh, claim_en=claim_en,
@@ -253,7 +276,7 @@ fwd = [c for c in calls if not c["backfill"]]; bf = [c for c in calls if c["back
 res = lambda L: sum(1 for c in L if c["status"] != "open")
 corr = [c for c in calls if c["status"] == "corrected" and c["corrected_on"]]
 lags = sorted(days(c["written_date"], c["corrected_on"]) for c in corr)
-updated = max([c["written_date"] for c in calls] + [c["reconciled"] for c in calls if c["reconciled"]] + [c["corrected_on"] for c in corr])
+updated = max([c["written_date"] for c in calls] + [c["last_reading"] for c in calls if c["last_reading"]] + [c["reconciled"] for c in calls if c["reconciled"]] + [c["corrected_on"] for c in corr])
 stats = dict(total=len(calls), verified=S["verified"], corrected=S["corrected"], partly=S["partly"], open=S["open"],
              resolved=len(calls) - S["open"], unresolvable=sum(c["unresolvable"] for c in calls),
              overdue=sum(c["overdue"] for c in calls), open_no_date_parsed=sum(1 for c in calls if c["status"] == "open" and not c["resolve_by"]),
@@ -286,7 +309,7 @@ if prev:
 
 # ---------------- data/ledger.json + ledger.csv ----------------
 PUB = ["call_id", "entry", "theme_zh", "theme_en", "event_date", "day", "written_date", "backfill", "status", "reconciled", "reconcile_note",
-       "last_reading", "resolve_dates", "resolve_by", "next_resolution", "unresolvable", "overdue", "correction_entry", "corrected_on", "retracted",
+       "last_reading", "resolve_dates", "resolve_what", "resolve_by", "late_dates", "window_passed", "next_resolution", "unresolvable", "overdue", "correction_entry", "corrected_on", "retracted",
        "subclaim_judged_wrong", "falsifier", "acceptance_line", "coi", "url_zh", "url_en", "claim_zh",
        "claim_en", "first_commit", "first_commit_date", "first_commit_url", "commit_lag_days"]
 by_n = sorted(calls, key=lambda c: c["entry"])
@@ -357,7 +380,7 @@ t = CARD_RE.sub(fix_card, t)
 s0 = t.find('<div class="score">')
 if s0 < 0: die('theses.html: <div class="score"> not found')
 note = (f'已裁定 {stats["resolved"]} / {T}（✓+✗+◐） · 事前写下的 {stats["forward"]} 条中已裁定 {stats["resolved_forward"]}；事后补记 {stats["backfilled"]} 条中已裁定 {stats["resolved_backfilled"]}（补记单独计数）'
-        f' · 裁定源缺失 {stats["unresolvable"]} · 逾期未裁 {stats["overdue"]} · 进行中且未从卡片解析出终审日 {stats["open_no_date_parsed"]}（以卡片原文为准）'
+        f' · 裁定源缺失 {stats["unresolvable"]} · 逾期未裁 {stats["overdue"]}（截至 {TODAY}）· 进行中且没有待裁日期 {stats["open_no_date_parsed"]}'
         f' · 逐条数据 <a href="ledger.csv">ledger.csv</a> · <a href="data/ledger.json">ledger.json</a> · <a href="theses-en.html" hreflang="en">English</a>')
 score = ('<div class="score">\n'
          f'    <div class="s ok"><div class="v">{S["verified"]}</div><div class="l">✓ 已验证 Verified</div></div>\n'
@@ -365,7 +388,30 @@ score = ('<div class="score">\n'
          f'    <div class="s part"><div class="v">{S["partly"]}</div><div class="l">◐ 部分成立 Partly right</div></div>\n'
          f'    <div class="s open"><div class="v">{S["open"]}</div><div class="l">⏳ 进行中 Open</div></div>\n'
          f'    <div class="s-note">{note}</div>\n  </div>')
-t = t[:s0] + score + t[block_at(t, s0):]
+h_zh = (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=90)).isoformat()
+zrows = []
+for c in calls:
+    if c["status"] not in ("open", "partly") and c["entry"] not in RDATES: continue
+    for d in c["resolve_dates"]:
+        w = (c["resolve_what"] or {}).get(d, "")
+        if d <= h_zh and (d >= TODAY or d in (c["late_dates"] or []) + (c["window_passed"] or [])): zrows.append((d, c["entry"], w, c))
+zrows.sort(key=lambda x: (x[0], x[1]))
+def z_li(d, n, w, c):
+    ttl = SHORT.get(n) or re.sub(r"（[^（）]*补记[^（）]*）", "", c["claim_zh"]); ttl = re.split(r"[：:——。；]", ttl)[0] if len(ttl) > 34 and n not in SHORT else ttl
+    late = "" if d >= TODAY else ('<b class="late">观察期已过，等数据</b> ' if d in (c["window_passed"] or []) else '<b class="late">逾期未裁</b> ')
+    return f'      <li data-d="{d}"' + (' data-w="1"' if any(x["date"] == d and x.get("window") for x in RDATES.get(n, [])) else '') + f'><b>{d}</b>{late}<a href="#call-{n}">ENTRY {n}</a> {esc(ttl)}' + (f'<span>{esc(w)}</span>' if w else "") + "</li>\n"
+PEND = {k: v for k, v in PEND.items() if any(c["entry"] == k and c["status"] in ("open", "partly") for c in calls)}
+PEND_ZH = ("；ENTRY " + "、".join(str(k) for k in sorted(PEND)) + " 已对过账、状态待作者定") if PEND else ""
+PEND_EN = (", and ENTRY " + " and ".join(str(k) for k in sorted(PEND)) + " have been reconciled and wait for the author to set a status") if PEND else ""
+pend = ("另有 " + str(len(PEND)) + " 条已对过账、但判不了对错，状态待作者定：" + "；".join(f'<a href="#call-{k}">ENTRY {k}</a>（{esc(v)}）' for k, v in sorted(PEND.items())) + "。") if PEND else ""
+# between two runs of this script the page marks passed dates itself (Beijing date)
+DUEJS = ('<script>(function(){var t=new Date(Date.now()+288e5).toISOString().slice(0,10);document.querySelectorAll(".due li[data-d]").forEach(function(l){'
+         'if(l.dataset.d<t&&!l.querySelector(".late")){var b=document.createElement("b");b.className="late";b.textContent=l.dataset.w?"观察期已过，等数据":"逾期未裁";l.firstElementChild.after(b)}})})()</script>')
+upz = ("<!-- gen:upcoming-zh -->\n" + f'  <details class="due" open>\n    <summary>接下来 90 天要裁定（{len(zrows)}）<i>{TODAY} 更新</i></summary>\n    <ul>\n' + "".join(z_li(*x) for x in zrows)
+       + '    </ul>\n    <p>日期出自原文：只写到月或季度的取最后一天，只写「一年内」这类期限的从写作日起算。到期没裁的会一直挂在这里，标「逾期未裁」；要等数据公布或到终审才裁的，标「观察期已过，等数据」，不算逾期。' + pend + '</p>\n  </details>\n  ' + DUEJS + '\n  <!-- /gen:upcoming-zh -->') if zrows else "<!-- gen:upcoming-zh --><!-- /gen:upcoming-zh -->"
+t = re.sub(r"\s*<!-- gen:upcoming-zh -->.*?<!-- /gen:upcoming-zh -->", "", t, flags=re.S)
+s0 = t.find('<div class="score">')
+t = t[:s0] + score + "\n  " + upz + t[block_at(t, s0):]
 # method paragraph: computed correction-lag sentence replaces 「两次 ✗ 的发现-认错用时……」
 batch = sorted({c["corrected_on"] for c in corr if not c["correction_entry"]})
 nb = sum(1 for c in corr if not c["correction_entry"])
@@ -384,7 +430,10 @@ if 'hreflang="en" href="' + BASE + 'theses-en.html"' not in t:
 CSS_ADD = ("  /* gen-ledger */.s.part{background:rgba(196,137,23,.08)}.s.part .v{color:#9a6a00}"
            ".s-note{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.8;text-align:center}.s-note a{border-bottom:1px dashed var(--border2)}"
            ".when .lg{display:block;margin-top:6px}.when .lg em{display:block;font-style:normal;font-weight:700;color:#7a5400}"
-           ".when .lg a{display:block;margin-top:4px;color:var(--muted);font-size:11px;border-bottom:1px dashed var(--border2)}.method a{border-bottom:1px dashed var(--border2)}\n")
+           ".when .lg a{display:block;margin-top:4px;color:var(--muted);font-size:11px;border-bottom:1px dashed var(--border2)}.method a{border-bottom:1px dashed var(--border2)}"
+           ".due{margin:-14px 0 34px;border:1px solid var(--border);border-radius:14px;padding:14px 18px;background:#fff}.due summary{font-weight:800;font-size:15px;cursor:pointer}.due summary i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:10px}"
+           ".due ul{list-style:none;margin:10px 0 0;padding:0}.due li{padding:9px 0;border-top:1px solid var(--border);font-size:14px;line-height:1.7}.due li b{margin-right:10px;font-variant-numeric:tabular-nums}"
+           ".due li a,.due p a{font-weight:700;margin-right:6px;border-bottom:1px dashed var(--border2)}.due li span{display:block;color:var(--muted);font-size:13px}.due .late{color:#b3261e}.due p{margin:10px 0 0;font-size:12px;color:var(--muted)}\n")
 if "/* gen-ledger */" in t: t = re.sub(r"  /\* gen-ledger \*/[^\n]*\n", lambda _: CSS_ADD, t, count=1)
 else: t = t.replace("</style>", CSS_ADD + "</style>", 1)
 # lede 「这本日记写到 Day N、N 篇」 = index.html (buildN.py replaces exactly the previous Day / count once)
@@ -439,13 +488,16 @@ body = sec("corrected", f"Publicly corrected ({S['corrected']})", "newest correc
 body += sec("partly", f"Partly right ({S['partly']})", "◐ 部分成立") + "".join(en_row(c) for c in page_order if c["status"] == "partly")
 body += sec("verified", f"Verified ({S['verified']})", "✓ 已验证") + "".join(en_row(c) for c in page_order if c["status"] == "verified")
 horizon = (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=180)).isoformat()
-up = sorted([c for c in calls if c["status"] in ("open", "partly") and c["next_resolution"] and c["next_resolution"] <= horizon], key=lambda c: (c["next_resolution"], c["entry"]))
-uli = "".join(f'    <li>{c["next_resolution"]} · <a href="#call-{c["entry"]}">ENTRY {c["entry"]}</a> · {esc(c["claim_en"]) if c["claim_en"] else "Chinese-only entry"}'
-              + (f' (later date on the card: {c["resolve_by"]})' if c["resolve_by"] != c["next_resolution"] else "") + '</li>\n' for c in up) \
-      or "    <li>No resolution date machine-read from the cards falls in the next 180 days.</li>\n"
-body += sec("upcoming", f"Upcoming resolutions ({len(up)})", f"dates machine-read from the cards, {TODAY} to {horizon}") + f'  <ul class="up">\n{uli}  </ul>\n'
-body += (f'  <p class="lede" style="font-size:13px">Only dates written in fixed forms on the card (final resolution, review-until, deadline) are read; '
-         f'{stats["open_no_date_parsed"]} open calls have none in those forms, and some state test windows in their own wording — see each Chinese card.</p>\n')
+up = sorted([c for c in calls if (c["status"] in ("open", "partly") or c["entry"] in RDATES) and c["next_resolution"] and c["next_resolution"] <= horizon], key=lambda c: (c["next_resolution"], c["entry"]))
+REC_EN = {118: "already marked wrong; only the Chinese labs' token share is still being watched", 140: "for the record only: both parts are already ruled"}
+late_c = sorted([(d, c) for c in calls for d in (c["late_dates"] or []) + (c["window_passed"] or [])], key=lambda x: (x[0], x[1]["entry"]))
+uli = "".join(f'    <li>{d} · <a href="#call-{c["entry"]}">ENTRY {c["entry"]}</a> · {esc(c["claim_en"]) if c["claim_en"] else "Chinese-only entry"} (' + ("overdue" if d in (c["late_dates"] or []) else "window over, waiting for data") + ')</li>\n' for d, c in late_c)
+uli += "".join(f'    <li>{c["next_resolution"]} · <a href="#call-{c["entry"]}">ENTRY {c["entry"]}</a> · {esc(c["claim_en"]) if c["claim_en"] else "Chinese-only entry"}'
+              + (f' (later date on the card: {c["resolve_by"]})' if c["resolve_by"] != c["next_resolution"] else "") + (f' ({REC_EN[c["entry"]]})' if c["entry"] in REC_EN else "") + '</li>\n' for c in up) \
+      or "    <li>No resolution date written on the cards falls in the next 180 days.</li>\n"
+body += sec("upcoming", f"Upcoming resolutions ({len(up) + len(late_c)})", f"dates as written on the cards, {TODAY} to {horizon}") + f'  <ul class="up">\n{uli}  </ul>\n'
+body += (f'  <p class="lede" style="font-size:13px">Dates are copied from the original text, a month or quarter is listed at its last day, and a period such as &ldquo;within a year&rdquo; is counted from the day it was written. '
+         f'{stats["open_no_date_parsed"]} open calls have no pending resolution date: most early ones never set one, some wait on an event{PEND_EN}. See each Chinese card.</p>\n')
 body += sec("open", f"Open ({S['open']})", "⏳ 进行中 · by theme")
 seen_th = []
 for c in page_order:
@@ -455,7 +507,7 @@ for te in seen_th:
     body += f'  <h3 class="theme">{esc(te)}<span class="en" lang="zh-CN">{esc(tz)}</span></h3>\n' + "".join(en_row(c) for c in page_order if c["status"] == "open" and c["theme_en"] == te)
 en_note = (f'Resolved {stats["resolved"]} of {T} (✓+✗+◐) · of {stats["forward"]} calls written before the outcome, {stats["resolved_forward"]} resolved; '
            f'of {stats["backfilled"]} retrospective entries, {stats["resolved_backfilled"]} resolved (counted separately)'
-           f' · resolution source missing {stats["unresolvable"]} · overdue {stats["overdue"]} · open with no final date machine-read from the card {stats["open_no_date_parsed"]}'
+           f' · resolution source missing {stats["unresolvable"]} · overdue {stats["overdue"]} · open with no pending resolution date {stats["open_no_date_parsed"]}'
            ' · data <a href="ledger.csv">ledger.csv</a> · <a href="data/ledger.json">ledger.json</a>')
 title_en = f"Cynthia Zhang's Public Judgment Ledger: {T} AI Investment Calls, Scored"
 desc_en = (f"Every major call from Cynthia Zhang's public AI investment diary, date-stamped and scored from the badges on the Chinese ledger: "
@@ -504,7 +556,7 @@ EN_PAGE = f"""<!DOCTYPE html>
   <div class="method">
     <h3>Method</h3>
     <p><b>Falsifiers.</b> Each call is logged with the date it was written. {stats["with_falsifier"]} of the {T} cards carry an explicit falsifier line (证伪口) stating what would prove the call wrong; {stats["with_acceptance_line"]} of the other {T - stats["with_falsifier"]} carry a verification-signal (验收) or rollback (回滚) line instead.</p>
-    <p><b>Status changes.</b> Status is the badge on the Chinese card. Changes are recorded on the card and added, never overwritten: {stats["resolved_with_dated_note"]} of the {stats["resolved"]} resolved calls carry a dated reconciliation note (「YYYY-MM-DD 对账」); the other {stats["resolved"] - stats["resolved_with_dated_note"]} were settled in the card's own text, which cites the entry or event that confirmed or overturned the call{f" ({ce_nonote} of them through a separate correction entry)" if ce_nonote else ""}.</p>
+    <p><b>Status changes.</b> Status is the badge on the Chinese card. Changes to a call are recorded on the card and added, never overwritten (errors of fact or wording are fixed in the text, with a dated note saying what changed): {stats["resolved_with_dated_note"]} of the {stats["resolved"]} resolved calls carry a dated reconciliation note (「YYYY-MM-DD 对账」); the other {stats["resolved"] - stats["resolved_with_dated_note"]} were settled in the card's own text, which cites the entry or event that confirmed or overturned the call{f" ({ce_nonote} of them through a separate correction entry)" if ce_nonote else ""}.</p>
     <p><b>Corrections are additions.</b> A wrong call is not deleted: the correction is added to the card next to the original text and, where there is one, published as a separate correction entry. {S["corrected"]} of {T} calls are publicly corrected; their dates are listed above.</p>
     <p><b>Git history.</b> The repository is public. Each call links to the commit in which its entry first appeared in index.html (dates in Beijing time, UTC+8); {stats["first_commit_linked"]} of {T} calls have that link (a new call is linked once its commit is on the public main branch). The wording at that commit may differ from today's page, and every later edit is in the same history.</p>
     <p><b>Retrospective entries are counted separately.</b> {stats["backfilled"]} entries were written after the event they discuss and are marked Retrospective with both dates. Of the {stats["resolved"]} resolved calls, {stats["resolved_forward"]} were written before the outcome and {stats["resolved_backfilled"]} are retrospective.</p>
@@ -551,20 +603,20 @@ OUT["llms.txt"] = LS.put(OUT["llms.txt"], "ledger",
 # Claim text is the card's own; a claim naming 天际 / FutureX / LP (holdings wording comes only from holdings.json) is not printed.
 h90 = (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=90)).isoformat()
 due = [c for c in up if c["next_resolution"] <= h90]
-n_nodate = sum(1 for c in calls if c["status"] in ("open", "partly") and not c["next_resolution"])
+n_nodate = sum(1 for c in calls if c["status"] in ("open", "partly") and not c["resolve_by"])
 def due_claim(c):
     t = c["claim_zh"]
+    if c["status"] == "corrected" and c["resolve_what"]: return c["resolve_what"][max(c["resolve_what"])]   # never reprint a withdrawn claim
     if re.search(r"天际|FutureX|\bLP\b", t) or any(b in t for b in LS.FORBIDDEN): return "判断原文见卡片"
     return t
-due_rows = [f'- {c["next_resolution"]} · ENTRY {c["entry"]} {ZH[c["status"]]}' + ("（补记）" if c["backfill"] else "") + f' · {due_claim(c)}'
+due_rows = [f'- {d} · ENTRY {c["entry"]} {ZH[c["status"]]} · ' + ('逾期未裁' if d in (c['late_dates'] or []) else '观察期已过，等数据') + f' · {due_claim(c)}' for d, c in late_c] + [f'- {c["next_resolution"]} · ENTRY {c["entry"]} {ZH[c["status"]]}' + ("（补记）" if c["backfill"] else "") + f' · {due_claim(c)}'
             + (f'（卡片另有更晚的裁定日 {c["resolve_by"]}）' if c["resolve_by"] != c["next_resolution"] else "")
             + f' → [theses.html#call-{c["entry"]}]({BASE}theses.html#call-{c["entry"]})' for c in due] \
-           or ["- 这 90 天内没有卡片以上述固定写法写明的裁定日。"]
+           or ["- 这 90 天内没有卡片写明的裁定日。"]
 try:
     OUT["llms.txt"] = LS.put(OUT["llms.txt"], "due",
-        f"## 即将裁定 Due for resolution\n\n{TODAY} 生成：其后 90 天内（至 {h90}）卡片写明了裁定日的判断，按日期排列。日期照抄卡片里固定写法的裁定日"
-        f"（终审 / 终裁 / 续看至 / 期限 / 维持 ⏳ 至），状态即台账页徽章。这不是完整清单：另有 {n_nodate} 个进行中或部分成立的判断没有用这些写法写出"
-        f"今后的裁定日（有的只写了证伪窗口），以卡片原文为准。英文台账的 180 天清单见 [theses-en.html#upcoming]({BASE}theses-en.html#upcoming)。\n\n"
+        f"## 即将裁定 Due for resolution\n\n{TODAY} 生成：其后 90 天内（至 {h90}）卡片写明了裁定日的判断，按日期排列。日期出自卡片或正文原文：只写到月或季度的取最后一天，只写「一年内」这类期限的从写作日起算"
+        f"，状态即台账页徽章。另有 {n_nodate} 个进行中或部分成立的判断没有待裁日期（早期条目多数没写，有的只写了触发事件{PEND_ZH}），以卡片原文为准。英文台账的 180 天清单见 [theses-en.html#upcoming]({BASE}theses-en.html#upcoming)。\n\n"
         + "\n".join(due_rows), before=("<!-- gen:answers -->", "<!-- gen:topics -->", "\n## 引用规范"))
 except ValueError as e: warn(f"llms.txt 即将裁定 block not updated: {e}")
 

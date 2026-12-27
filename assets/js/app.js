@@ -150,7 +150,13 @@
     setTimeout(() => {
       const target = document.querySelector(location.hash);
       if (target) {
-        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        // 2026-12-28: jump, do not animate (a smooth scroll over tens of thousands of px often stopped short); re-align once after images load
+        if (target.classList.contains('entry')) { target.style.transition = 'none'; target.style.opacity = '1'; target.style.transform = 'none'; }   // show it first: the fade-in offset (24px) skewed the landing point
+        const jump = () => target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        let moved = false;
+        ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+        jump();
+        if (document.readyState !== 'complete') window.addEventListener('load', () => { if (!moved) jump(); }, { once: true });
         target.style.boxShadow = '0 0 0 2px var(--claw2)';
         setTimeout(() => target.style.boxShadow = '', 2400);
       }

@@ -1,7 +1,7 @@
 {
  "name": "The ClawQ Judgment Ledger · 判断总账",
  "source": "https://cynthia-git11.github.io/clawq-diary/theses.html",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "temporal_coverage": "2026-05-09/2026-12-27",
  "generated_by": "scripts/gen-ledger.py (status = badge on the theses.html card; nothing inferred from prose)",
  "stats": {
@@ -13,7 +13,7 @@
   "resolved": 22,
   "unresolvable": 1,
   "overdue": 0,
-  "open_no_date_parsed": 54,
+  "open_no_date_parsed": 15,
   "backfilled": 37,
   "forward": 72,
   "resolved_forward": 21,
@@ -43,7 +43,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -77,7 +80,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -110,9 +116,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2028-05-17"
+   ],
+   "resolve_what": {
+    "2028-05-17": "有没有纯靠模型领先、组织平庸而胜出的案例"
+   },
+   "resolve_by": "2028-05-17",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2028-05-17",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -145,7 +158,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -179,7 +195,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -213,7 +232,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -247,7 +269,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -279,10 +304,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-02-17"
+   ],
+   "resolve_what": {
+    "2027-02-17": "Anthropic 挂牌 90 天的交易表现"
+   },
+   "resolve_by": "2027-02-17",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-02-17",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -314,9 +346,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2026-12-31"
+   ],
+   "resolve_what": {
+    "2026-12-31": "年底复盘：4 条特征能不能解释 2026 年的新晋独角兽"
+   },
+   "resolve_by": "2026-12-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -349,7 +388,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -383,7 +425,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -417,7 +462,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -451,7 +499,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -484,9 +535,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-03-09"
+   ],
+   "resolve_what": {
+    "2027-03-09": "国产端侧芯片加国产模型的三个季度窗口到头（日期为自算）"
+   },
+   "resolve_by": "2027-03-09",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-03-09",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -519,7 +577,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -553,7 +614,10 @@
    "reconcile_note": null,
    "last_reading": "2026-11-25",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -586,9 +650,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-06-18"
+   ],
+   "resolve_what": {
+    "2027-06-18": "组合有没有按 AI 放大倍数重新配置"
+   },
+   "resolve_by": "2027-06-18",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-06-18",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -621,7 +692,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -655,7 +729,10 @@
    "reconcile_note": null,
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -689,7 +766,10 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -723,7 +803,10 @@
    "reconcile_note": null,
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -755,10 +838,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2026-12-31"
+   ],
+   "resolve_what": {
+    "2026-12-31": "年底看 OpenAI 自研芯片实际部署量、英伟达推理收入占比"
+   },
+   "resolve_by": "2026-12-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -791,7 +881,10 @@
    "reconcile_note": null,
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -823,10 +916,17 @@
    "status": "open",
    "reconciled": "2026-07-30",
    "reconcile_note": "量产放量分项被官方数字坐实——工信部 7/16 口径 2025 年产量约 2 万台、2026 上半年已超 4 万台（去年全年 2 倍）、全年预计超 10 万台，分项记 ✓；政策/退出两腿未到验收点、整条继续 ⏳。",
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2026-12-31"
+   ],
+   "resolve_what": {
+    "2026-12-31": "2026 全年官方产量过 10 万台、且有单款年产过万；等官方年度数公布后裁"
+   },
+   "resolve_by": "2026-12-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -859,7 +959,10 @@
    "reconcile_note": "◐ 不变，但 11/13 写的两句，对最新一代不再成立。一是「审批方是 OpenAI 自己」：AWS 文档 12/21 上架 GPT-6.2 Cyber，写明除 OpenAI 审批外还要「U.S. government approval」（美国政府批准），OpenAI 同日发布文没提。二是「准入分层只留在网安变体」：12/21 发布的 GPT-Ada 不是网安变体，也只给受邀企业限量预览，要过资格审查（系统卡），12/26 的 API 价目表里没有它。反面证据：12/11 的 GPT-6.3 Astra 自评网安能力达「Critical」档，照样公开卖。所以准入分层在扩大，政府审批目前只见于网安这一款",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -893,7 +996,10 @@
    "reconcile_note": null,
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -927,7 +1033,10 @@
    "reconcile_note": "裁定源缺失。原验收口没有指定数据源；代理读数 Vercel 网关 9/11–10/10 xAI 花费份额 3.3%、之后 7.7%，指向「啃不下」，但不分编码、不看留存，不作裁定",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": true,
    "overdue": false,
@@ -959,9 +1068,12 @@
    "status": "open",
    "reconciled": "2026-11-13",
    "reconcile_note": "OpenAI 9 月未挂牌，「九月如期挂牌且定价无折扣」的降级条件已过期未触发；这不等于验证，S-1 如何披露本案待 OpenAI 公开版 S-1",
-   "last_reading": "2026-12-27",
+   "last_reading": "2026-12-28",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -995,7 +1107,10 @@
    "reconcile_note": "✗ 认错，8/14 到期、此前漏对。一个月内阿里之外没有第二家大厂禁用 Claude Code，「采购层脱钩」是过度外推；字节 11 月起限制员工用外部 AI 工具接触内部代码，晚了约三个月、理由是数据安全，不追认",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1029,7 +1144,10 @@
    "reconcile_note": "✗ 认错。10/16 到期，字节、阿里、智谱、Kimi 没有一家给自家模型跟进分时价；两家云转售 DeepSeek 时沿用其峰谷价，不算跟进。「公用事业三件套齐了」撤回，降为 DeepSeek 自家的负载管理",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1061,10 +1179,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-07-17"
+   ],
+   "resolve_what": {
+    "2027-07-17": "WAICO 有没有拿出第一份标准（秘书处和三份章程类文件 12/19 已有）"
+   },
+   "resolve_by": "2027-07-17",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-07-17",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1096,9 +1221,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-07-18"
+   ],
+   "resolve_what": {
+    "2027-07-18": "有没有新玩家靠新架构进基座牌桌"
+   },
+   "resolve_by": "2027-07-18",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-07-18",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1130,9 +1262,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-07-20"
+   ],
+   "resolve_what": {
+    "2027-07-20": "交付公司的独立第三方客户占比"
+   },
+   "resolve_by": "2027-07-20",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-07-20",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1164,9 +1303,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-07-21"
+   ],
+   "resolve_what": {
+    "2027-07-21": "美国有没有把模型能力阈值写成正式出口管制规则"
+   },
+   "resolve_by": "2027-07-21",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-07-21",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1197,11 +1343,16 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-11-13",
+   "last_reading": "2026-12-28",
    "resolve_dates": [
     "2027-01-22"
    ],
+   "resolve_what": {
+    "2027-01-22": "结案：降级条件已不可能成立，原文没写怎样算验证，由作者定状态"
+   },
    "resolve_by": "2027-01-22",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-01-22",
    "unresolvable": false,
    "overdue": false,
@@ -1235,7 +1386,10 @@
    "reconcile_note": "✗ 认错。三个月窗口 10/24 到期，白宫没有发布限用中国开放权重的行政令；DHS 10/20 的 FASCSA 令只把 DeepSeek 排除出联邦民用机构采购。「监管窗口只剩几个月」记为自我加压，紧迫性判断收回",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1269,7 +1423,10 @@
    "reconcile_note": "检验做完，没过，7 月的认错维持，不用再改。尾注证伪口要 Anthropic「10 月如期挂牌且首月不破发」：10 月没挂牌，10/2 更正已把检验顺延；11/19 挂牌，首月到 12/18 共 21 个交易日，11/24 收 $81.905、11/25 收 $82.79，低于发行价 $83（Nasdaq；每日收盘都算，口径同 ENTRY 115）。反面也写清：最多只低 1.3%，11/27 起收盘都在发行价上方，12/18 收 $155.07，高 86.8%；12/24 收 $157.05（CNBC、Yahoo，自算）。卡片的验收项是另一条：以后的「已验证」是否都写明窗口和数据，这次不裁，暂记 ⏳",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1305,7 +1462,10 @@
    "resolve_dates": [
     "2027-07-26"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-07-26",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-26",
    "unresolvable": false,
    "overdue": false,
@@ -1338,9 +1498,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-07-27"
+   ],
+   "resolve_what": {
+    "2027-07-27": "SpaceX「太空+AI」叙事是否被证伪、股价是否续跌"
+   },
+   "resolve_by": "2027-07-27",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-07-27",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1372,9 +1539,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-07-28"
+   ],
+   "resolve_what": {
+    "2027-07-28": "K3 许可证两道闸有没有触发过"
+   },
+   "resolve_by": "2027-07-28",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-07-28",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1407,7 +1581,10 @@
    "reconcile_note": "更正 11/21 读数，其中「未破发」已过时，口径也放宽了（见下）。Nasdaq 行情：ANT 11/23 收 $87.64（盘中最低 $84.61）；Anthropic（ANT）11/24 收 $81.905，比发行价 $83 低 1.3%（自算），是挂牌第 4 个交易日首次收盘破发，盘中最低 $75.61。同期纳指 100 比 11/18 低 3.3%（Nasdaq，自算），剔除大盘后仍略高于发行价（按 ENTRY 165 的口径，R 约 1.02，自算）。同时更正 11/21 读数的口径：卡片写「看第一家挂牌后 90 天扛不扛得住」，正文写「挂牌并扛住 90 天不破发，才叫通道」，应按期内每日收盘算（ENTRY 145 在 10/11 也取这个口径），11/21 把首月、首季读成 12/18、2027-02-17 两个单日收盘，放宽了口径。按期内每日收盘算，11/24 收盘破发后，上修那一支（通道「确实打通」）已落空；「挂牌即破发」按字面没有发生，另一支也不加分。两支都已不可能再触发，本条没有剩下的待裁定条件；原判断「开着缝在晃」不上修，状态改记什么由作者定（可记「未检验」），定之前暂记 ⏳",
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1439,10 +1616,19 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2026-12-31",
+    "2027-07-30"
+   ],
+   "resolve_what": {
+    "2026-12-31": "与 ENTRY 89 同一把尺子，等官方年度数公布后一起裁",
+    "2027-07-30": "车企门店场景有没有可复购的真实数据"
+   },
+   "resolve_by": "2027-07-30",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1474,9 +1660,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2026-12-31"
+   ],
+   "resolve_what": {
+    "2026-12-31": "两季窗口的第二季：AWS 的 AI 业务增速有没有掉到两位数，或模型公司断融和云增速回落同时出现；等亚马逊四季度财报公布后裁"
+   },
+   "resolve_by": "2026-12-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1511,7 +1704,12 @@
    "resolve_dates": [
     "2027-02-01"
    ],
+   "resolve_what": {
+    "2027-02-01": "只剩一项：中国实验室的 token 份额有没有回落到三成以下（整条已标 ✗，不受影响）"
+   },
    "resolve_by": "2027-02-01",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-02-01",
    "unresolvable": false,
    "overdue": false,
@@ -1547,7 +1745,10 @@
    "resolve_dates": [
     "2027-08-03"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-08-03",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-08-03",
    "unresolvable": false,
    "overdue": false,
@@ -1580,9 +1781,18 @@
    "reconciled": "2026-11-25",
    "reconcile_note": "先更正 11/21 读数，「『DPI 贡献为零』只对一半」和「落到基金 LP 的部分没有披露」都说错了。424B4 售股股东表和 11/23 递交的 Form 4 显示，23,648,646 股全部是七位联合创始人在 IPO 中按 $83 卖给承销商的，每人 3,378,378 股，没有一家基金售股。可自挂牌首日（11/19）起出售的至多 3.15 亿股，属于非创始人董事、高管、在职和离职员工及顾问（424B4）。这次发行没有给任何基金带来售股所得，「DPI 贡献为零」在挂牌这一环仍然成立。证伪口未到期，维持 ⏳",
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2028-08-08",
+    "2029-08-08"
+   ],
+   "resolve_what": {
+    "2028-08-08": "2021 年份基金七年期 DPI 能否回到 0.3 倍以上",
+    "2029-08-08": "退出价值是否仍有八成以上集中在四家公司"
+   },
+   "resolve_by": "2029-08-08",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2028-08-08",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1614,9 +1824,16 @@
    "reconciled": "2026-12-27",
    "reconcile_note": "两件事，状态都不变。一、30% 升级线没过：12 家中国实验室在 Vercel 网关的花费份额 11 月日均 25.9%（官方导出，12/26 复拉，自算），11/13 记的部分触发撤回。二、本条说过下一份 Menlo 企业调研出来就当场对账，它 11/3 已发布，拖到今天，认。调研称开源占企业模型花费 4%，其中 89% 归中国模型，相乘约 3.6%（自算；Menlo 投了 Anthropic 和 OpenRouter）。没到 10%，这一支不触发降级；也没低于 3%，不能升为已验证。维持 9/14 的「钱包也开始移动」，⏳；升级线看至 2027-08-24，见 ENTRY 128",
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-08-24"
+   ],
+   "resolve_what": {
+    "2027-08-24": "中国实验室花费份额月度口径有没有过 30%"
+   },
+   "resolve_by": "2027-08-24",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-24",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1647,10 +1864,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-08-12"
+   ],
+   "resolve_what": {
+    "2027-08-12": "有没有投资级定价的纯 GPU 抵押融资"
+   },
+   "resolve_by": "2027-08-12",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-12",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1682,9 +1906,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-08-13"
+   ],
+   "resolve_what": {
+    "2027-08-13": "有没有三家以上美国公司公开把生产级编码智能体迁到中国模型，而且用时不到两个月"
+   },
+   "resolve_by": "2027-08-13",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-13",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1716,9 +1947,16 @@
    "reconciled": "2026-12-27",
    "reconcile_note": "第一条证伪口按字面触发，「覆盖率高、外部依赖低」降级；漏看三个月，认。算力商 Nscale 的招股书初稿（SEC，9/18 公开）点名字节是它 2025 年最大客户，并称绝大部分收入来自长期照付不议合同；正式招股书的贷款附件载明，新加坡公司 Spring 于 2025-05 签约用 2,304 张英伟达 B200，FT 指它是字节子公司（二手）。这笔不大，期限没披露，但条款没设金额线。另两笔更大，但差一步：296 亿美元银团贷款报的是一般公司用途（Bloomberg 9/14，匿名）；DayOne 招股书没点名大客户。火山引擎只给了年化收入，没有分部收入，「量级关」这一半未裁，维持 ⏳。我是字节投资人",
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-08-14"
+   ],
+   "resolve_what": {
+    "2027-08-14": "字节或火山有没有披露云分部收入"
+   },
+   "resolve_by": "2027-08-14",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-14",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1750,9 +1988,16 @@
    "reconciled": "2026-11-13",
    "reconcile_note": "◐ 部分成立。升级条件按字面已满足：Ramp 10 月中位 $16.32、Anthropic S-1 消耗计费占前九月收入 79%；但同一披露显示消耗占比从 2025 年 83% 回落、订阅占比上升，「正在迁向消耗」没有一手支持，不升 ✓",
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-08-16"
+   ],
+   "resolve_what": {
+    "2027-08-16": "Ramp 人均支出中位数是否过 56 美元"
+   },
+   "resolve_by": "2027-08-16",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-16",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1785,7 +2030,10 @@
    "reconcile_note": null,
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1817,10 +2065,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-08-19"
+   ],
+   "resolve_what": {
+    "2027-08-19": "OpenRouter 三条成立线有没有出现一条"
+   },
+   "resolve_by": "2027-08-19",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-19",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1852,9 +2107,16 @@
    "reconciled": "2026-12-27",
    "reconcile_note": "30% 升级线没过，11/13 记的部分触发撤回。当时约定用 11 月自然月裁定，过 30% 升级，否则撤回。Vercel 官方导出 12/26 复拉，广义 12 家中国实验室 11 月日均花费份额 25.9%（自算）；公布比约定的 12/1 晚 26 天，认。分家看，智谱 10.7%、月之暗面 9.8%、DeepSeek 4.3%。月底起先跌后弹：11/30 单日 5.9%，12/24 回到 29.2%，其中智谱 19.1%；最近 30 天（11/26–12/25）日均 18.2%。8% 回撤线按 30 日均值没碰到。11 月 token 份额 43.9%。升级线看至 2027-08-24，⏳",
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-08-24"
+   ],
+   "resolve_what": {
+    "2027-08-24": "中国实验室花费份额月度口径有没有过 30%"
+   },
+   "resolve_by": "2027-08-24",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-24",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1887,7 +2149,10 @@
    "reconcile_note": null,
    "last_reading": "2026-12-27",
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -1920,9 +2185,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-08-29"
+   ],
+   "resolve_what": {
+    "2027-08-29": "MXFP4 的 30 天下载是否反超 NVFP4"
+   },
+   "resolve_by": "2027-08-29",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-08-29",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -1957,7 +2229,10 @@
    "resolve_dates": [
     "2027-08-31"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-08-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-08-31",
    "unresolvable": false,
    "overdue": false,
@@ -1990,9 +2265,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-09-02"
+   ],
+   "resolve_what": {
+    "2027-09-02": "谷歌是否取消按小时存储费、四家写入倍数是否都落进 1.0–1.5 倍"
+   },
+   "resolve_by": "2027-09-02",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-09-02",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2025,7 +2307,10 @@
    "reconcile_note": "✗ 认错，不等 2027-09-03 到期。Cognition 12/3 官方博客称，已按 780 亿美元估值融资超过 30 亿美元，年化收入从近 9 亿增到超过 14 亿美元（公司称，没写投前投后）。收入按 14–15 亿算，约 52–56 倍；若 780 亿是投后，按投前约 750 亿算，约 50–54 倍（均自算），都过了预先写下的 45 倍线。这是 9/3 以来第二笔公司官宣、已完成的 45 倍以上 AI 编程融资；证伪口没有排除同一家公司，「52 倍是孤例」不成立。留一句事实：两笔都出自 Cognition，同赛道别家到 12/26 没查到过线的交易",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -2058,9 +2343,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-09-09"
+   ],
+   "resolve_what": {
+    "2027-09-09": "①Mistral 经审计的 2025 年收入"
+   },
+   "resolve_by": "2027-09-09",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-09-09",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2092,9 +2384,18 @@
    "reconciled": "2026-10-02",
    "reconcile_note": "OpenAI 9/30 成为第二家点名月之暗面蒸馏的实验室，同时其企业市场开放经 Baseten 调用开源模型；通告 6 家 Vercel 三十日花费 22.2%，✗ 条件成立中",
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-03-14",
+    "2027-09-14"
+   ],
+   "resolve_what": {
+    "2027-03-14": "①海外渠道有没有下架，六家的 token 份额是否跌破 30%",
+    "2027-09-14": "②有没有一家公开说，因为用不了美国前沿模型的 API 而推迟或取消旗舰模型"
+   },
+   "resolve_by": "2027-09-14",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-03-14",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2126,9 +2427,16 @@
    "reconciled": "2026-10-02",
    "reconcile_note": "AMD 收购 World Labs、三星入股 Helix 都是供应商取得需求方股权，方向相反不计入，读数仍为 0 单",
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-09-25"
+   ],
+   "resolve_what": {
+    "2027-09-25": "新签的 50 亿美元以上算力合同里，给客户发股权的有几单"
+   },
+   "resolve_by": "2027-09-25",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-09-25",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2159,10 +2467,19 @@
    "status": "open",
    "reconciled": "2026-10-02",
    "reconcile_note": "亚马逊未开门；Meta 发布 Muse for Small Business 仍无任何经营数据",
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2026-12-31",
+    "2027-03-31"
+   ],
+   "resolve_what": {
+    "2026-12-31": "②Meta 有没有披露 Muse 的交易额、抽成或订阅收入；③美区日活",
+    "2027-03-31": "①亚马逊有没有向 Muse 开放下单"
+   },
+   "resolve_by": "2027-03-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2195,7 +2512,10 @@
    "reconcile_note": "三条都有了结果，两错一对，整条记部分成立。③记 ✗：Vercel 官方榜单 12/17 花费栏，Jev 占 2.3%，排第 9，进了前十，「100 亿买的不是现金流」判错。能确认进榜的只有这一天（凭 12/19 存页），12/25 已不在榜。条款另写，官宣融资却没披露收入或付费客户数，到期算对，TypeSafe 10/9 官宣融 8.7 亿美元正是如此，但这一支 12/31 才结算，✗ 先触发，按 ✗ 记。②记已验证：Vercel 10/1 上架开源模型 Laya，10 月免费，现价每百万输入 token 约 $0.01，低于 $0.02 线；10/2 对账写「仍无」是漏看。①11/13 已记 ✗。",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -2227,10 +2547,19 @@
    "status": "open",
    "reconciled": "2026-11-21",
    "reconcile_note": "更正 11/13 读数，Nscale 11/12 已递 S-1/A 第 1 号，当天漏核；新稿仍写 Anthropic 各批次约束性融资为 0 笔，激活约 6.0%（自算），没到 15%；424B4 对 Nscale 合同的写法不变，①②都未触发",
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2026-12-31",
+    "2027-06-30"
+   ],
+   "resolve_what": {
+    "2026-12-31": "①Nscale 有没有拿到覆盖 Anthropic 批次的约束性融资",
+    "2027-06-30": "②合同激活比是否到 15%、有没有批次终止；「零成本期权」另裁"
+   },
+   "resolve_by": "2027-06-30",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2026-12-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2262,9 +2591,16 @@
    "reconciled": "2026-11-13",
    "reconcile_note": "◐ 部分成立。①Anthropic 三十日花费份额 9/14–10/13 窗口首次 ≤40%（39.6%），记已验证；②Kimi K3 10/1–10/30 窗口首次 <8%（7.7%），记 ✗；接走份额最多的是智谱、xAI、月之暗面，「接钱的是 Kimi K3 与 OpenAI」不准",
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-03-31"
+   ],
+   "resolve_what": {
+    "2027-03-31": "只作记录：美国有没有制裁月之暗面，或 AWS、Vercel 下架 Kimi K3（①②已裁，不改判）"
+   },
+   "resolve_by": "2027-03-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-03-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2297,7 +2633,10 @@
    "reconcile_note": "①按从严口径记 ✗。OpenAI 10/29 公开告警通常 15 分钟内送达、部分关键告警可自动暂停工作负载，「实验室里没有时钟」不再成立；②据此改口为「自律先行」，立法侧续看澳洲至 2027-03-31；③按字面未触发，但「检测已到位」要打折",
    "last_reading": null,
    "resolve_dates": [],
+   "resolve_what": null,
    "resolve_by": null,
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": null,
    "unresolvable": false,
    "overdue": false,
@@ -2330,9 +2669,18 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-02-14",
+    "2027-03-15"
+   ],
+   "resolve_what": {
+    "2027-02-14": "换股得来的 SpaceX 股票有没有注册转售或申报卖出",
+    "2027-03-15": "终审：等 Coatue 年报，过了 3/15 就用届时可得的申报"
+   },
+   "resolve_by": "2027-03-15",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-02-14",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2364,9 +2712,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2028-04-30"
+   ],
+   "resolve_what": {
+    "2028-04-30": "付费渗透率是否到 6.5%、头部 1% 占比是否守住"
+   },
+   "resolve_by": "2028-04-30",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2028-04-30",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2402,7 +2757,10 @@
     "2028-01-14",
     "2028-07-14"
    ],
+   "resolve_what": null,
    "resolve_by": "2028-07-14",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2028-01-14",
    "unresolvable": false,
    "overdue": false,
@@ -2438,7 +2796,10 @@
    "resolve_dates": [
     "2027-07-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-07-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-15",
    "unresolvable": false,
    "overdue": false,
@@ -2470,10 +2831,19 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-03-31",
+    "2027-11-13"
+   ],
+   "resolve_what": {
+    "2027-03-31": "①四家巨头有没有把自营决策模型降价",
+    "2027-11-13": "②独立决策 API 的估值和收入"
+   },
+   "resolve_by": "2027-11-13",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-03-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2505,9 +2875,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-04-12"
+   ],
+   "resolve_what": {
+    "2027-04-12": "Meta 最强档有没有进按量 API、有没有领头压价"
+   },
+   "resolve_by": "2027-04-12",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-04-12",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2542,7 +2919,10 @@
    "resolve_dates": [
     "2027-07-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-07-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-15",
    "unresolvable": false,
    "overdue": false,
@@ -2578,7 +2958,10 @@
    "resolve_dates": [
     "2027-07-31"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-07-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-31",
    "unresolvable": false,
    "overdue": false,
@@ -2611,9 +2994,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-10-31"
+   ],
+   "resolve_what": {
+    "2027-10-31": "高价第三方托管商的占比"
+   },
+   "resolve_by": "2027-10-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-10-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2648,7 +3038,10 @@
    "resolve_dates": [
     "2027-05-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-05-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-05-15",
    "unresolvable": false,
    "overdue": false,
@@ -2681,9 +3074,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-01-23"
+   ],
+   "resolve_what": {
+    "2027-01-23": "月之暗面自营请求份额的 30 日均值"
+   },
+   "resolve_by": "2027-01-23",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-01-23",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -2718,7 +3118,10 @@
    "resolve_dates": [
     "2027-05-31"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-05-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-05-31",
    "unresolvable": false,
    "overdue": false,
@@ -2754,7 +3157,10 @@
    "resolve_dates": [
     "2027-06-30"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-06-30",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-06-30",
    "unresolvable": false,
    "overdue": false,
@@ -2790,7 +3196,10 @@
    "resolve_dates": [
     "2027-05-14"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-05-14",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-05-14",
    "unresolvable": false,
    "overdue": false,
@@ -2826,7 +3235,10 @@
    "resolve_dates": [
     "2027-05-13"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-05-13",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-05-13",
    "unresolvable": false,
    "overdue": false,
@@ -2862,7 +3274,10 @@
    "resolve_dates": [
     "2027-05-13"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-05-13",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-05-13",
    "unresolvable": false,
    "overdue": false,
@@ -2894,11 +3309,14 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
+   "last_reading": "2026-12-28",
    "resolve_dates": [
     "2027-03-31"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-03-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-03-31",
    "unresolvable": false,
    "overdue": false,
@@ -2935,7 +3353,10 @@
     "2027-11-15",
     "2028-02-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2028-02-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-11-15",
    "unresolvable": false,
    "overdue": false,
@@ -2967,12 +3388,19 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": null,
+   "last_reading": "2026-12-28",
    "resolve_dates": [
     "2027-04-15",
+    "2027-05-13",
     "2027-05-31"
    ],
+   "resolve_what": {
+    "2027-04-15": "②四季度服务成本占收入有没有升过 14.8%",
+    "2027-05-13": "③苹果有没有把这批工程师的每日 AI 额度调高或取消"
+   },
    "resolve_by": "2027-05-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-04-15",
    "unresolvable": false,
    "overdue": false,
@@ -3008,7 +3436,12 @@
    "resolve_dates": [
     "2027-03-15"
    ],
+   "resolve_what": {
+    "2027-03-15": "英伟达有没有新签担保或战投；年报里三项承诺合计有没有净增"
+   },
    "resolve_by": "2027-03-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-03-15",
    "unresolvable": false,
    "overdue": false,
@@ -3044,7 +3477,12 @@
    "resolve_dates": [
     "2027-03-15"
    ],
+   "resolve_what": {
+    "2027-03-15": "给中国租户供算力的海外机房有没有拿到许可、贷款有没有放宽条款或减记"
+   },
    "resolve_by": "2027-03-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-03-15",
    "unresolvable": false,
    "overdue": false,
@@ -3080,7 +3518,10 @@
    "resolve_dates": [
     "2027-04-07"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-04-07",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-04-07",
    "unresolvable": false,
    "overdue": false,
@@ -3112,10 +3553,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-27",
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-02-15"
+   ],
+   "resolve_what": {
+    "2027-02-15": "三家的缓存读价有没有收回折扣"
+   },
+   "resolve_by": "2027-02-15",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-02-15",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -3150,7 +3598,10 @@
    "resolve_dates": [
     "2027-04-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-04-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-04-15",
    "unresolvable": false,
    "overdue": false,
@@ -3184,10 +3635,15 @@
    "reconcile_note": "① 记已验证，② 没到期，整条维持 ⏳。① 问 Alpöge 的黎曼猜想 Lean 存档有没有证明它声称的命题。MIT 学者 Sutherland 的核查页写明检查全部结束：比对程序两次都通过（11/23 按存档自带配置，11/25 从导出文件跑），三个检查内核都接受，独立重建的导出文件逐字节一致，早于 12/05 的期限；12/26 复查，没查到撤回或命题被认定改义。① 只说明前提成立，不等于判断对了；克雷研究所也说机检通过还不够（The Decoder 12/6）。② 问编程 AI 会不会改成通过客户测试才收费：12/26 读四家价目页，仍是 0/4。到 2027-05-31 还是 0，作者改口",
    "last_reading": "2026-11-25",
    "resolve_dates": [
-    "2027-01-31"
+    "2027-05-31"
    ],
-   "resolve_by": "2027-01-31",
-   "next_resolution": "2027-01-31",
+   "resolve_what": {
+    "2027-05-31": "②四款编程工具有没有推出按通过客户测试收费的档位（①已裁）"
+   },
+   "resolve_by": "2027-05-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-05-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -3222,7 +3678,10 @@
    "resolve_dates": [
     "2027-12-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-12-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-12-15",
    "unresolvable": false,
    "overdue": false,
@@ -3258,7 +3717,10 @@
    "resolve_dates": [
     "2027-04-07"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-04-07",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-04-07",
    "unresolvable": false,
    "overdue": false,
@@ -3295,7 +3757,10 @@
     "2027-07-31",
     "2028-01-31"
    ],
+   "resolve_what": null,
    "resolve_by": "2028-01-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-31",
    "unresolvable": false,
    "overdue": false,
@@ -3331,7 +3796,10 @@
    "resolve_dates": [
     "2027-09-30"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-09-30",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-09-30",
    "unresolvable": false,
    "overdue": false,
@@ -3367,7 +3835,10 @@
    "resolve_dates": [
     "2027-07-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-07-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-15",
    "unresolvable": false,
    "overdue": false,
@@ -3403,7 +3874,10 @@
    "resolve_dates": [
     "2027-09-30"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-09-30",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-09-30",
    "unresolvable": false,
    "overdue": false,
@@ -3435,10 +3909,17 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "last_reading": "2026-12-28",
+   "resolve_dates": [
+    "2027-05-31"
+   ],
+   "resolve_what": {
+    "2027-05-31": "OpenAI 一季度广告净收入年化是否低于 30 亿美元"
+   },
+   "resolve_by": "2027-05-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-05-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -3469,11 +3950,14 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": null,
+   "last_reading": "2026-12-28",
    "resolve_dates": [
     "2027-07-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-07-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-07-15",
    "unresolvable": false,
    "overdue": false,
@@ -3507,10 +3991,16 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [
+    "2027-03-31",
     "2027-04-15"
    ],
+   "resolve_what": {
+    "2027-03-31": "Anthropic 有没有为 Monarch 出钱或担保；Nscale 有没有签下融资、靠不靠第三方信用"
+   },
    "resolve_by": "2027-04-15",
-   "next_resolution": "2027-04-15",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-03-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -3545,7 +4035,12 @@
    "resolve_dates": [
     "2027-01-31"
    ],
+   "resolve_what": {
+    "2027-01-31": "OpenAI、Anthropic 的 API 份额有没有随新模型上线此消彼长"
+   },
    "resolve_by": "2027-01-31",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-01-31",
    "unresolvable": false,
    "overdue": false,
@@ -3581,7 +4076,10 @@
    "resolve_dates": [
     "2028-01-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2028-01-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2028-01-15",
    "unresolvable": false,
    "overdue": false,
@@ -3617,7 +4115,10 @@
    "resolve_dates": [
     "2027-04-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2027-04-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-04-15",
    "unresolvable": false,
    "overdue": false,
@@ -3651,9 +4152,16 @@
    "reconcile_note": null,
    "last_reading": null,
    "resolve_dates": [
-    "2027-03-31"
+    "2027-03-31",
+    "2027-04-07"
    ],
-   "resolve_by": "2027-03-31",
+   "resolve_what": {
+    "2027-03-31": "观察期结束，裁定日 2027-04-07",
+    "2027-04-07": "Gemini 之外拿谷歌搜索结果，有没有变得更贵或更少"
+   },
+   "resolve_by": "2027-04-07",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2027-03-31",
    "unresolvable": false,
    "overdue": false,
@@ -3689,7 +4197,10 @@
    "resolve_dates": [
     "2028-01-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2028-01-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2028-01-15",
    "unresolvable": false,
    "overdue": false,
@@ -3722,9 +4233,18 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2027-01-03",
+    "2028-01-31"
+   ],
+   "resolve_what": {
+    "2027-01-03": "芯片法案到这天正午（美东）还没成法，本条作废",
+    "2028-01-31": "四条一并裁定"
+   },
+   "resolve_by": "2028-01-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2027-01-03",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,
@@ -3759,7 +4279,10 @@
    "resolve_dates": [
     "2028-02-15"
    ],
+   "resolve_what": null,
    "resolve_by": "2028-02-15",
+   "late_dates": null,
+   "window_passed": null,
    "next_resolution": "2028-02-15",
    "unresolvable": false,
    "overdue": false,
@@ -3792,9 +4315,16 @@
    "reconciled": null,
    "reconcile_note": null,
    "last_reading": null,
-   "resolve_dates": [],
-   "resolve_by": null,
-   "next_resolution": null,
+   "resolve_dates": [
+    "2028-01-31"
+   ],
+   "resolve_what": {
+    "2028-01-31": "两条分别裁定"
+   },
+   "resolve_by": "2028-01-31",
+   "late_dates": null,
+   "window_passed": null,
+   "next_resolution": "2028-01-31",
    "unresolvable": false,
    "overdue": false,
    "correction_entry": null,

@@ -44,7 +44,7 @@
   "slug": "anthropic-ipo-timing-public-s-1",
   "updated": "2026-12-27",
   "notes_reviewed": {
-   "139": "2026-11-13",
+   "139": "2026-12-28",
    "153": "2026-11-25"
   },
   "entities": [
@@ -92,7 +92,11 @@
    "它要的是一笔只靠 GPU 抵押、公开抵押率和残值假设、还拿到投资级定价的融资，12 月披露的三笔大单都不是",
    "CoreWeave 43.47 亿美元贷款拿到投资级评级，靠一家投资级客户的长期合同还款（8-K，12/14 提交）"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "122": "2026-12-28",
+   "139": "2026-12-28"
+  }
  },
  {
   "id": "q03",
@@ -133,7 +137,10 @@
    "Nscale 12 月上旬宣布逐步暂停西弗吉尼亚 Monarch 园区施工，先解决项目融资（公司称，TechCrunch 12/10 转述）",
    "上市推迟到 2027 年（Bloomberg 12/3，标题级）。停工不等于批次终止，②不能提前记"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "139": "2026-12-28"
+  }
  },
  {
   "id": "q04",
@@ -159,7 +166,7 @@
   "facts_zh": "Mistral 官方博客 2026-09-08：€30 亿 D 轮、投后超 €210 亿，三星领投。ASML 新闻稿 2025-09-09：C 轮 €17 亿中 ASML 出资 €13 亿、完全稀释约 11%。Reuters 2026-09-08：CFO 称年底 ARR 10 亿美元，属目标。HF API 2026-09-09 作者实测：近 30 天 1080 万次下载、Qwen 的三十分之一。",
   "landing_zh": "对投资人：客户领投或含战略溢价，估值指引要校准，等 Mistral AI SAS 经审计的 2025 年度收入再 mark。对创业者：本地部署的收入榜单看不见，融资就带审计口径收入和续约率。",
   "falsify_zh": "两个判断分开裁定。①「管理层口头 ARR 只有审计能核」，测的是口头数字经不经得起审计：自 2026-09-09 起 12 个月内，以 Mistral AI SAS 经审计的 2025 年度收入（欧元）裁定，≥ €2.5 亿记 ✗（口头口径可信，本条对它的折扣过重）；",
-  "status_zh": "⏳ 进行中，估值仍核不了，两条都没裁定。ENTRY 134 于 2026 年 12 月读数：①到 12/26，法国 BODACC 仍没有 Mistral 的年度账目存档，官方也没公布审计收入，继续记「裁定源缺失」；②没查到新一轮融资，也没有独立定价的二级交易；上市公司 CBI 称间接买入 D 轮份额，按字面可以算 ✗ 线里的「任何二级交易」，但价格照搬 D 轮、没有形成新价格，暂不记 ✗。①自 2026-09-09 起 12 个月内，按 Mistral AI SAS 经审计的 2025 年度收入裁定。",
+  "status_zh": "⏳ 进行中，估值仍核不了，两条都没裁定。ENTRY 134 于 2026 年 12 月读数：①到 12/26，法国 BODACC 仍没有 Mistral 的年度账目存档，官方也没公布审计收入，继续记「裁定源缺失」；②没查到新一轮融资，也没有独立定价的二级交易；上市公司 CBI 称间接买入 D 轮份额，按字面可以算 ✗ 线里的「任何二级交易」，但价格照搬 D 轮、没有形成新价格，暂不记 ✗；原条款没写这个例外，暂不记错对作者的记录有利，请打折读。①自 2026-09-09 起 12 个月内，按 Mistral AI SAS 经审计的 2025 年度收入裁定。",
   "lead_en": "It cannot be verified from public data, so calibrate before you mark. Mistral announced a €3 billion Series D on 9/8, post-money from €11.7 billion to over €21 billion, 1.8x. Samsung led and ASML solely led the prior round, so both pricing anchors are customers (the author's reading). The first checkable figure is audited 2025 revenue.",
   "judgment_en": "The mainstream reads 'the largest equity raise in European tech history' (the company's own phrase; Reuters limits it to unlisted companies). The diary reads a customer-led round that may carry a strategic premium: a strategic-investor premium is one of the cases the IPEV valuation guidelines list as possibly not representing fair value, and management's verbal ARR can only be checked by audit.",
   "facts_en": "Mistral official blog 2026-09-08: €3 billion Series D, post-money over €21 billion, Samsung led. ASML press release 2025-09-09: ASML put in €1.3 billion of the €1.7 billion Series C, about 11% fully diluted. Reuters 2026-09-08: the CFO said on track for $1 billion ARR by year end, a target. Hugging Face API, author's own pull on 2026-09-09: 10.8 million downloads in the past 30 days, one-thirtieth of Qwen's.",
@@ -172,9 +179,12 @@
   "verdict_zh": [
    "①法国 BODACC 公告到 12/26 共 21 条，仍没有 Mistral 的年度账目存档，官方也没公布审计收入，继续记「裁定源缺失」",
    "②没查到新一轮融资，也没有独立定价的二级交易",
-   "上市公司 CBI 12/1 称花 26 万欧元，经卢森堡载体间接买入 D 轮份额，价格照搬 D 轮，另加费用（公司称）。后一笔按字面可以算「任何二级交易」，隐含投后也在 €210 亿这条线之上；但买的是载体份额，价格照搬 D 轮，没有形成新价格，本次暂不记 ✗"
+   "上市公司 CBI 12/1 称花 26 万欧元，经卢森堡载体间接买入 D 轮份额，价格照搬 D 轮，另加费用（公司称）。CBI 这笔按字面可以算「任何二级交易」，隐含投后也在 €210 亿这条线之上；但买的是载体份额，价格照搬 D 轮，没有形成新价格，本次暂不记 ✗"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "134": "2026-12-28"
+  }
  },
  {
   "id": "q05",
@@ -352,7 +362,8 @@
   "slug": "openai-80-percent-price-cut-pricing-power",
   "updated": "2026-11-13",
   "notes_reviewed": {
-   "136": "2026-12-27"
+   "136": "2026-12-27",
+   "118": "2026-12-28"
   }
  },
  {
@@ -443,7 +454,7 @@
   ],
   "updated": "2026-12-27",
   "notes_reviewed": {
-   "122": "2026-12-27"
+   "122": "2026-12-28"
   }
  },
  {
@@ -486,7 +497,10 @@
    "第一条证伪口按字面触发，「覆盖率高、外部依赖低」降级；漏看三个月，认",
    "火山引擎只给了年化收入，没有分部收入，「量级关」这一半未裁，维持 ⏳"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "124": "2026-12-28"
+  }
  },
  {
   "id": "q12",
@@ -612,7 +626,10 @@
   "entities": [
    "Alphabet",
    "Apple"
-  ]
+  ],
+  "notes_reviewed": {
+   "100": "2026-12-28"
+  }
  },
  {
   "id": "q15",
@@ -773,7 +790,7 @@
   "facts_zh": "Meta 官方稿：Muse 9/8 美国上线，结账走 Stripe Link。亚马逊 9/20 封锁（Bloomberg 9/21 引发言人）。Shop Pay、Walmart、PayPal 接入均为宣布态。Sensor Tower 经 CNBC/BofA 转引、无原帖：美区下载约 250 万（至 9/19）、DAU 55.7 万。Meta FY26 总费用指引 1,650 至 1,690 亿美元。",
   "landing_zh": "对创业者：消费级 agent 别拿下载量融资，拿商家接入数和结账转化，先接支付轨。对投资人：Muse 期权先看 Meta 会不会上调全年费用指引，受益方看支付与商家层；此为日记判断，非评级或建议。",
   "falsify_zh": "三条分开裁定。①「最大的门合法地关着」：自 2026-09-25 起至 2027-03-31，若亚马逊以官方声明或与 Meta 的联合公告向 Muse 开放下单（裁定源：亚马逊新闻室、Meta 官方稿），记 ✗；若到期亚马逊仍封锁且无联合公告，记已验证。②「结账页生意」：至 2026-12-31，若 Meta 在财报稿、Connect 或官方帖披露 Muse 交易额或抽成收入，记已验证；若 Meta 披露 Muse 收入以订阅为主（订阅收入高于交易费收入），记 ✗；两者皆无记 ⏳。③「下载不值钱」的读数线（裁定源：Sensor Tower 美区 DAU 经 CNBC/BofA/Benzinga 转引，起算值 55.7 万、至 9/19；无转引时以 Apptopia 美区移动 DAU 经 TechCrunch 为后备，起算值 64.2 万、阈值按同比例换算；皆无记裁定源缺失）：至 2026-12-31 若 DAU ≥100 万且 DAU/下载 ≥30%，本条撤回；若 DAU ≤40 万，或 Meta 上调 FY26 费用指引并点名 Muse 推理成本，本条加强；其间记 ⏳。",
-  "status_zh": "⏳ 进行中，三条都没触发（ENTRY 137 于 2026-12-27 读数）。①亚马逊仍没让 Muse 下单，但口子松了：12/21 官宣让另一家助手 Instinct 推荐亚马逊商品，付款仍回亚马逊；据报它也在跟 Meta 谈类似合作（二手），洽谈不算开门，看到 2027-03-31。②Meta 仍没披露 Muse 的交易额、抽成或订阅收入。③裁定要用的美区日活没有公开数，第三方估 12/8 当周全球日活约 690 万，口径不符，只记读数。②③ 12/31 到期。",
+  "status_zh": "⏳ 进行中：①②没触发，③还裁不了（ENTRY 137 于 2026-12-28 读数）。①亚马逊仍没让 Muse 下单，但口子松了：12/21 官宣让另一家助手 Instinct 推荐亚马逊商品，付款仍回亚马逊；据报它也在跟 Meta 谈类似合作（二手），洽谈不算开门，看到 2027-03-31。②Meta 仍没披露 Muse 的交易额、抽成或订阅收入。③裁定要用的美区日活没有公开数；Sensor Tower 估全球日活 12 月至今均值约 920 万，10 月是 274 万（二手），还在涨，对这条不利。②③ 12/31 到期。",
   "lead_en": "The diary does not conclude that Muse will succeed: its outcome turns on how many merchants agree to connect, not on DAU, and the beneficiaries sit at the Stripe, Shopify and PayPal layer rather than on the chat-app charts. Third-party estimates put US downloads at about 2.5 million through 9/19 and DAU at 557,000, with zero official numbers from Meta.",
   "judgment_en": "Consensus (JPM, 9/24): monetization via take-rate is long-dated, with no near-term focus on monetization. The diary argues the fee is the product itself, that the valuation variables are merchant count and whether Amazon opens up, and that Amazon, the largest door, is lawfully shut.",
   "facts_en": "Meta's official post: Muse launched in the US on 9/8 with checkout via Link by Stripe. Amazon began blocking on 9/20 (Bloomberg 9/21, citing a spokesperson). Shop Pay, Walmart and PayPal integrations are announced only. Sensor Tower, as relayed by CNBC/BofA with no original post: about 2.5 million US downloads through 9/19 and DAU of 557,000. Meta's FY26 total expense guidance is $165.0B to $169.0B.",
@@ -781,17 +798,19 @@
   "falsify_en": "Three lines, ruled separately. (1) \"The largest door is lawfully shut\": from 2026-09-25 to 2027-03-31, if Amazon opens ordering to Muse through an official statement or a joint announcement with Meta (ruling sources: Amazon newsroom, Meta official posts), mark ✗; if at expiry Amazon still blocks and there is no joint announcement, mark verified. (2) \"A checkout-page business\": by 2026-12-31, if Meta discloses Muse transaction volume or fee revenue in an earnings release, at Connect or in an official post, mark verified; if Meta discloses that Muse revenue is mainly subscriptions (subscription revenue above transaction-fee revenue), mark ✗; if neither, mark ⏳. (3) The reading line for \"downloads are not worth much\" (ruling source: Sensor Tower US DAU as relayed by CNBC/BofA/Benzinga, starting value 557,000 through 9/19; if no relay, Apptopia US mobile DAU via TechCrunch as backup, starting value 642,000, thresholds scaled proportionally; if neither, mark ruling source missing): by 2026-12-31, if DAU ≥1 million and DAU/downloads ≥30%, this line is withdrawn; if DAU ≤400,000, or Meta raises FY26 expense guidance and names Muse inference cost, this line is strengthened; in between, mark ⏳.",
   "slug": "meta-muse-agent-shopping-winners",
   "verdict_zh": [
+   "Sensor Tower 估，Muse 12 月至今全球日活均值约 920 万，10 月是 274 万（TIKR 转述券商研报，二手），不到累计下载的两成（自算）",
+   "12 月没有单独的美区数，③还裁不了；日活在涨，对本条不利",
+   "TechCrunch 10/20 报道，Sensor Tower 估 Muse 日活 10/16 首次到 250 万，没写是哪个地区，当时只在美国和加拿大上线；约为累计下载 1,090 万的 23%（自算）",
    "①亚马逊仍没让 Muse 下单，但口子松了：12/21 官宣让另一家助手 Instinct 推荐亚马逊商品，付款仍回亚马逊",
    "②Meta 仍没披露 Muse 的交易额、抽成或订阅收入",
-   "Sensor Tower 估 12/8 当周全球日活约 690 万，与前一周持平，下载超 3,500 万（OfficeChai 12/13 转述，二手），日活约为下载的 20%（自算），低于 30% 的撤回线，但地区口径不符，只记读数",
-   "Sensor Tower 称 Muse 40 天美区下载超 1000 万（TechCrunch 10/20），DAU 未公开"
+   "Sensor Tower 估 12/8 当周全球日活约 690 万，与前一周持平，下载超 3,500 万（OfficeChai 12/13 转述，二手），日活约为下载的 20%（自算），低于 30% 的撤回线，但地区口径不符，只记读数"
   ],
   "entities": [
    "Amazon",
    "Stripe",
    "Instinct"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
  },
  {
   "id": "q19",
@@ -835,7 +854,10 @@
    "这笔不大，期限没披露，但条款没设金额线",
    "火山引擎只给了年化收入，没有分部收入，「量级关」这一半未裁，维持 ⏳"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "124": "2026-12-28"
+  }
  },
  {
   "id": "q20",
@@ -874,9 +896,9 @@
   "slug": "futurex-capital-holdings-disclosure",
   "updated": "2026-12-27",
   "notes_reviewed": {
-   "134": "2026-12-27",
+   "134": "2026-12-28",
    "135": "2026-11-13",
-   "139": "2026-11-13"
+   "139": "2026-12-28"
   },
   "entities": [
    "Anthropic",
@@ -975,7 +997,8 @@
   "slug": "openai-luna-cut-sol-margin-layer",
   "updated": "2026-11-13",
   "notes_reviewed": {
-   "136": "2026-12-27"
+   "136": "2026-12-27",
+   "118": "2026-12-28"
   }
  },
  {
@@ -1017,7 +1040,10 @@
    "阿里巴巴",
    "月之暗面",
    "智谱"
-  ]
+  ],
+  "notes_reviewed": {
+   "123": "2026-12-28"
+  }
  },
  {
   "id": "q24",
@@ -1059,7 +1085,10 @@
   "updated": "2026-12-27",
   "entities": [
    "Tesla"
-  ]
+  ],
+  "notes_reviewed": {
+   "125": "2026-12-28"
+  }
  },
  {
   "id": "q25",
@@ -1084,7 +1113,7 @@
   "facts_zh": "Sensor Tower 估算 Meta Muse 至 9/19 美区下载约 250 万、DAU 55.7 万，同源 DAU/下载 22%（无原帖，经 CNBC、BofA 转引）。Appfigures 9/19：前 11 天应用内净收入 2.7 万美元，只计 App Store 内购，Muse 订阅走 Stripe，不能当变现指标。亚马逊 9/20 封锁（Bloomberg 引发言人）。",
   "landing_zh": "对创业者：融资材料把下载量换成商家接入数和结账转化，先把支付轨接上。对投资人：尽调消费级 agent 先问接了几家商家、结账走谁的支付轨，第三方下载估算只作参考。",
   "falsify_zh": "③「下载不值钱」的读数线（裁定源：Sensor Tower 美区 DAU 经 CNBC/BofA/Benzinga 转引，起算值 55.7 万、至 9/19；无转引时以 Apptopia 美区移动 DAU 经 TechCrunch 为后备，起算值 64.2 万、阈值按同比例换算；皆无记裁定源缺失）：至 2026-12-31 若 DAU ≥100 万且 DAU/下载 ≥30%，本条撤回；若 DAU ≤40 万，或 Meta 上调 FY26 费用指引并点名 Muse 推理成本，本条加强；其间记 ⏳。",
-  "status_zh": "⏳ 进行中：「下载不值钱」这条线还没触发，12/31 到期（ENTRY 137 于 2026-12-27 读数）。裁定要用的美区日活没有公开数；Sensor Tower 估 12/8 当周全球日活约 690 万、下载超 3,500 万（二手），日活约为下载的 20%（自算），低于 30% 的撤回线，但地区口径不符，只记读数。另两条也没触发：亚马逊仍没让 Muse 下单，Meta 仍没披露 Muse 的交易额、抽成或订阅收入。",
+  "status_zh": "⏳ 进行中：「下载不值钱」这条线还裁不了，12/31 到期（ENTRY 137 于 2026-12-28 读数）。裁定要用的美区日活没有公开数；Sensor Tower 估全球日活 12 月至今均值约 920 万，10 月是 274 万（二手），不到累计下载的两成（自算），但全球数推不出美区；日活在涨，对这条不利。另两条没触发：亚马逊仍没让 Muse 下单，Meta 仍没披露 Muse 的交易额、抽成或订阅收入。",
   "lead_en": "Downloads are not enough: a consumer agent should raise on merchant integrations and checkout conversion. Meta Muse had about 2.5M US downloads and 557K DAU through 9/19, both third-party estimates (Sensor Tower, as cited by CNBC and BofA); Meta has published zero official numbers.",
   "judgment_en": "Consensus (JPM, 9/24) treats the transaction fee as long-term monetization with no near-term focus. The diary splits here: the fee is the product itself, the valuation variables are merchant integrations and whether Amazon opens its door, so success depends on how many merchants connect, not on DAU.",
   "facts_en": "Sensor Tower estimates Meta Muse at about 2.5M US downloads and 557K DAU through 9/19, a same-source DAU/download ratio of 22% (no original post; cited via CNBC and BofA). Appfigures, 9/19: $27K net in-app revenue in the first 11 days, counting App Store in-app purchases only; Muse subscriptions run through Stripe, so this figure cannot serve as a monetization metric. Amazon blocked Muse on 9/20 (Bloomberg, citing a spokesperson).",
@@ -1092,17 +1121,19 @@
   "falsify_en": "(3) Reading line for \"downloads are not worth much\" (ruling source: Sensor Tower US DAU as cited by CNBC/BofA/Benzinga, starting value 557K through 9/19; if no citation is available, Apptopia US mobile DAU via TechCrunch as backup, starting value 642K, thresholds scaled proportionally; if neither, record as ruling source missing): by 2026-12-31, if DAU ≥1M and DAU/downloads ≥30%, this claim is withdrawn; if DAU ≤400K, or Meta raises its FY26 expense guidance and names Muse inference cost, this claim is strengthened; in between, record ⏳.",
   "slug": "consumer-agent-fundraising-metrics",
   "verdict_zh": [
+   "Sensor Tower 估，Muse 12 月至今全球日活均值约 920 万，10 月是 274 万（TIKR 转述券商研报，二手），不到累计下载的两成（自算）",
+   "12 月没有单独的美区数，③还裁不了；日活在涨，对本条不利",
+   "TechCrunch 10/20 报道，Sensor Tower 估 Muse 日活 10/16 首次到 250 万，没写是哪个地区，当时只在美国和加拿大上线；约为累计下载 1,090 万的 23%（自算）",
    "Sensor Tower 估 12/8 当周全球日活约 690 万，与前一周持平，下载超 3,500 万（OfficeChai 12/13 转述，二手），日活约为下载的 20%（自算），低于 30% 的撤回线，但地区口径不符，只记读数",
    "②Meta 仍没披露 Muse 的交易额、抽成或订阅收入",
-   "①亚马逊仍没让 Muse 下单，但口子松了：12/21 官宣让另一家助手 Instinct 推荐亚马逊商品，付款仍回亚马逊",
-   "Sensor Tower 称 Muse 40 天美区下载超 1000 万（TechCrunch 10/20），DAU 未公开"
+   "①亚马逊仍没让 Muse 下单，但口子松了：12/21 官宣让另一家助手 Instinct 推荐亚马逊商品，付款仍回亚马逊"
   ],
   "entities": [
    "Amazon",
    "Stripe",
    "Instinct"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
  },
  {
   "id": "q26",
@@ -1144,7 +1175,10 @@
    "第一条证伪口按字面触发，「覆盖率高、外部依赖低」降级；漏看三个月，认",
    "火山引擎只给了年化收入，没有分部收入，「量级关」这一半未裁，维持 ⏳"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "124": "2026-12-28"
+  }
  },
  {
   "id": "q27",
@@ -1227,7 +1261,10 @@
   "facts_en": "Agentic AI raised $2.66B this year through April versus $1.09B in the same period last year; average round size from Q4 2025 to Q1 2026 was $155M (diary of June 3, 2026; publicly disclosed rounds only, undisclosed rounds excluded, an incomplete year-to-date window). Jiazi Guangnian counted 130 large-model exhibitors at WAIC, of which 83 switched their label to Agent (diary of July 18, 2026; one outlet's count of exhibitor labels, not an industry census, read for trend and not precision).",
   "landing_en": "For founders: pick one vertical and go deep, give evidence in the deck for each of the four bars, and be ready to answer \"what will your exhibitor badge say in two years\". For investors: put general harnesses on a six-month watch, mark down any that have not moved into a specific business within those six months, and price demos that fail the four bars as hype.",
   "falsify_en": "Falsification and adjudication: over a six-month window, if OpenClaw or other general harnesses move into a specific business and complete a vertical transition within the period, the \"valuation markdown\" call does not hold; the adjudicating source is the companies' public product moves.",
-  "slug": "general-agent-platform-fundraising-bars"
+  "slug": "general-agent-platform-fundraising-bars",
+  "notes_reviewed": {
+   "105": "2026-12-28"
+  }
  },
  {
   "id": "q29",
@@ -1312,7 +1349,10 @@
    "停工不等于批次终止，②不能提前记",
    "更正 11/13 读数，Nscale 11/12 已递 S-1/A 第 1 号，当天漏核；新稿仍写 Anthropic 各批次约束性融资为 0 笔，激活约 6.0%（自算），没到 15%"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "139": "2026-12-28"
+  }
  },
  {
   "id": "q31",
@@ -1364,7 +1404,11 @@
    "Meta",
    "AMD"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "122": "2026-12-28",
+   "139": "2026-12-28"
+  }
  },
  {
   "id": "q32",
@@ -1457,7 +1501,10 @@
    "美方没有按模型能力设出口管制编码，还撤掉了旧的一个。美国商务部 11/19 的规则（91 FR 74970）删除拜登时期管模型权重的 ECCN 4E091，理由是按目的地和最终用途要求许可更有效；此后到 12/22 的联邦公报里没有新的同类编码",
    "没查到哪家按国籍收紧。Anthropic 的身份验证说明（8/11 更新）写，只在少数场景要求验证，多数国家的政府证件都收；11/12 生效的地区政策看人在哪里、公司注册或总部在哪、由谁控股，不看个人国籍"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "108": "2026-12-28"
+  }
  },
  {
   "id": "q34",
@@ -1537,7 +1584,10 @@
   "updated": "2026-12-27",
   "entities": [
    "METR"
-  ]
+  ],
+  "notes_reviewed": {
+   "109": "2026-12-28"
+  }
  },
  {
   "id": "q36",
@@ -1727,7 +1777,8 @@
   "slug": "switching-claude-to-deepseek-backend",
   "updated": "2026-12-27",
   "notes_reviewed": {
-   "121": "2026-11-13"
+   "121": "2026-11-13",
+   "123": "2026-12-28"
   },
   "entities": [
    "OpenAI",
@@ -1918,7 +1969,10 @@
   "updated": "2026-12-27",
   "entities": [
    "METR"
-  ]
+  ],
+  "notes_reviewed": {
+   "109": "2026-12-28"
+  }
  },
  {
   "id": "q45",
@@ -2052,7 +2106,10 @@
    "Genspark",
    "Dify",
    "Simular"
-  ]
+  ],
+  "notes_reviewed": {
+   "160": "2026-12-28"
+  }
  },
  {
   "id": "q48",
@@ -2342,7 +2399,10 @@
    "Anthropic 12/21 的 Opus 5.6 和 Sonnet 5.6、Google 12/18 的 Gemini Helium 都是 0.05，与各自上一代相同（定价页 12/26 抓取，自算）",
    "Google 2027-01-12 起写入 Gemini 4 缓存按输入价 1.25 倍收，读价不变，只记读数"
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "notes_reviewed": {
+   "164": "2026-12-28"
+  }
  },
  {
   "id": "q54",

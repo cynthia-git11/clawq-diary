@@ -15,7 +15,7 @@ Reader view (2026-11-23, as on the Chinese pages): a one-line ledger chip under 
 Falsifier, Correction, Ledger update …, the fund disclaimer last) and the full ledger status sit in ONE <details class="entry-fold">
 after the body. The row text is unchanged; only paragraph breaks and the fold are added.
 Deterministic, idempotent. Usage: python3 scripts/gen-entries-en.py [--root DIR] [--no-ledger]"""
-import os, re, sys, json, html, itertools, collections
+import os, re, sys, json, html, itertools, collections, datetime
 sys.dont_write_bytecode = True   # no scripts/__pycache__ in the repo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import entry_dates as ED   # shared with gen-entry-pages.py: entry date, footnote items, dated changes, ledger dates
@@ -235,6 +235,7 @@ def build_pages(LG):
     # full-date entries only). The Chinese page's later footnote dates are not claimed for this edition, which has no footnotes.
     # A backfill was published on its written date: ledger dates up to that day (its 补记 write date included) are not changes.
     lds = [dd for c in cs for dd in ED.ledger_dates(c) if not (z["written"] and dd <= z["written"])] if len(z["date_d"]) == 10 else []
+    lds += [datetime.datetime.strptime(x, "%b %d, %Y").date().isoformat() for x in re.findall(r"Correction \(([A-Z][a-z]{2} \d{1,2}, \d{4})\)", text)]   # a dated correction in the English text itself
     mod = ""
     for x in [pub] + [dd + "T13:00:00+08:00" for dd in lds]: mod = MD.later(mod, x)
     corr = [{"@type": "CorrectionComment", "text": t, **({"datePublished": w} if w else {}), "url": f"{BASE}theses-en.html#{c['call_id']}"}

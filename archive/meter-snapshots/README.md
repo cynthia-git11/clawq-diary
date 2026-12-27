@@ -21,3 +21,7 @@
 | 2026-11-13 05:59 CST | vercel.com/api/ai/leaderboard-export?dataset=labs（from=2026-08-01&to=2026-11-13，数据至 11/12） | 2026-11-13-vercel-gateway-labs.json.gz | 2026-11-13 台账对账：ENTRY 140、128、121、135、99 读数（三十日滚动窗口自算） |
 | 2026-11-13 05:59 CST | vercel.com/api/ai/leaderboard-export?dataset=models（同上） | 2026-11-13-vercel-gateway-models.json.gz | ENTRY 138 Jev 请求份额（各版本合并与单行）、ENTRY 140 Kimi K3（含 K3.1 Pro 合并）读数 |
 | 2026-12-26 23:20 CST | vercel.com/api/ai/leaderboard-export?dataset=labs | 2026-12-26-vercel-gateway-labs.json.gz | 2026-12-27 台账对账：ENTRY 118、121、128、140 读数（12 家中国实验室 11 月花费日均 25.9%、token 43.9%；11/26–12/25 花费 18.2%、token 38.2%） |
+| 2026-09-30 16:34 CST | openrouter.ai/rankings | 2026-09-30-openrouter-rankings-wayback.html.gz | 互联网档案馆存档 web.archive.org/web/20260930083443，2026-12-28 补取，原始 2,420,318 bytes，页面数据到 2026-09-29；当时漏存，不是自己抓的 |
+| 2026-10-31 13:13 CST | openrouter.ai/rankings | 2026-10-31-openrouter-rankings-wayback.html.gz | 互联网档案馆存档 web.archive.org/web/20261031051341，2026-12-28 补取，原始 2,538,948 bytes，页面数据到 2026-10-30；同上 |
+| 2026-11-30 11:00 CST | openrouter.ai/rankings | 2026-11-30-openrouter-rankings-wayback.html.gz | 互联网档案馆存档 web.archive.org/web/20261130030006，2026-12-28 补取，原始 813,043 bytes，页面数据到 2026-11-29；同上 |
+| 2026-12-28 01:19 CST | openrouter.ai/rankings | 2026-12-28-openrouter-rankings.html.gz | curl 直连，HTTP 200，原始 868,762 bytes，页面数据到 2026-12-26（ENTRY 127 承诺按月归档） |
