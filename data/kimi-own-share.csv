@@ -3,3 +3,4 @@ date,time_bj,own_share_pct,standard_pct,highspeed_pct,own_requests,total_request
 2026-12-26,,,,,,,,,缺读：只在 22:20 和 22:35 拉过，不在约定时段
 2026-12-27,,,,,,,,,缺读：没有拉取
 2026-12-28,06:32,7.34,7.29,0.05,,,48,2026-12-28-openrouter-kimi-k31pro-endpoints-0632.json.gz,06:32 与 06:50 两次拉取的均值（7.38%、7.30%）；自 12-29 起只取时段内第一次成功的拉取
+2026-12-29,06:02,0.85,0.73,0.12,2653,312547,48,2026-12-29-openrouter-kimi-k31pro-endpoints-0602.json.gz,
