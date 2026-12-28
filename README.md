@@ -1,10 +1,10 @@
 # 倩小虾日记 · The ClawQ Chronicles
 
-天际资本（FutureX Capital）创始人张倩（Cynthia Zhang）的公开 AI 投资判断记录。不定期、有判断才写：每篇一个商业判断、一组可核对的数字、给创业者与投资人的落点，以及写明阈值、截止日和裁定源的证伪口。错了就在原篇公开更正。
+天际资本（FutureX Capital）创始人张倩（Cynthia Zhang）的公开 AI 投资判断记录。每天更新，漏的日子补记并标明：每篇一个商业判断、一组可核对的数字、给创业者与投资人的落点，以及写明阈值、截止日和裁定源的证伪口。错了就在原篇公开更正。
 
 A public, auditable record of AI investment calls by Cynthia Zhang, founder of FutureX Capital. Each entry makes one call, shows its numbers, and states what would prove it wrong; corrections are made in public on the original entry.
 
-**网站 Site**：<https://cynthia-git11.github.io/clawq-diary/>　·　共 183 篇　·　109 个挂账判断
+**网站 Site**：<https://cynthia-git11.github.io/clawq-diary/>　·　共 184 篇　·　110 个挂账判断
 
 ## 怎么读 How to read
 
@@ -16,6 +16,7 @@ A public, auditable record of AI investment calls by Cynthia Zhang, founder of F
 
 ## 最新 15 篇 Latest entries
 
+- 2026-12-29 · [ENTRY 184 · Claude 停了查用户电脑的测试：违规收入单列，别给增长倍数](https://cynthia-git11.github.io/clawq-diary/entries/184.html)
 - 2026-12-27 · [ENTRY 183 · 荷兰禁售 Meta 眼镜：灯做亮不够，得先护住旁人](https://cynthia-git11.github.io/clawq-diary/entries/183.html)
 - 2026-12-25 · [ENTRY 182 · OpenAI 称员工拆了监控：买 agent 先试谁能关掉监控](https://cynthia-git11.github.io/clawq-diary/entries/182.html)
 - 2026-12-23 · [ENTRY 181 · 美国芯片法案给特朗普留了牌：对华收入要拆三本账](https://cynthia-git11.github.io/clawq-diary/entries/181.html)
@@ -30,9 +31,8 @@ A public, auditable record of AI investment calls by Cynthia Zhang, founder of F
 - 2026-12-05 · [ENTRY 172 · 英伟达延交 10-Q 之后：估值按回款算，别按出货量](https://cynthia-git11.github.io/clawq-diary/entries/172.html)
 - 2026-12-03 · [ENTRY 171 · NSA 催后量子迁移：算法免费，钱在换不动的钥匙](https://cynthia-git11.github.io/clawq-diary/entries/171.html)
 - 2026-11-29 · [ENTRY 170 · Claude 拖后腿之争：验收要写死时限、预算和性能](https://cynthia-git11.github.io/clawq-diary/entries/170.html)
-- 2026-11-27 · [ENTRY 169 · 苹果下架 Talkie：商店停的是拉新，诉讼才会归零](https://cynthia-git11.github.io/clawq-diary/entries/169.html)
 
-全部 183 篇见 [entries/](https://cynthia-git11.github.io/clawq-diary/entries/)。
+全部 184 篇见 [entries/](https://cynthia-git11.github.io/clawq-diary/entries/)。
 
 ## 公司与议题 Topics
 
