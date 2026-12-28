@@ -1,12 +1,12 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 201,
-    "uniques": 222,
+    "pv": 203,
+    "uniques": 224,
     "median_time_sec": 0,
     "completion_rate": 0.009,
     "shares": 0
@@ -198,8 +198,16 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-27",
-      "pv": 6,
+      "pv": 8,
       "uniques": 10,
+      "shares": 0,
+      "median_time_sec": 1,
+      "completion_rate": 0
+    },
+    {
+      "date": "2026-12-28",
+      "pv": 0,
+      "uniques": 2,
       "shares": 0,
       "median_time_sec": 1,
       "completion_rate": 0
@@ -210,49 +218,49 @@ window.CLAWQ_ANALYTICS = {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.373,
+      "pct": 0.369,
       "pv": 75
     },
     {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.075,
+      "pct": 0.074,
       "pv": 15
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.065,
+      "pct": 0.064,
       "pv": 13
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.055,
+      "pct": 0.054,
       "pv": 11
+    },
+    {
+      "name": "日本",
+      "code": "JP",
+      "flag": "🇯🇵",
+      "pct": 0.044,
+      "pv": 9
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.045,
+      "pct": 0.044,
       "pv": 9
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.035,
-      "pv": 7
-    },
-    {
-      "name": "日本",
-      "code": "JP",
-      "flag": "🇯🇵",
-      "pct": 0.035,
+      "pct": 0.034,
       "pv": 7
     },
     {
@@ -294,7 +302,7 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.095
+      "pct": 0.099
     },
     {
       "lang": "topics/zhipu-glm",
@@ -317,6 +325,10 @@ window.CLAWQ_ANALYTICS = {
       "pct": 0.01
     },
     {
+      "lang": "判断总账 (theses)",
+      "pct": 0.01
+    },
+    {
       "lang": "entries/9",
       "pct": 0.01
     },
@@ -327,16 +339,12 @@ window.CLAWQ_ANALYTICS = {
     {
       "lang": "entries/166",
       "pct": 0.01
-    },
-    {
-      "lang": "answers/anthropic-distillation-claims-chinese-labs-over~8fffc0d9",
-      "pct": 0.01
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 193
+      "pv": 195
     },
     {
       "ref": "futurex.capital",
