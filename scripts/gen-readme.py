@@ -21,7 +21,7 @@ answers = json.load(open(os.path.join(ROOT, "data/answers.json"), encoding="utf-
 ledger = re.search(r"(\d+) 个重大判断", rd("llms.txt"))
 md = []
 md.append("# 倩小虾日记 · The ClawQ Chronicles\n")
-md.append(f"天际资本（FutureX Capital）创始人张倩（Cynthia Zhang）的公开 AI 投资判断记录。不定期、有判断才写：每篇一个商业判断、一组可核对的数字、给创业者与投资人的落点，以及写明阈值、截止日和裁定源的证伪口。错了就在原篇公开更正。\n")
+md.append(f"天际资本（FutureX Capital）创始人张倩（Cynthia Zhang）的公开 AI 投资判断记录。每天更新，漏的日子补记并标明：每篇一个商业判断、一组可核对的数字、给创业者与投资人的落点，以及写明阈值、截止日和裁定源的证伪口。错了就在原篇公开更正。\n")
 md.append(f"A public, auditable record of AI investment calls by Cynthia Zhang, founder of FutureX Capital. Each entry makes one call, shows its numbers, and states what would prove it wrong; corrections are made in public on the original entry.\n")
 md.append(f"**网站 Site**：<{BASE}>　·　共 {len(ents)} 篇" + (f"　·　{ledger.group(1)} 个挂账判断" if ledger else "") + "\n")
 md.append("## 怎么读 How to read\n")

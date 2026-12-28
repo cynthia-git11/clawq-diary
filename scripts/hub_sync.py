@@ -62,7 +62,7 @@ def _cn_date(d): return f"{int(d[:4])} 年 {int(d[5:7])} 月 {int(d[8:10])} 日"
 COUNT_RULES = {   # file → [(label, regex, replacement(st))]; every regex also matches its own output (idempotent)
     "index.html": [
         ("FAQ 截至…已发布 N 篇", r"截至 \d{4}-\d{2}-\d{2}（Day \d+）已发布 \d+ 篇", lambda s: f"截至 {s['latest']}（Day {s['day']}）已发布 {s['entries']} 篇"),
-        ("「你正在这里」卡片", r"不定期更新 · Day \d+ · \d+ 篇</div>", lambda s: f"不定期更新 · Day {s['day']} · {s['entries']} 篇</div>"),
+        ("「你正在这里」卡片", r"(?:不定期|每天)更新 · Day \d+ · \d+ 篇</div>", lambda s: f"每天更新 · Day {s['day']} · {s['entries']} 篇</div>"),
     ],
     "en.html": [
         ("hero DAY", r'<div class="mag-tag">DAY \d+</div>', lambda s: f'<div class="mag-tag">DAY {s["day"]}</div>'),
@@ -80,12 +80,12 @@ COUNT_RULES = {   # file → [(label, regex, replacement(st))]; every regex also
         ("fact sheet", r"· Day \d+ · \d+ 篇", lambda s: f"· Day {s['day']} · {s['entries']} 篇"),
         ("bio 目前写到", r"目前(?:已连续记录 \d+ 天|写到 Day \d+)、\d+ 篇真实判断", lambda s: f"目前写到 Day {s['day']}、{s['entries']} 篇真实判断"),
         # cadence wording as press-en.html's one-liner ("aperiodic — updated when there's a call worth making") and index.html
-        ("bio cadence", r"起(?:每天写一本公开日记|公开写一本投资日记（不定期更新、有判断才写）)，记录天际",
-         lambda s: "起公开写一本投资日记（不定期更新、有判断才写），记录天际"),
-        ("long bio 目前写到 Day N", r"起(?:每天公开发布一篇投资日记《倩小虾日记》，已连续记录 \d+ 天|公开发布投资日记《倩小虾日记》（不定期更新、有判断才写），目前写到 Day \d+)。",
-         lambda s: f"起公开发布投资日记《倩小虾日记》（不定期更新、有判断才写），目前写到 Day {s['day']}。"),
+        ("bio cadence", r"起(?:每天写一本公开日记|公开写一本投资日记（(?:不定期更新、有判断才写|2026-12-29 起每天更新，漏的日子补记并标明)）)，记录天际",
+         lambda s: "起公开写一本投资日记（2026-12-29 起每天更新，漏的日子补记并标明），记录天际"),
+        ("long bio 目前写到 Day N", r"起(?:每天公开发布一篇投资日记《倩小虾日记》，已连续记录 \d+ 天|公开发布投资日记《倩小虾日记》（(?:不定期更新、有判断才写|2026-12-29 起每天更新，漏的日子补记并标明)），目前写到 Day \d+)。",
+         lambda s: f"起公开发布投资日记《倩小虾日记》（2026-12-29 起每天更新，漏的日子补记并标明），目前写到 Day {s['day']}。"),
         # cadence wording as on index.html / 404.html (2026-06-14 起不定期更新)
-        ("footer", r"(The ClawQ Chronicles</a> · )Day \d+ · (?:持续更新中|不定期更新、有判断才写)( 🤖)", lambda s: rf"\g<1>Day {s['day']} · 不定期更新、有判断才写\g<2>"),
+        ("footer", r"(The ClawQ Chronicles</a> · )Day \d+ · (?:持续更新中|不定期更新、有判断才写|每天更新)( 🤖)", lambda s: rf"\g<1>Day {s['day']} · 每天更新\g<2>"),
     ],
     "press-en.html": [
         ("Last updated", r"Last updated \d{4}\.\d{2}\.\d{2} · Day \d+", lambda s: f"Last updated {s['latest'].replace('-', '.')} · Day {s['day']}"),

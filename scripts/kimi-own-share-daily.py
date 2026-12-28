@@ -2,7 +2,8 @@
 """ENTRY 152 daily reading: share of OpenRouter requests for Kimi K3.1 Pro served by Moonshot AI's own two endpoints.
 Rules (ENTRY 152): one pull a day between 06:00 and 07:00 Beijing time; own share = standard + Highspeed requests / all endpoints,
 last 30 minutes, variant standard; final review = mean of the daily readings 2026-12-25 .. 2027-01-23; more than 5 missed days void it.
-The day's reading is the FIRST valid pull in the window (never the best one). Raw JSON goes to archive/meter-snapshots/, one row to
+The day's reading is the FIRST valid pull from 06:30 on (never the best one). 2026-12-29 used 06:02; pulls every five minutes that morning
+showed the share climbing through the hour, and the baseline of 2026-11-13 was taken 06:25-06:40, so from 2026-12-30 on the pull starts at 06:30. Raw JSON goes to archive/meter-snapshots/, one row to
 data/kimi-own-share.csv. A day without a pull in the window gets a 缺读 row, never an off-hours number.
 Usage: python3 scripts/kimi-own-share-daily.py      exit 0 = row written or nothing to do, 3 = missed / needs a human
 """
@@ -35,14 +36,14 @@ def main():
     if day > END: out("state", "ended"); return 0
     if any(r["date"] == day for r in rows()): out("state", "have"); summary(); return 0
     at = lambda h, m: dt.datetime.combine(now().date(), dt.time(h, m), BJ)
-    if now() < at(6, 2): print("waiting for 06:02 Beijing, now", now().strftime("%H:%M")); 
-    while now() < at(6, 2): time.sleep(min(60, max(1, (at(6, 2) - now()).total_seconds())))
+    if now() < at(6, 30): print("waiting for 06:30 Beijing, now", now().strftime("%H:%M"))
+    while now() < at(6, 30): time.sleep(min(60, max(1, (at(6, 30) - now()).total_seconds())))
     while now() < at(6, 59):
         try:
             raw, t = pull(); d = json.loads(raw)["data"]; n = lambda e: (e.get("stats") or {}).get("request_count") or 0
             total = sum(map(n, d)); own = [e for e in d if e["provider_display_name"] == "Moonshot AI"]
             if len(d) < 5 or total < 1000: raise ValueError(f"implausible answer: {len(d)} endpoints, {total} requests")
-            if not at(6, 0) <= t < at(7, 0): raise ValueError(f"cached data from {t:%H:%M}, outside the window")
+            if not at(6, 25) <= t < at(7, 0): raise ValueError(f"cached data from {t:%H:%M}, outside 06:25-07:00")
         except Exception as e:
             print(now().strftime("%H:%M:%S"), "retry:", repr(e)[:300]); time.sleep(150); continue
         name = f"{day}-openrouter-kimi-k31pro-endpoints-{t:%H%M}.json.gz"
