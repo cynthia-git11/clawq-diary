@@ -24,7 +24,7 @@
   "with_acceptance_line": 18,
   "with_coi_disclosure": 55,
   "english": 102,
-  "first_commit_linked": 109,
+  "first_commit_linked": 110,
   "correction_days_min": 1,
   "correction_days_max": 122
  },
@@ -3073,7 +3073,7 @@
    "status": "open",
    "reconciled": null,
    "reconcile_note": null,
-   "last_reading": "2026-12-28",
+   "last_reading": "2026-12-29",
    "resolve_dates": [
     "2027-01-23"
    ],
@@ -4379,10 +4379,10 @@
    "url_en": "https://cynthia-git11.github.io/clawq-diary/entries/en/184.html",
    "claim_zh": "给 Anthropic 算收入倍数，违规客户那部分（2026 年前九个月约 5%–7%）要单列，别给增长倍数；占比降了，先问检测方法变没变",
    "claim_en": "Anthropic Turned Off a Test That Inspected Claude Users' Computers: Carve Out Rule-Breaking Revenue and Give It No Growth Multiple",
-   "first_commit": null,
-   "first_commit_date": null,
-   "first_commit_url": null,
-   "commit_lag_days": null
+   "first_commit": "a5b1c6de6c05db22a19faf9fb727d646c64be2e3",
+   "first_commit_date": "2026-12-29",
+   "first_commit_url": "https://github.com/cynthia-git11/clawq-diary/commit/a5b1c6de6c05db22a19faf9fb727d646c64be2e3",
+   "commit_lag_days": 0
   }
  ]
 }

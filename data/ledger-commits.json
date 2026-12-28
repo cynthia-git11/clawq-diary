@@ -653,5 +653,11 @@
   "date": "2026-12-27",
   "via": "title"
  },
+ "184": {
+  "commit": "a5b1c6de6c05db22a19faf9fb727d646c64be2e3",
+  "at": "2026-12-29T07:48:46+09:00",
+  "date": "2026-12-29",
+  "via": "title"
+ },
  "_doc": "First public commit per ledger call, frozen 2026-11-21: `git log --reverse -S '<entry title>' -- index.html`, each checked by hand (the commit adds the title, its parent lacks it; commit date within two days of the entry date except marked backfills). ids were renumbered on 2026-06-13, so id=\"entry-N\" is not used for old entries. date = Beijing time (UTC+8). New calls are added by scripts/gen-ledger.py on the run after they are committed, only if that commit has id=\"entry-N\" with the same title."
 }
