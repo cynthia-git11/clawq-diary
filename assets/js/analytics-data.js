@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 373,
-    "uniques": 407,
+    "pv": 379,
+    "uniques": 420,
     "median_time_sec": 0,
-    "completion_rate": 0.005,
+    "completion_rate": 0.007,
     "shares": 0
   },
   "daily": [
@@ -206,11 +206,11 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-29",
-      "pv": 4,
-      "uniques": 10,
+      "pv": 10,
+      "uniques": 23,
       "shares": 0,
       "median_time_sec": 1,
-      "completion_rate": 0
+      "completion_rate": 0.043
     }
   ],
   "countries": [
@@ -218,28 +218,28 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.466,
-      "pv": 174
+      "pct": 0.47,
+      "pv": 178
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.214,
+      "pct": 0.211,
       "pv": 80
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.038,
+      "pct": 0.037,
       "pv": 14
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.035,
+      "pct": 0.034,
       "pv": 13
     },
     {
@@ -260,7 +260,7 @@ window.CLAWQ_ANALYTICS = {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.019,
+      "pct": 0.018,
       "pv": 7
     },
     {
@@ -302,7 +302,7 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.067
+      "pct": 0.071
     },
     {
       "lang": "topics/zhipu-glm",
@@ -344,7 +344,7 @@ window.CLAWQ_ANALYTICS = {
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 366
+      "pv": 372
     },
     {
       "ref": "futurex.capital",
