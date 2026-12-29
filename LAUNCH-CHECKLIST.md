@@ -4,7 +4,7 @@
 **Last revised:** 2026-05-07（v2.0 合规清理后同步）
 **Status:** Site is LIVE at https://cynthia-git11.github.io/clawq-diary/ · 中英双语 · 公开思考日记 · v2.0 合规版
 
-> ⚖️ **本文件已同步 v2.0 合规调整**：网站定位为"公开投资思考日记 + 历史业绩信息陈述"，**不再包含任何 VC 基金产品的推介或招揽内容**。下面所有任务都围绕"内容站 / 思考公开"展开，**不涉及募资 / LP 招揽**。
+> ⚖️ **本文件已同步 v2.0 合规调整**：网站定位为"公开投资思考日记 + 机构公开事实陈述"，**不再包含任何 VC 基金产品的推介或招揽内容**。下面所有任务都围绕"内容站 / 思考公开"展开，**不涉及募资 / LP 招揽**。
 
 This file lists the **manual steps you (Cynthia) need to complete** outside this codebase. AI 自动化无法替你执行的事项都在这里。
 
@@ -13,7 +13,7 @@ This file lists the **manual steps you (Cynthia) need to complete** outside this
 ## ✅ 已完成（在网站上）
 
 - [x] 中文版 + 英文版双语网站
-- [x] 机构介绍区（公开历史业绩 + 14 IPO 退出明细 + 12 家代表被投 + 媒体报道引用）
+- [x] 机构介绍区（14 家完成过 IPO 的被投名单 + 12 家代表被投 + 媒体报道引用）
 - [x] **v2.0 合规清理**：移除 Fund VIII 募资材料 / LP DD 块 / Tiered LP CTA / LP Portal 邀请码系统
 - [x] **合规声明**：每个公开页面（中英 + Press Kit + RSS）均带"不构成对任何基金产品的推介或募集要约"声明
 - [x] sitemap.xml · robots.txt · atom.xml RSS feed
@@ -33,8 +33,9 @@ This file lists the **manual steps you (Cynthia) need to complete** outside this
 
 | ❌ 不可在网站做 | ✅ 可在网站做 |
 |---|---|
-| 提及任何具体在募基金（"Fund VIII / 新一期 / 募资中"） | 历史业绩陈述（"Fund I-VII 已退出 14 家 IPO"） |
-| 写"目标规模 / Target size / First Close" | 提及历史 AUM、累计回报等公开数字 |
+| 提及任何具体在募基金（"Fund VIII / 新一期 / 募资中"） | 公开事实（14 家被投完成过 IPO，其中 6 家天际已全部退出） |
+| 写"目标规模 / Target size / First Close" | 被投数量、上市名单、办公地点等公开事实 |
+| 首页和媒体页写管理规模、现金回报、DPI、持仓公司估值（2026-12-29 起，geo-check 第 13 项会拦） | "了解机构请访问 futurex.capital" |
 | Tiered LP CTA（按 ticket 大小邀请） | 一般机构介绍 + 媒体联系方式 |
 | "申请数据室 / Apply for Data Room"按钮 | "了解机构请访问 futurex.capital" 一般链接 |
 | LP DD 材料（GP commit / hurdle / claw-back / IRR 拆分） | 投资观点 / 行业判断 / 公开思考 |

@@ -49,6 +49,8 @@ Checks:
      for an agent (「一只 AI Agent」; the house style is 个), outside scripts/. agent_terms.py's own self-test runs here
      too. buildN.py, make_daily.py and i18n_daily.py run agent_terms.fix() on what they insert, so a draft that still uses
      the old word is rewritten before it reaches a page; buildN.py then refuses a field that still has it (a link).
+ 13. Firm figures (2026-12-29, the author's decision): index / en / ja and the two press pages carry no fund size, cash returned,
+     DPI claim, investor testimonial or portfolio-company valuation. Published diary cards are not covered (never edited silently).
 """
 import re, json, sys, os, glob, html as _html
 from xml.etree import ElementTree as ET
@@ -148,7 +150,7 @@ except Exception as _e:
 try:
     _th = read("theses.html")
     _cards = len(re.findall(r'<div class="call"[^>]*>', _th))
-    _cnt = {k: len(re.findall(r'<span class="badge %s">' % k, _th)) for k in ("b-ok", "b-bad", "b-part", "b-open")}
+    _cnt = {k: len(re.findall(r'<span class="badge %s">' % k, _th)) for k in ("b-ok", "b-bad", "b-part", "b-open", "b-void")}
     if sum(_cnt.values()) != _cards:
         errors.append(f"theses.html: {_cards} cards but {sum(_cnt.values())} status badges")
     _tot = re.search(r"(\d+) 个重大", _th)
@@ -159,14 +161,14 @@ try:
     _dm = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', _th)
     if not _dm or _th.count(f'"dateModified": "{_dm.group(1)}"') != 1:
         errors.append("theses.html: the first date-only dateModified must be unique in the file (buildN.py)")
-    _ll = re.search(r"(\d+) 个重大判断的可审计台账（(\d+) 已验证 / (\d+) 已公开修正 / (?:(\d+) 部分成立 / )?(\d+) 进行中，(\d{4}-\d{2}-\d{2}) 更新）", read("llms.txt"))
+    _ll = re.search(r"(\d+) 个重大判断的可审计台账（(\d+) 已验证 / (\d+) 已公开修正 / (?:(\d+) 部分成立 / )?(\d+) 进行中(?: / (\d+) 无法裁定)?，(\d{4}-\d{2}-\d{2}) 更新）", read("llms.txt"))
     if not _ll:
         errors.append("llms.txt: ledger line not in the format buildN.py parses")
     else:
-        _got = [int(_ll.group(1)), int(_ll.group(2)), int(_ll.group(3)), int(_ll.group(4) or 0), int(_ll.group(5))]
-        _want = [_cards, _cnt["b-ok"], _cnt["b-bad"], _cnt["b-part"], _cnt["b-open"]]
+        _got = [int(_ll.group(1)), int(_ll.group(2)), int(_ll.group(3)), int(_ll.group(4) or 0), int(_ll.group(5)), int(_ll.group(6) or 0)]
+        _want = [_cards, _cnt["b-ok"], _cnt["b-bad"], _cnt["b-part"], _cnt["b-open"], _cnt["b-void"]]
         if _got != _want:
-            errors.append(f"llms.txt: ledger line {_got} ≠ theses.html badges {_want} (total/✓/✗/◐/⏳) — run scripts/gen-ledger.py")
+            errors.append(f"llms.txt: ledger line {_got} ≠ theses.html badges {_want} (total/✓/✗/◐/⏳/⊘) — run scripts/gen-ledger.py")
 except FileNotFoundError as _e:
     errors.append(f"ledger check: file missing — {_e}")
 
@@ -415,6 +417,31 @@ try:
         errors.append(f"... {len(_ret) - 10} more agent-wording problems")
 except Exception as _e:
     errors.append(f"agent-wording check crashed — {_e}")
+
+# 13. Firm figures (2026-12-29, the author's decision): the homepages and press pages carry no fund size, cash returned, DPI
+#     claim, investor testimonial or portfolio-company valuation. Diary cards on index.html (id="entry-N") are left out:
+#     a published entry is never edited silently.
+FIRM = re.compile(r"(?:天际|FutureX)[^。\n<>]{0,40}(?:\bAUM\b|管理规模|管理(?:着)?(?:约|近|超过?)? ?[$\d]|under management|manag(?:es|ing) (?:about |over |around |more than |nearly |~)?(?:US)?\$)|"
+                  r'<(?:dt|div class="(?:lp-)?metric-lbl")[^>]*>[^<]*(?:AUM|管理规模|現金|现金回报|Cash Returned)|'
+                  r"\$1B\+? ?AUM|管理约 ?(?:\$1B|30 亿美元)|運用資産は約 10 億|(?:LP|现金回报|[Cc]ash)[^。<>\n]{0,24}\$700M|\$700M\+?[^。<>\n]{0,24}(?:LP|现金回报|[Cc]ash|returned)|"
+                  r"[Rr]ealized (?:cash )?returns to our|DPI (?:不靠|doesn't)|来自一位现有 LP|"
+                  r'(?:class="pdesc"|color:var\(--muted2\);font-family:var\(--sans\)")>[^<]*(?:估值|独角兽|投后|valuation|unicorn|post-money)')
+def _no_cards(_s):
+    _out, _at = [], 0
+    for _m in re.finditer(r'<div id="entry-\d+"[^>]*>', _s):
+        if _m.start() < _at: continue
+        _d = 0
+        for _t in re.finditer(r"<div\b|</div>", _s[_m.start():]):
+            _d += -1 if _t.group() == "</div>" else 1
+            if _d == 0: break
+        _out.append(_s[_at:_m.start()]); _at = _m.start() + _t.end()
+    return "".join(_out) + _s[_at:]
+try:
+    for _f in ("index.html", "en.html", "ja.html", "press.html", "press-en.html"):
+        for _x in sorted({_m.group(0)[-60:] for _m in FIRM.finditer(_no_cards(read(_f)))}):
+            errors.append(f"{_f}: firm figure or holding valuation is back — {_x!r}")
+except Exception as _e:
+    errors.append(f"firm-figure check crashed — {_e}")
 
 if errors:
     print("GEO health check FAILED:")

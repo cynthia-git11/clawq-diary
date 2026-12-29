@@ -243,16 +243,16 @@ if not covered:
 try:
     import json as _json
     th = rd("theses.html")
-    cnt = {k: len(re.findall(r'<span class="badge %s">' % k, th)) for k in ("b-ok", "b-bad", "b-part", "b-open")}
+    cnt = {k: len(re.findall(r'<span class="badge %s">' % k, th)) for k in ("b-ok", "b-bad", "b-part", "b-open", "b-void")}
     cards = len(re.findall(r'<div class="call"[^>]*>', th))
-    tiles = {"b-" + k: int(v) for k, v in re.findall(r'<div class="s (ok|bad|part|open)"><div class="v">(\d+)</div>', th)}
+    tiles = {"b-" + k: int(v) for k, v in re.findall(r'<div class="s (ok|bad|part|open|void)"><div class="v">(\d+)</div>', th)}
     probs = []
     if tiles != cnt: probs.append("数字牌 %s ≠ 徽章 %s" % (tiles, cnt))
     no_id = cards - len(re.findall(r'<div class="call" id="call-\d+"', th))
     if no_id: probs.append("%d 张卡没有 id=call-N" % no_id)
     if th.count('"@type": "Claim"') != cards: probs.append("Claim JSON-LD %d 条 ≠ 卡片 %d 张" % (th.count('"@type": "Claim"'), cards))
     st = _json.load(io.open(os.path.join(ROOT, "data/ledger.json"), encoding="utf-8"))["stats"]
-    if [st["total"], st["verified"], st["corrected"], st["partly"], st["open"]] != [cards, cnt["b-ok"], cnt["b-bad"], cnt["b-part"], cnt["b-open"]]:
+    if [st["total"], st["verified"], st["corrected"], st["partly"], st["open"], st["unresolvable"]] != [cards, cnt["b-ok"], cnt["b-bad"], cnt["b-part"], cnt["b-open"], cnt["b-void"]]:
         probs.append("data/ledger.json 计数过期")
     if len(re.findall(r'id="call-\d+"', rd("theses-en.html"))) != cards: probs.append("theses-en.html 条数过期")
     if probs:
@@ -265,10 +265,10 @@ except FileNotFoundError:
 # 单篇页会给出与台账不同的状态。geo-check.py（每小时 CI）不读 entries/，所以放在这里。
 try:
     import json as _json, glob as _glob
-    _ST = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open"}
+    _ST = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}
     want = {}
     for _c in re.split(r'(?=<div class="call"[^>]*>)', rd("theses.html"))[1:]:
-        _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open)">', _c)
+        _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
         if _n and _b: want[int(_n.group(1))] = _ST[_b.group(1)]
     off, badld = [], []
     for fp in sorted(_glob.glob(os.path.join(ROOT, "entries", "*.html")) + _glob.glob(os.path.join(ROOT, "entries", "en", "*.html"))):
@@ -278,7 +278,7 @@ try:
             except ValueError: badld.append(rel); break
         _m = re.match(r"(\d+)\.html$", os.path.basename(fp))
         if not _m: continue
-        got = re.findall(r'<p class="st-(verified|corrected|partly|open)">', (re.search(r'<div class="e[pe]-ledger"[^>]*>(.*?)</div>', s, re.S) or [None, ""])[1])
+        got = re.findall(r'<p class="st-(verified|corrected|partly|open|unresolvable)">', (re.search(r'<div class="e[pe]-ledger"[^>]*>(.*?)</div>', s, re.S) or [None, ""])[1])
         if got != ([want[int(_m.group(1))]] if int(_m.group(1)) in want else []): off.append(rel)
     if off: warns.append("单篇页台账状态条与 theses.html 徽章不一致：%d 页（%s）——先跑 scripts/gen-entries-en.py（含 gen-ledger.py）再跑 scripts/gen-entry-pages.py" % (len(off), ", ".join(off[:8])))
     if badld: warns.append("单篇页 JSON-LD 解析失败（与生成器输出不一致）：%d 页（%s）" % (len(badld), ", ".join(badld[:8])))

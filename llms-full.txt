@@ -1164,6 +1164,7 @@ URL: https://cynthia-git11.github.io/clawq-diary/entries/116.html
 
 ## ENTRY 115 · Day 144 · 2026-07-29
 URL: https://cynthia-git11.github.io/clawq-diary/entries/115.html
+台账：⊘ 无法裁定，2026-12-29（https://cynthia-git11.github.io/clawq-diary/theses.html#call-115）
 
 「谁先上市」是个伪问题：Anthropic 和 OpenAI 同周递表却都在等——把它们推向 IPO 的不是实力，是快堵死的兑现通道和算力军备的钱袋子
 
@@ -1423,6 +1424,7 @@ URL: https://cynthia-git11.github.io/clawq-diary/entries/100.html
 
 ## ENTRY 99 · Day 125 · 2026-07-10
 URL: https://cynthia-git11.github.io/clawq-diary/entries/99.html
+台账：⊘ 无法裁定，2026-12-29（https://cynthia-git11.github.io/clawq-diary/theses.html#call-99）
 
 Grok 4.5 不跟你比谁最聪明，只比编码这一个活儿谁最划算——马斯克把造火箭那套（成本 + 垂直整合）第一次系统性地砸向 AI 最肥的工作负载
 

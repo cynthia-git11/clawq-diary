@@ -92,8 +92,8 @@ COUNT_RULES = {   # file → [(label, regex, replacement(st))]; every regex also
         ("fact sheet", r"· Day \d+ · \d+ entries", lambda s: f"· Day {s['day']} · {s['entries']} entries"),
         ("bio currently Day N, N entries", r"currently <strong>Day \d+, \d+ entries</strong>", lambda s: f"currently <strong>Day {s['day']}, {s['entries']} entries</strong>"),
         ("bio currently on Day N", r"currently on Day \d+\.", lambda s: f"currently on Day {s['day']}."),
-        # cadence wording as on en.html's footer ("updated when it matters") — the diary has not been daily since 2026-06-14
-        ("footer", r"(The ClawQ Chronicles</a> · )Day \d+ · (?:auto-updated daily|updated when it matters)( 🤖)", lambda s: rf"\g<1>Day {s['day']} · updated when it matters\g<2>"),
+        # cadence wording as on en.html's footer: daily again since 2026-12-29
+        ("footer", r"(The ClawQ Chronicles</a> · )Day \d+ · (?:auto-updated daily|updated when it matters|updated daily)( 🤖)", lambda s: rf"\g<1>Day {s['day']} · updated daily\g<2>"),
     ],
 }
 BLOG_DM = ("index.html", "en.html", "ja.html")
@@ -129,18 +129,18 @@ PTR_RE = {"zh": re.compile(r"（[^（）]*?见[^（）]*?theses\.html#call-(\d+)
           "en": re.compile(r" ?\([^()]*?; see theses-en\.html#call-(\d+)\)"),
           "ja": re.compile(r"（[^（）]*?判断台帳 theses\.html#call-(\d+) を参照）")}
 # the status word each template carries (geo-check check 9 compares it with data/ledger.json); quoted 「…」 sub-claims excluded
-STATUS_WORD = {"zh": {"corrected": "已认错", "partly": "部分成立", "verified": "已验证", "open": "进行中"},
-               "en": {"corrected": "corrected", "partly": "partly right", "verified": "verified", "open": "open"},
-               "ja": {"corrected": "公開訂正", "partly": "一部成立", "verified": "検証済み", "open": "進行中"}}
+STATUS_WORD = {"zh": {"corrected": "已认错", "partly": "部分成立", "verified": "已验证", "open": "进行中", "unresolvable": "无法裁定"},
+               "en": {"corrected": "corrected", "partly": "partly right", "verified": "verified", "open": "open", "unresolvable": "unresolvable"},
+               "ja": {"corrected": "公開訂正", "partly": "一部成立", "verified": "検証済み", "open": "進行中", "unresolvable": "判定不能"}}
 AGG_RE = {"zh": re.compile(r"\d+ (?:条挂账判断|个重大判断)"), "en": re.compile(r"\d+ (?:ledgered calls|major calls)")}
 AGG_PTR = {"zh": re.compile(r"（台账现状 \d{4}-\d{2}-\d{2}：[^（）]*?见判断台账 theses\.html）"),
            "en": re.compile(r" ?\(Ledger status as of \d{4}-\d{2}-\d{2}: [^()]*?; see theses-en\.html\)")}
 NUMFIX_RE = re.compile(r" ?\(Number corrected on \d{4}-\d{2}-\d{2} in ENTRY (\d+): [^()]*?; see entries/en/\d+\.html\)")
 
 def qualifies(c):
-    """a call an answer restates gets a pointer when the ledger marks it ✗ or ◐, or when a reconciliation judged one of its
+    """a call an answer restates gets a pointer when the ledger marks it ✗, ◐ or ⊘, or when a reconciliation judged one of its
     sub-claims wrong while the card stays ⏳ (2026-11-21). A pointer already on an answer is refreshed whatever the status."""
-    return c["status"] in ("corrected", "partly") or bool(c.get("subclaim_judged_wrong"))
+    return c["status"] in ("corrected", "partly", "unresolvable") or bool(c.get("subclaim_judged_wrong"))
 
 def status_words(lang, ptr):
     """the status words a pointer carries, quoted 「…」 sub-claims left out"""
@@ -161,6 +161,7 @@ def pointer(lang, c, updated=None):
             return f"{h}{' ' + d + ' 对账：' if d else ''}已认错，{tail}"
         if st == "partly": return f"{h}{' ' + d + ' 对账：' if d else ''}部分成立{'，其中「%s」判错' % sub if sub else ''}，{tail}"
         if st == "verified": return f"{h}{' ' + d + ' 对账：' if d else ''}已验证，{tail}"
+        if st == "unresolvable": return f"{h}{' ' + d + ' 对账：' if d else ''}无法裁定，{tail}"
         if sub: return f"{h}{' ' + d + ' 对账：' if d else ''}其中「{sub}」判错，卡片仍为进行中，{tail}"
         return f"{h}{' ' + d + ' 对账：仍在' if d else '截至 %s 仍在' % updated if updated else '仍在'}进行中，{tail}"
     if lang == "en":
@@ -168,6 +169,7 @@ def pointer(lang, c, updated=None):
         if st == "corrected": return f"{h} corrected on {d}{' in ENTRY %d' % k if k else ''}{tail}" if d else f"{h} publicly corrected{tail}"
         if st == "partly": return f"{h} partly right{' as of ' + d if d else ''}{', one sub-claim judged wrong' if sub else ''}{tail}"
         if st == "verified": return f"{h} verified{' on ' + d if d else ''}{tail}"
+        if st == "unresolvable": return f"{h} unresolvable{' as of ' + d if d else ''}{tail}"
         if sub: return f"{h} still open; a sub-claim was judged wrong{' on ' + d if d else ''}{tail}"
         return f"{h} still open{' as of ' + (d or updated) if (d or updated) else ''}{tail}"
     h = f"（ENTRY {n} の判断："; tail = f"判断台帳 theses.html#call-{n} を参照）"
@@ -175,6 +177,7 @@ def pointer(lang, c, updated=None):
     if st == "corrected": return f"{h}{at}公開訂正。{tail}"
     if st == "partly": return f"{h}{at}一部成立{'、うち一部の判断は誤り' if sub else ''}。{tail}"
     if st == "verified": return f"{h}{at}検証済み。{tail}"
+    if st == "unresolvable": return f"{h}{at}判定不能。{tail}"
     if sub: return f"{h}{at}一部の判断が誤り、判断は進行中。{tail}"
     return f"{h}{(d or updated) + ' 時点で' if (d or updated) else ''}進行中。{tail}"
 
@@ -182,9 +185,9 @@ def agg_pointer(lang, stats, updated):
     s = stats
     if lang == "zh":
         return (f"（台账现状 {updated}：{s['total']} 个重大判断，{s['verified']} 已验证 / {s['corrected']} 已公开修正 / "
-                f"{s['partly']} 部分成立 / {s['open']} 进行中，见判断台账 theses.html）")
+                f"{s['partly']} 部分成立 / {s['open']} 进行中 / {s['unresolvable']} 无法裁定，见判断台账 theses.html）")
     return (f" (Ledger status as of {updated}: {s['total']} calls — {s['verified']} verified, {s['corrected']} publicly corrected, "
-            f"{s['partly']} partly right, {s['open']} open; see theses-en.html)")
+            f"{s['partly']} partly right, {s['open']} open, {s['unresolvable']} unresolvable; see theses-en.html)")
 
 def number_fixes(read):
     """number corrections quoted from an existing English page; `read(path)` → that page's plain text or None.

@@ -133,15 +133,15 @@ except FileNotFoundError:
 # a ledger edit to theses.html without gen-ledger.py (gen-entries-en.py runs it) leaves data/ledger.json stale: say so, the strips would be outdated
 if LEDGER and os.path.exists(os.path.join(SRC_ROOT, "theses.html")):
     _th = open(os.path.join(SRC_ROOT, "theses.html"), encoding="utf-8").read(); _bad = []
-    _ST = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open"}
+    _ST = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}
     _cards = re.split(r'(?=<div class="call"[^>]*>)', _th)[1:]
     for _c in _cards:
-        _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open)">', _c)
+        _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
         if _n and _b and [x["status"] for x in LEDGER.get(int(_n.group(1)), [])] != [_ST[_b.group(1)]]: _bad.append(_n.group(1))
     if _bad or len(_cards) != sum(len(v) for v in LEDGER.values()):
         print(f"WARN gen-entry-pages: data/ledger.json disagrees with theses.html (cards {len(_cards)} vs {sum(len(v) for v in LEDGER.values())}; "
               f"status differs for ENTRY {', '.join(_bad) or '—'}) — run scripts/gen-entries-en.py (it runs gen-ledger.py) before this script")
-LZ = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立", "open": "⏳ 进行中"}
+LZ = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立", "open": "⏳ 进行中", "unresolvable": "⊘ 无法裁定"}
 def ledger_line(c):
     """one status line per ledger card → (html, plain text of the status part, CorrectionComment date or None)"""
     n, st, k = c["entry"], c["status"], c["correction_entry"]
@@ -149,14 +149,15 @@ def ledger_line(c):
         # the correction entry is named by its own h1 (author text), so the strip says what was corrected
         kt = f'《{esc(html.unescape(byn[k]["title"]))}》' if k in byn else ""
         head = f'{LZ[st]}（{c["corrected_on"]}；更正见 <a href="{k}.html">ENTRY {k}{kt}</a>）' if k else f'{LZ[st]}（{c["corrected_on"]} 对账）'
-    elif c["unresolvable"] and c["reconciled"]: head = f'{LZ[st]} · 裁定源缺失（{c["reconciled"]} 对账）'
+    elif c.get("source_missing") and c["reconciled"]: head = f'{LZ[st]} · 裁定源缺失（{c["reconciled"]} 对账）'
     elif c["reconciled"]: head = f'{LZ[st]}（{c["reconciled"]} 对账）'
     else: head = LZ[st]
     bits = [f"<b>{head}</b>"]
     if later_reading(c): bits.append(f'最近读数 {c["last_reading"]}（见台账卡片）')
     if c["retracted"]: bits.append(f'对账收回的说法「{esc(c["retracted"])}」')
     if c["subclaim_judged_wrong"]: bits.append(f'对账判错的子判断「{esc(c["subclaim_judged_wrong"])}」')
-    if st in ("corrected", "partly"): bits.append("原文保留不改")
+    if st == "unresolvable": bits.append("不算对也不算错，不计入已裁定")
+    if st in ("corrected", "partly", "unresolvable"): bits.append("原文保留不改")
     if st == "open" and c["resolve_dates"]: bits.append("卡片所列裁定日 " + "、".join(c["resolve_dates"]) + ("（已过期，待对账）" if c["overdue"] else ""))
     if c["backfill"]: bits.append(f'补记：写于 {c["written_date"]}（事件日 {c["event_date"]}），单独计数，不计入事前命中')
     status = "台账状态：" + " · ".join(bits)
@@ -227,14 +228,14 @@ CSS = """
     .ep-ledger b{color:var(--text);font-weight:700}
     .ep-ledger a{color:#8A6414;text-decoration:none;border-bottom:1px dashed currentColor}
     .ep-ledger .st-corrected{border-left-color:var(--red,#B5462A)}.ep-ledger .st-corrected b{color:var(--red,#B5462A)}
-    .ep-ledger .st-partly{border-left-color:#9a6a00}.ep-ledger .st-verified{border-left-color:#1B9E7C}
+    .ep-ledger .st-partly{border-left-color:#9a6a00}.ep-ledger .st-unresolvable{border-left-color:#5f6368}.ep-ledger .st-verified{border-left-color:#1B9E7C}
     /* reader view (2026-11-23): title, date, body and quote first; footnote, its breakdown and the full ledger status in one fold */
     .ep-wrap .entry-card,.ep-wrap .entry-body,.ep-facts{overflow-wrap:anywhere}
     .ep-wrap .entry-body{font-size:16px;line-height:1.85}
     .ep-wrap .entry-body>p{color:var(--text);max-width:42em}
     .ep-ledger-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;font-family:var(--sans,Inter,sans-serif);font-size:12.5px;line-height:1.6;color:var(--muted)}
     .ep-chip{display:inline-block;padding:1px 10px 1px 8px;border-left:3px solid var(--claw2,#B8860B);border-radius:0 999px 999px 0;background:var(--bg2,#F6F0E3);color:var(--text);font-weight:700}
-    .ep-chip.st-corrected{border-left-color:var(--red,#B5462A)}.ep-chip.st-partly{border-left-color:#9a6a00}.ep-chip.st-verified{border-left-color:#1B9E7C}
+    .ep-chip.st-corrected{border-left-color:var(--red,#B5462A)}.ep-chip.st-partly{border-left-color:#9a6a00}.ep-chip.st-unresolvable{border-left-color:#5f6368}.ep-chip.st-verified{border-left-color:#1B9E7C}
     .ep-ledger-line a{color:#7A5810;text-decoration:none;border-bottom:1px dashed currentColor}
     .entry-fold{margin:2px 0 0;max-width:42em}
     .entry-fold>.ef-sum{display:inline-flex;align-items:center;gap:7px;max-width:100%;list-style:none;cursor:pointer;font-family:var(--sans,Inter,sans-serif);font-size:12.5px;font-weight:600;line-height:1.6;letter-spacing:.02em;color:var(--muted);padding:4px 2px;border-radius:6px;white-space:nowrap;-webkit-user-select:none;user-select:none}

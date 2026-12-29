@@ -85,12 +85,12 @@ CSS = """
     .ee-ledger{margin:0 0 20px;font-family:var(--sans,Inter,sans-serif);font-size:13px;line-height:1.75;color:var(--muted)}
     .ee-ledger p{margin:0;padding:8px 12px;border-left:3px solid var(--claw2,#B8860B);background:var(--bg2,#F6F0E3);border-radius:0 8px 8px 0}.ee-ledger p+p{margin-top:6px}
     .ee-ledger b{color:var(--text);font-weight:700}.ee-ledger a{color:#8A6414;text-decoration:none;border-bottom:1px dashed currentColor}
-    .ee-ledger .st-corrected{border-left-color:var(--red,#B5462A)}.ee-ledger .st-corrected b{color:var(--red,#B5462A)}.ee-ledger .st-partly{border-left-color:#9a6a00}.ee-ledger .st-verified{border-left-color:#1B9E7C}
+    .ee-ledger .st-corrected{border-left-color:var(--red,#B5462A)}.ee-ledger .st-corrected b{color:var(--red,#B5462A)}.ee-ledger .st-partly{border-left-color:#9a6a00}.ee-ledger .st-unresolvable{border-left-color:#5f6368}.ee-ledger .st-verified{border-left-color:#1B9E7C}
     /* reader view (2026-11-23): notes (disclosure, falsifier, ledger status) in one fold after the body */
     .ee-wrap{overflow-wrap:anywhere}.ee-p{max-width:42em}
     .ee-ledger-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-8px 0 20px;font-family:var(--sans,Inter,sans-serif);font-size:12.5px;line-height:1.6;color:var(--muted)}
     .ee-chip{display:inline-block;padding:1px 10px 1px 8px;border-left:3px solid var(--claw2,#B8860B);border-radius:0 999px 999px 0;background:var(--bg2,#F6F0E3);color:var(--text);font-weight:700}
-    .ee-chip.st-corrected{border-left-color:var(--red,#B5462A)}.ee-chip.st-partly{border-left-color:#9a6a00}.ee-chip.st-verified{border-left-color:#1B9E7C}
+    .ee-chip.st-corrected{border-left-color:var(--red,#B5462A)}.ee-chip.st-partly{border-left-color:#9a6a00}.ee-chip.st-unresolvable{border-left-color:#5f6368}.ee-chip.st-verified{border-left-color:#1B9E7C}
     .ee-ledger-line a{color:#7A5810;text-decoration:none;border-bottom:1px dashed currentColor}
     .entry-fold{margin:0 0 14px;max-width:42em}
     .entry-fold>.ef-sum{display:inline-flex;align-items:center;gap:7px;max-width:100%;list-style:none;cursor:pointer;font-family:var(--sans,Inter,sans-serif);font-size:12.5px;font-weight:600;line-height:1.6;letter-spacing:.02em;color:var(--muted);padding:4px 2px;border-radius:6px;white-space:nowrap;-webkit-user-select:none;user-select:none}
@@ -171,7 +171,7 @@ def paragraphs(text):
 # judgment ledger status (2026-11-21): one line per data/ledger.json card, template text + ledger fields only (no translation;
 # the author's Chinese wording is quoted as Chinese). Pages are built twice: before gen-ledger.py (which reads the English h1s
 # written here) and again after it with the fresh ledger.json, so a status change reaches the English pages in the same run.
-LE = {"verified": "✓ Verified", "corrected": "✗ Publicly corrected", "partly": "◐ Partly right", "open": "⏳ Open"}
+LE = {"verified": "✓ Verified", "corrected": "✗ Publicly corrected", "partly": "◐ Partly right", "open": "⏳ Open", "unresolvable": "⊘ Unresolvable"}
 def load_ledger():
     L = {}
     try:
@@ -195,14 +195,15 @@ def ledger_line_en(c):
         elif k in mapping: where = f' in <a href="{k}.html">ENTRY {k} “{esc(split_row(k)[0])}”</a>'
         else: where = (f' in <a href="../{k}.html" hreflang="zh-CN">ENTRY {k}' + (f' <span lang="zh-CN">《{esc(zh[k]["title"])}》</span>' if k in zh else "") + "</a> (Chinese)")
         head = f'{LE[st]} on {c["corrected_on"]}{where}'
-    elif c["unresolvable"] and c["reconciled"]: head = f'{LE[st]} · resolution source missing (reconciled {c["reconciled"]})'
+    elif c.get("source_missing") and c["reconciled"]: head = f'{LE[st]} · resolution source missing (reconciled {c["reconciled"]})'
     elif c["reconciled"]: head = f'{LE[st]} (reconciled {c["reconciled"]})'
     else: head = LE[st]
     bits = [f"<b>{head}</b>"]
     if ED.later_reading(c): bits.append(f'last reading {c["last_reading"]} (see the ledger card)')
     if c["retracted"]: bits.append(f'retracted wording (Chinese original): <span lang="zh-CN">「{esc(c["retracted"])}」</span>')
     if c["subclaim_judged_wrong"]: bits.append(f'sub-claim judged wrong at reconciliation (Chinese original): <span lang="zh-CN">「{esc(c["subclaim_judged_wrong"])}」</span>')
-    if st in ("corrected", "partly"): bits.append("the original call is kept as written")
+    if st == "unresolvable": bits.append("neither right nor wrong; not counted as resolved")
+    if st in ("corrected", "partly", "unresolvable"): bits.append("the original call is kept as written")
     if st == "open" and c["resolve_dates"]:
         rd_ = c["resolve_dates"]; bits.append(f'final / review-until date{"s" if len(rd_) > 1 else ""} read from the card {", ".join(rd_)}' + (" · overdue" if c["overdue"] else ""))
     if c["backfill"]: bits.append(f'Retrospective, written {c["written_date"]}; event {c["event_date"]}; not scored as a forward call')

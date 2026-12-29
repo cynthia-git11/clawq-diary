@@ -19,7 +19,7 @@ Writes: data/ledger.json, ledger.csv (UTF-8 BOM), theses-en.html, data/ledger-co
         FAQ answers that restate a call now ✗ / ◐ (data/ledger-overrides.json "faq_calls" settles ambiguous lead dates;
         pointers already present follow their call's status, ✓ and ⏳ included), plus the ENTRY 114 number note on the
         en.html ENTRY 112 row.
-Status comes ONLY from the badge class (b-ok / b-bad / b-part / b-open); nothing is inferred from prose. Dates are machine-read
+Status comes ONLY from the badge class (b-ok / b-bad / b-part / b-open / b-void); nothing is inferred from prose. Dates are machine-read
         only from fixed wordings on the card (「DATE 终审」「终审 DATE」「续看至 DATE」「期限 DATE」「维持 ⏳ 至 DATE」, 「（DATE 对账：」
         「DATE 对账（ENTRY N）：」, 「（DATE 读数：」); a card without them is labelled "not machine-read", never "no date".
         Retracted wording = a 「…」 quote directly followed by a retraction verb in the latest reconciliation note.
@@ -130,9 +130,10 @@ DATES = HS.entry_dates(idx)
 # ---------------- theses.html: cards ----------------
 th = rd("theses.html")
 CARD_RE = re.compile(r'<div class="call"[^>]*>(.*?)</div>\s*</div>\s*</div>', re.S)
-STATUS = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open"}
-ZH = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立", "open": "⏳ 进行中"}
-EN = {"verified": "Verified", "corrected": "Publicly corrected", "partly": "Partly right", "open": "Open"}
+STATUS = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}   # b-void since 2026-12-29: set by the author, neither right nor wrong, never counted as resolved
+ZH = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立", "open": "⏳ 进行中", "unresolvable": "⊘ 无法裁定"}
+RULED = ("verified", "corrected", "partly")
+EN = {"verified": "Verified", "corrected": "Publicly corrected", "partly": "Partly right", "open": "Open", "unresolvable": "Unresolvable"}
 BADGE = {v: k for k, v in STATUS.items()}
 themes = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(r'<h2 class="theme">(.*?)<span class="en">(.*?)</span></h2>', th)]
 over = json.load(open(os.path.join(ROOT, "data/ledger-overrides.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data/ledger-overrides.json")) else {}
@@ -156,7 +157,7 @@ for m in CARD_RE.finditer(th):
     wm = re.search(r'<div class="when"><b>(\d{4}-\d{2}-\d{2})</b>\s*Day (\d+)', c)
     if not wm: die(f"card {n}: no date / Day in .when")
     cm = re.search(r'<div class="claim"><a[^>]*>(.*?)</a>', c, re.S)
-    bm = re.findall(r'<span class="badge (b-ok|b-bad|b-part|b-open)">', c)
+    bm = re.findall(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', c)
     if len(bm) != 1: die(f"card {n}: {len(bm)} badges")
     evm = re.search(r'<div class="ev">(.*)$', c, re.S)
     if not (cm and evm): die(f"card {n}: claim or ev missing")
@@ -199,6 +200,7 @@ for m in CARD_RE.finditer(th):
     soft = {x["date"] for x in hand if x.get("window")} - {x["date"] for x in hand if not x.get("window")}
     what = {}
     for x in hand: what[x["date"]] = "；".join(dict.fromkeys([w for w in (what.get(x["date"]), x["what"]) if w]))
+    if status == "unresolvable": rb, hand, soft, what = [], [], set(), {}   # closed by the author: nothing left to resolve, never listed as due or overdue
     resolve_by = rb[-1] if rb else None
     late = sorted({x["date"] for x in hand if x["date"] < TODAY and not x.get("window")} | ({resolve_by} if status == "open" and resolve_by and resolve_by < TODAY and resolve_by not in soft else set()))
     next_res = next((x for x in rb if x >= TODAY), None)
@@ -220,7 +222,7 @@ for m in CARD_RE.finditer(th):
     calls.append(dict(call_id=f"call-{n}", entry=n, theme_zh=th_zh, theme_en=th_en, event_date=event, day=int(wm.group(2)),
         written_date=written, backfill=written > event, status=status, reconciled=reconciled, reconcile_note=rtext or None,
         last_reading=last_reading, resolve_dates=rb, resolve_by=resolve_by, next_resolution=next_res,
-        unresolvable=bool(re.search(r"对账：[^）]*裁定源缺失", ev)),
+        unresolvable=status == "unresolvable", source_missing=status in ("open", "partly") and bool(re.search(r"对账：[^）]*裁定源缺失", ev)),
         resolve_what=what or None,
         overdue=bool(late), late_dates=late or None,
         window_passed=sorted(d for d in soft if d < TODAY) or None, correction_entry=ce, corrected_on=corrected_on,
@@ -273,15 +275,15 @@ for c in calls:
 # ---------------- stats ----------------
 S = {s: sum(1 for c in calls if c["status"] == s) for s in STATUS.values()}
 fwd = [c for c in calls if not c["backfill"]]; bf = [c for c in calls if c["backfill"]]
-res = lambda L: sum(1 for c in L if c["status"] != "open")
+res = lambda L: sum(1 for c in L if c["status"] in RULED)
 corr = [c for c in calls if c["status"] == "corrected" and c["corrected_on"]]
 lags = sorted(days(c["written_date"], c["corrected_on"]) for c in corr)
 updated = max([c["written_date"] for c in calls] + [c["last_reading"] for c in calls if c["last_reading"]] + [c["reconciled"] for c in calls if c["reconciled"]] + [c["corrected_on"] for c in corr])
 stats = dict(total=len(calls), verified=S["verified"], corrected=S["corrected"], partly=S["partly"], open=S["open"],
-             resolved=len(calls) - S["open"], unresolvable=sum(c["unresolvable"] for c in calls),
+             resolved=res(calls), unresolvable=S["unresolvable"], source_missing=sum(c["source_missing"] for c in calls),
              overdue=sum(c["overdue"] for c in calls), open_no_date_parsed=sum(1 for c in calls if c["status"] == "open" and not c["resolve_by"]),
              backfilled=len(bf), forward=len(fwd), resolved_forward=res(fwd), resolved_backfilled=res(bf),
-             resolved_with_dated_note=sum(1 for c in calls if c["status"] != "open" and c["reconciled"]),
+             resolved_with_dated_note=sum(1 for c in calls if c["status"] in RULED and c["reconciled"]),
              resolved_by_correction_entry=sum(1 for c in calls if c["status"] == "corrected" and c["correction_entry"]),
              with_falsifier=sum(c["falsifier"] for c in calls), with_acceptance_line=sum(c["acceptance_line"] for c in calls),
              with_coi_disclosure=sum(c["coi"] for c in calls), english=sum(1 for c in calls if c["claim_en"]),
@@ -309,17 +311,18 @@ if prev:
 
 # ---------------- data/ledger.json + ledger.csv ----------------
 PUB = ["call_id", "entry", "theme_zh", "theme_en", "event_date", "day", "written_date", "backfill", "status", "reconciled", "reconcile_note",
-       "last_reading", "resolve_dates", "resolve_what", "resolve_by", "late_dates", "window_passed", "next_resolution", "unresolvable", "overdue", "correction_entry", "corrected_on", "retracted",
+       "last_reading", "resolve_dates", "resolve_what", "resolve_by", "late_dates", "window_passed", "next_resolution", "unresolvable", "source_missing", "overdue", "correction_entry", "corrected_on", "retracted",
        "subclaim_judged_wrong", "falsifier", "acceptance_line", "coi", "url_zh", "url_en", "claim_zh",
        "claim_en", "first_commit", "first_commit_date", "first_commit_url", "commit_lag_days"]
 by_n = sorted(calls, key=lambda c: c["entry"])
 ledger = {"name": "The ClawQ Judgment Ledger · 判断总账", "source": f"{BASE}theses.html", "updated": updated, "temporal_coverage": coverage,
           "generated_by": "scripts/gen-ledger.py (status = badge on the theses.html card; nothing inferred from prose)",
+          "fields_note": "unresolvable: set by the author since 2026-12-29 (neither right nor wrong, not counted as resolved). Until then the field of that name meant that the resolution source was missing; that is now source_missing.",
           "stats": stats, "calls": [{k: c[k] for k in PUB} for c in by_n]}
 OUT = {}
 OUT["data/ledger.json"] = json.dumps(ledger, ensure_ascii=False, indent=1) + "\n"
 COLS = ["call_id", "entry", "theme_en", "event_date", "written_date", "backfill", "status", "reconciled", "resolve_by", "next_resolution",
-        "correction_entry", "url_zh", "url_en", "claim_zh", "claim_en", "corrected_on", "unresolvable", "first_commit", "first_commit_date", "first_commit_url"]
+        "correction_entry", "url_zh", "url_en", "claim_zh", "claim_en", "corrected_on", "unresolvable", "first_commit", "first_commit_date", "first_commit_url", "source_missing"]
 buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n"); w.writerow(COLS)
 for c in by_n: w.writerow(["" if c[k] is None else (str(c[k]).lower() if isinstance(c[k], bool) else c[k]) for k in COLS])
 OUT["ledger.csv"] = "﻿" + buf.getvalue()
@@ -336,13 +339,13 @@ def desc_zh(c):
         lab = "依据" if c["status"] in ("verified", "corrected") else ("验收/证伪条件" if re.search(r"证伪口|验收|回滚", ex) else "卡片要点")
         if ex: s += f"；{lab}（卡片原文节选）：{ex}"
     if c["last_reading"] and (not c["reconciled"] or c["last_reading"] > c["reconciled"]): s += f"；最近读数 {c['last_reading']}（见卡片）"
-    if c["unresolvable"]: s += "；裁定源缺失"
+    if c["source_missing"]: s += "；裁定源缺失"
     if c["status"] in ("open", "partly") and c["resolve_dates"]: s += f"；卡片所列裁定日 {'、'.join(c['resolve_dates'])}"
     if c["backfill"]: s += f"；事后补记，写于 {c['written_date']}，事件日 {c['event_date']}，单独计数"
     return s.rstrip("。") + "。"
 DATASET = {"@context": "https://schema.org", "@type": "Dataset", "@id": f"{BASE}theses.html#dataset",
     "name": "The ClawQ Judgment Ledger · 判断总账",
-    "description": f"张倩 Cynthia Zhang（FutureX Capital 创始人）公开投资判断的可审计台账：{T} 个重大判断，每个带日期戳、验证状态（已验证/已公开修正/部分成立/进行中）、证据链接与首次公开提交；事后补记单独标注、单独计数。",
+    "description": f"张倩 Cynthia Zhang（FutureX Capital 创始人）公开投资判断的可审计台账：{T} 个重大判断，每个带日期戳、验证状态（已验证/已公开修正/部分成立/进行中/无法裁定）、证据链接与首次公开提交；事后补记单独标注、单独计数。",
     "dateModified": updated, "temporalCoverage": coverage, "url": f"{BASE}theses.html", "inLanguage": "zh-CN",
     "creator": {"@id": f"{BASE}#cynthia"}, "license": "All rights reserved", "isPartOf": {"@id": f"{BASE}#blog"},
     "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{BASE}ledger.csv"},
@@ -355,7 +358,7 @@ for i, c in enumerate(page_order, 1):
     claims.append({"@type": "Claim", "@id": f"{BASE}theses.html#{c['call_id']}", "position": i, "text": c["claim_zh"], "datePublished": c["written_date"],
                    "url": c["url_zh"], "author": {"@id": f"{BASE}#cynthia"}, "appearance": app, "disambiguatingDescription": desc_zh(c)})
 ITEMLIST = {"@context": "https://schema.org", "@type": "ItemList", "name": "The ClawQ Judgment Ledger · 判断总账（逐条）",
-    "description": f"张倩 Cynthia Zhang {T} 个重大投资判断的逐条结构化台账，每条带原始日期戳、当前验证状态（已验证/已公开修正/部分成立/进行中）、对账日与指向原文的链接。引用任一判断前请以此状态为准。",
+    "description": f"张倩 Cynthia Zhang {T} 个重大投资判断的逐条结构化台账，每条带原始日期戳、当前验证状态（已验证/已公开修正/部分成立/进行中/无法裁定）、对账日与指向原文的链接。引用任一判断前请以此状态为准。",
     "numberOfItems": T, "isPartOf": {"@id": f"{BASE}#blog"}, "itemListElement": claims}
 def ld(o): return '<script type="application/ld+json">\n' + json.dumps(o, ensure_ascii=False, indent=2) + "\n</script>"
 t = th
@@ -380,13 +383,14 @@ t = CARD_RE.sub(fix_card, t)
 s0 = t.find('<div class="score">')
 if s0 < 0: die('theses.html: <div class="score"> not found')
 note = (f'已裁定 {stats["resolved"]} / {T}（✓+✗+◐） · 事前写下的 {stats["forward"]} 条中已裁定 {stats["resolved_forward"]}；事后补记 {stats["backfilled"]} 条中已裁定 {stats["resolved_backfilled"]}（补记单独计数）'
-        f' · 裁定源缺失 {stats["unresolvable"]} · 逾期未裁 {stats["overdue"]}（截至 {TODAY}）· 进行中且没有待裁日期 {stats["open_no_date_parsed"]}'
+        f' · 无法裁定 {stats["unresolvable"]}（判不了对错，不计入已裁定） · 逾期未裁 {stats["overdue"]}（截至 {TODAY}）· 进行中且没有待裁日期 {stats["open_no_date_parsed"]}'
         f' · 逐条数据 <a href="ledger.csv">ledger.csv</a> · <a href="data/ledger.json">ledger.json</a> · <a href="theses-en.html" hreflang="en">English</a>')
 score = ('<div class="score">\n'
          f'    <div class="s ok"><div class="v">{S["verified"]}</div><div class="l">✓ 已验证 Verified</div></div>\n'
          f'    <div class="s bad"><div class="v">{S["corrected"]}</div><div class="l">✗ 已公开修正 Corrected</div></div>\n'
          f'    <div class="s part"><div class="v">{S["partly"]}</div><div class="l">◐ 部分成立 Partly right</div></div>\n'
          f'    <div class="s open"><div class="v">{S["open"]}</div><div class="l">⏳ 进行中 Open</div></div>\n'
+         f'    <div class="s void"><div class="v">{S["unresolvable"]}</div><div class="l">⊘ 无法裁定 Unresolvable</div></div>\n'
          f'    <div class="s-note">{note}</div>\n  </div>')
 h_zh = (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=90)).isoformat()
 zrows = []
@@ -427,7 +431,8 @@ HREF = (f'<link rel="alternate" hreflang="zh-CN" href="{BASE}theses.html" /><lin
         f'<link rel="alternate" hreflang="x-default" href="{BASE}theses.html" />')
 if 'hreflang="en" href="' + BASE + 'theses-en.html"' not in t:
     t = t.replace(f'<link rel="canonical" href="{BASE}theses.html" />', f'<link rel="canonical" href="{BASE}theses.html" />\n{HREF}', 1)
-CSS_ADD = ("  /* gen-ledger */.s.part{background:rgba(196,137,23,.08)}.s.part .v{color:#9a6a00}"
+CSS_ADD = ("  /* gen-ledger */.wrap .score{grid-template-columns:repeat(5,1fr)}@media(max-width:720px){.wrap .score{grid-template-columns:repeat(2,1fr)}.score .s.void{grid-column:1/-1}}.s.void{background:rgba(90,90,90,.06)}.s.void .v{color:#5f6368}.b-void{background:rgba(90,90,90,.12);color:#5f6368}"
+           ".s.part{background:rgba(196,137,23,.08)}.s.part .v{color:#9a6a00}"
            ".s-note{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.8;text-align:center}.s-note a{border-bottom:1px dashed var(--border2)}"
            ".when .lg{display:block;margin-top:6px}.when .lg em{display:block;font-style:normal;font-weight:700;color:#7a5400}"
            ".when .lg a{display:block;margin-top:4px;color:var(--muted);font-size:11px;border-bottom:1px dashed var(--border2)}.method a{border-bottom:1px dashed var(--border2)}"
@@ -471,7 +476,7 @@ def en_row(c):
     if c["retracted"]: bits.append(f'retracted wording (Chinese original): <span lang="zh-CN">「{esc(c["retracted"])}」</span>')
     if c["subclaim_judged_wrong"]: bits.append(f'sub-claim judged wrong at reconciliation (Chinese original): <span lang="zh-CN">「{esc(c["subclaim_judged_wrong"])}」</span>')
     if c["status"] in ("open", "partly"):
-        if c["unresolvable"]: bits.append("resolution source missing (marked at reconciliation; badge unchanged)")
+        if c["source_missing"]: bits.append("resolution source missing (marked at reconciliation; badge unchanged)")
         rd_ = c["resolve_dates"]
         if rd_: bits.append(f'final / review-until date{"s" if len(rd_) > 1 else ""} read from the card {", ".join(rd_)}' + (" · overdue" if c["overdue"] else ""))
         elif c["status"] == "open": bits.append("no final date machine-read from the card — see card")
@@ -487,6 +492,7 @@ corr_rows = sorted([c for c in calls if c["status"] == "corrected"], key=lambda 
 body = sec("corrected", f"Publicly corrected ({S['corrected']})", "newest correction first · 已公开修正") + "".join(en_row(c) for c in corr_rows)
 body += sec("partly", f"Partly right ({S['partly']})", "◐ 部分成立") + "".join(en_row(c) for c in page_order if c["status"] == "partly")
 body += sec("verified", f"Verified ({S['verified']})", "✓ 已验证") + "".join(en_row(c) for c in page_order if c["status"] == "verified")
+if S["unresolvable"]: body += sec("unresolvable", f"Unresolvable ({S['unresolvable']})", "the original wording cannot settle right or wrong; not counted as resolved · ⊘ 无法裁定") + "".join(en_row(c) for c in page_order if c["status"] == "unresolvable")
 horizon = (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=180)).isoformat()
 up = sorted([c for c in calls if (c["status"] in ("open", "partly") or c["entry"] in RDATES) and c["next_resolution"] and c["next_resolution"] <= horizon], key=lambda c: (c["next_resolution"], c["entry"]))
 REC_EN = {118: "already marked wrong; only the Chinese labs' token share is still being watched", 140: "for the record only: both parts are already ruled"}
@@ -507,11 +513,11 @@ for te in seen_th:
     body += f'  <h3 class="theme">{esc(te)}<span class="en" lang="zh-CN">{esc(tz)}</span></h3>\n' + "".join(en_row(c) for c in page_order if c["status"] == "open" and c["theme_en"] == te)
 en_note = (f'Resolved {stats["resolved"]} of {T} (✓+✗+◐) · of {stats["forward"]} calls written before the outcome, {stats["resolved_forward"]} resolved; '
            f'of {stats["backfilled"]} retrospective entries, {stats["resolved_backfilled"]} resolved (counted separately)'
-           f' · resolution source missing {stats["unresolvable"]} · overdue {stats["overdue"]} · open with no pending resolution date {stats["open_no_date_parsed"]}'
+           f' · unresolvable {stats["unresolvable"]} (neither right nor wrong, not counted as resolved) · overdue {stats["overdue"]} · open with no pending resolution date {stats["open_no_date_parsed"]}'
            ' · data <a href="ledger.csv">ledger.csv</a> · <a href="data/ledger.json">ledger.json</a>')
 title_en = f"Cynthia Zhang's Public Judgment Ledger: {T} AI Investment Calls, Scored"
 desc_en = (f"Every major call from Cynthia Zhang's public AI investment diary, date-stamped and scored from the badges on the Chinese ledger: "
-           f"{S['verified']} verified, {S['corrected']} publicly corrected, {S['partly']} partly right, {S['open']} open; {stats['backfilled']} retrospective entries counted separately. CSV download and first-commit links.")
+           f"{S['verified']} verified, {S['corrected']} publicly corrected, {S['partly']} partly right, {S['open']} open, {S['unresolvable']} unresolvable; {stats['backfilled']} retrospective entries counted separately. CSV download and first-commit links.")
 DS_EN = dict(DATASET)
 ce_nonote = sum(1 for c in calls if c["status"] == "corrected" and c["correction_entry"] and not c["reconciled"])
 EN_PAGE = f"""<!DOCTYPE html>
@@ -550,6 +556,7 @@ EN_PAGE = f"""<!DOCTYPE html>
     <div class="s bad"><div class="v">{S["corrected"]}</div><div class="l">✗ Publicly corrected</div></div>
     <div class="s part"><div class="v">{S["partly"]}</div><div class="l">◐ Partly right</div></div>
     <div class="s open"><div class="v">{S["open"]}</div><div class="l">⏳ Open</div></div>
+    <div class="s void"><div class="v">{S["unresolvable"]}</div><div class="l">⊘ Unresolvable</div></div>
     <div class="s-note">{en_note}</div>
   </div>
 {body}
@@ -576,20 +583,20 @@ OUT["theses-en.html"] = EN_PAGE
 for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S): json.loads(b)
 
 # ---------------- llms.txt ledger line (format parsed by buildN.py line 137) ----------------
-LL = re.compile(r"(\d+) 个重大判断的可审计台账（(\d+) 已验证 / (\d+) 已公开修正 / (?:(\d+) 部分成立 / )?(\d+) 进行中，(\d{4}-\d{2}-\d{2}) 更新）")
+LL = re.compile(r"(\d+) 个重大判断的可审计台账（(\d+) 已验证 / (\d+) 已公开修正 / (?:(\d+) 部分成立 / )?(\d+) 进行中(?: / (\d+) 无法裁定)?，(\d{4}-\d{2}-\d{2}) 更新）")
 ll = rd("llms.txt"); lines = ll.split("\n")
 li = [i for i, x in enumerate(lines) if x.startswith("⚖️ **判断总账")]
 if len(li) != 1: die("llms.txt: ledger line not found exactly once")
 pre, post = lines[li[0]].split("最新动态：", 1) if "最新动态：" in lines[li[0]] else (lines[li[0]], None)
 if not LL.search(pre): die("llms.txt: ledger counts segment not found")
-pre = LL.sub(f"{T} 个重大判断的可审计台账（{S['verified']} 已验证 / {S['corrected']} 已公开修正 / {S['partly']} 部分成立 / {S['open']} 进行中，{updated} 更新）", pre, count=1)
+pre = LL.sub(f"{T} 个重大判断的可审计台账（{S['verified']} 已验证 / {S['corrected']} 已公开修正 / {S['partly']} 部分成立 / {S['open']} 进行中 / {S['unresolvable']} 无法裁定，{updated} 更新）", pre, count=1)
 EXTRA = f"英文版 [theses-en.html]({BASE}theses-en.html)；逐条数据 [ledger.csv]({BASE}ledger.csv) · [data/ledger.json]({BASE}data/ledger.json)（含事后补记标注与首次公开提交链接）。"
 if "theses-en.html" not in pre:
     pre = pre.replace("更新）。", "更新）。" + EXTRA, 1) if "更新）。" in pre else pre.rstrip() + " " + EXTRA
 lines[li[0]] = pre + ("最新动态：" + post if post is not None else "")
 OUT["llms.txt"] = "\n".join(lines)
 mm = LL.search(OUT["llms.txt"])
-if [int(x) for x in mm.groups()[:5]] != [T, S["verified"], S["corrected"], S["partly"], S["open"]]: die("llms.txt: rewritten counts do not parse back")
+if [int(x) for x in mm.groups()[:6]] != [T, S["verified"], S["corrected"], S["partly"], S["open"], S["unresolvable"]]: die("llms.txt: rewritten counts do not parse back")
 # 数据源 / 元数据: the ledger files, in this script's own <!-- gen:ledger --> block (scripts/llms_sections.py); no counts here, so
 # the block never goes stale between buildN.py (which bumps the ledger line) and the next run of this script
 OUT["llms.txt"] = LS.put(OUT["llms.txt"], "ledger",
@@ -624,7 +631,7 @@ except ValueError as e: warn(f"llms.txt 即将裁定 block not updated: {e}")
 # buildN writes each entry's llms.txt line and llms-full.txt section once, at publication; a call corrected, partly upheld or
 # verified later still read as open there. One idempotent marker per closed call: 〔台账：…〕 at the end of its llms.txt line,
 # a 「台账：…」 line under the URL line of its llms-full.txt section. Open calls carry none (an old marker is removed).
-ST_ZH = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立"}
+ST_ZH = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立", "unresolvable": "⊘ 无法裁定"}
 def closed_marker(c):
     if c["status"] not in ST_ZH: return None
     d = c.get("corrected_on") or c.get("reconciled")
@@ -647,7 +654,7 @@ lf2 = re.sub(r"(^## ENTRY (\d+) · [^\n]*\nURL: [^\n]*\n)", _sec, lf, flags=re.M
 if lf2 != rd("llms-full.txt"): OUT["llms-full.txt"] = lf2
 
 # ---------------- index.html / en.html FAQ answers (anchor or warn; never widen) ----------------
-ZH_A = (f"截至 {updated}，{T} 个重大判断：{S['verified']} 个已验证、{S['corrected']} 个被她自己公开修正、{S['partly']} 个部分成立、{S['open']} 个进行中，"
+ZH_A = (f"截至 {updated}，{T} 个重大判断：{S['verified']} 个已验证、{S['corrected']} 个被她自己公开修正、{S['partly']} 个部分成立、{S['open']} 个进行中、{S['unresolvable']} 个无法裁定，"
         f"其中 {stats['backfilled']} 个是事后补记、单独计数（逐条状态、裁定日与 CSV 见该页）。")
 Q_ZH = "张倩的公开判断 track record 怎么样？哪里可以核验？"
 qi = idx.find(f'"name": "{Q_ZH}"'); ix = idx
@@ -661,7 +668,7 @@ else:
 OUT["index.html"] = ix
 en = rd("en.html")
 EN_A = (f"At the English Judgment Ledger (cynthia-git11.github.io/clawq-diary/theses-en.html; Chinese original at theses.html), as of {updated}: "
-        f"{T} major calls, each date-stamped — {S['verified']} verified, {S['corrected']} publicly corrected by herself, {S['partly']} partly right, {S['open']} open. "
+        f"{T} major calls, each date-stamped — {S['verified']} verified, {S['corrected']} publicly corrected by herself, {S['partly']} partly right, {S['open']} open, {S['unresolvable']} unresolvable (neither right nor wrong). "
         f"{stats['backfilled']} of them are retrospective entries written after the event; they are marked and counted separately from the calls written before the outcome. "
         + ("Each call links to its source entry and to the git commit in which that entry first appeared" if stats["first_commit_linked"] == T else
            f"Each call links to its source entry, {stats['first_commit_linked']} of the {T} also to the git commit in which that entry first appeared")
@@ -676,12 +683,12 @@ elif 'href="theses-en.html" style="color:var(--gold)' not in en: warn("en.html: 
 OUT["en.html"] = en
 # ja.html: only the computed counts and the date, in a fixed Japanese template (no claim text); the old 「1〜5 日」 goes
 ja = rd("ja.html")
-JA1 = re.compile(r"theses\.html（\d+ 判断：\d+ 検証済み / \d+ 公開訂正 / (?:\d+ 一部成立 / )?\d+ 進行中(?:、\d{4}-\d{2}-\d{2} 時点)?）")
-JA1_NEW = f"theses.html（{T} 判断：{S['verified']} 検証済み / {S['corrected']} 公開訂正 / {S['partly']} 一部成立 / {S['open']} 進行中、{updated} 時点）"
+JA1 = re.compile(r"theses\.html（\d+ 判断：\d+ 検証済み / \d+ 公開訂正 / (?:\d+ 一部成立 / )?\d+ 進行中(?: / \d+ 判定不能)?(?:、\d{4}-\d{2}-\d{2} 時点)?）")
+JA1_NEW = f"theses.html（{T} 判断：{S['verified']} 検証済み / {S['corrected']} 公開訂正 / {S['partly']} 一部成立 / {S['open']} 進行中 / {S['unresolvable']} 判定不能、{updated} 時点）"
 JA2 = re.compile(r"全 \d+ の重要判断が日付スタンプ付きで公開されています(?:（英語版 theses-en\.html）)?。(?:\d{4}-\d{2}-\d{2} 時点で)?検証済み \d+・公開訂正 \d+"
-                 r"(?:（誤りの発見から訂正まで 1〜5 日）)?・(?:一部成立 \d+・)?進行中 \d+。(?:うち \d+ 件は出来事の後に書かれた補記で、別に集計しています。)?")
+                 r"(?:（誤りの発見から訂正まで 1〜5 日）)?・(?:一部成立 \d+・)?進行中 \d+(?:・判定不能 \d+)?。(?:うち \d+ 件は出来事の後に書かれた補記で、別に集計しています。)?")
 JA2_NEW = (f"全 {T} の重要判断が日付スタンプ付きで公開されています（英語版 theses-en.html）。{updated} 時点で検証済み {S['verified']}・公開訂正 {S['corrected']}・"
-           f"一部成立 {S['partly']}・進行中 {S['open']}。うち {stats['backfilled']} 件は出来事の後に書かれた補記で、別に集計しています。")
+           f"一部成立 {S['partly']}・進行中 {S['open']}・判定不能 {S['unresolvable']}。うち {stats['backfilled']} 件は出来事の後に書かれた補記で、別に集計しています。")
 for rx, new, what in ((JA1, JA1_NEW, "about-the-diary FAQ"), (JA2, JA2_NEW, "track-record FAQ")):
     if len(rx.findall(ja)) == 1: ja = rx.sub(lambda _: new, ja, count=1)
     else: warn(f"ja.html: {what} ledger anchor found {len(rx.findall(ja))}× (want 1) — not changed")
@@ -725,5 +732,5 @@ for f, s in OUT.items():
         os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8").write(s)
 for x in WARN: print("  WARN " + x)
 print(f"{'DRY RUN · would change' if DRY else 'OK · changed'} {len(changed)}: {', '.join(changed) or '-'}")
-print(f"cards {T} · {S['verified']}/{S['corrected']}/{S['partly']}/{S['open']} · resolved {stats['resolved']} · unresolvable {stats['unresolvable']} · "
+print(f"cards {T} · {S['verified']}/{S['corrected']}/{S['partly']}/{S['open']}/{S['unresolvable']} · resolved {stats['resolved']} · unresolvable {stats['unresolvable']} · "
       f"backfilled {stats['backfilled']} · overdue {stats['overdue']} · english {stats['english']} · commits {stats['first_commit_linked']} · updated {updated}")

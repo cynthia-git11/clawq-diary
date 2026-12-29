@@ -162,7 +162,7 @@ def quoted_in(v, body):
         if (i == 0 or b[i - 1] in BOUND + "（—") and (z == len(b) or b[z] in BOUND + "）"): return True
         i = b.find(v, i + 1)
     return False
-MARK = {"corrected": ("记 ✗", "✗ 认错"), "partly": ("◐", "部分成立"), "verified": ("✓", "已验证"), "open": ("记 ✗",)}   # a bare ✗ also
+MARK = {"corrected": ("记 ✗", "✗ 认错"), "partly": ("◐", "部分成立"), "verified": ("✓", "已验证"), "unresolvable": ("「无法裁定」", "「⊘ 无法裁定」", "记 ⊘"), "open": ("记 ✗",)}   # a bare ✗ also
 # appears in falsifier wording (「✗ 线」「✗ 条件成立中」), so an open card is matched only on 「记 ✗」 or the judged-wrong wording itself
 def decision_date(n, c):
     """the date a call's status changed to ✗ / ◐ / ✓, or a sub-claim was judged wrong / wording retracted; None while plainly
@@ -176,15 +176,16 @@ def decision_date(n, c):
     return ds[0] if ds else (c.get("corrected_on") if st == "corrected" else None) or c.get("reconciled")
 def written_of(n): return (LEDGER.get(n) or {}).get("written_date") or edate.get(n, "")
 
-LE = {"verified": "✓ Verified", "corrected": "✗ Publicly corrected", "partly": "◐ Partly right", "open": "⏳ Open"}   # = gen-entries-en.py
+LE = {"verified": "✓ Verified", "corrected": "✗ Publicly corrected", "partly": "◐ Partly right", "open": "⏳ Open", "unresolvable": "⊘ Unresolvable"}   # = gen-entries-en.py
 NOTE_EN = {"对账": "reconciliation note", "补对账": "reconciliation note", "读数": "reading note", "更正": "correction note"}
 def status_en_phrase(c, lead=False, quote=None, label="对账"):
     """English status from data/ledger.json fields only; the author's Chinese wording is quoted, never translated"""
     st = c["status"]; k = c.get("correction_entry"); rc = c.get("reconciled"); lr = c.get("last_reading")
     if st == "corrected": s = f'{LE[st]} on {c.get("corrected_on") or rc}' + (f" in ENTRY {k}" if k else " at the dated ledger reconciliation")
     elif st == "partly": s = f'{LE[st]} (reconciled {rc})'
-    else: s = LE[st] + (" · resolution source missing" if c.get("unresolvable") else "") + (f' (reconciled {rc})' if rc else "")
+    else: s = LE[st] + (" · resolution source missing" if c.get("source_missing") and st == "open" else "") + (f' (reconciled {rc})' if rc else "")
     if lr and (not rc or lr > rc): s += f"; last reading {lr}"
+    if st == "unresolvable": s += "; neither right nor wrong, not counted as resolved"
     if lead:
         if c.get("retracted"): s += f'; retracted wording (Chinese original): 「{c["retracted"]}」'
         if c.get("subclaim_judged_wrong"): s += f'; sub-claim judged wrong at reconciliation (Chinese original): 「{c["subclaim_judged_wrong"]}」'
@@ -196,7 +197,7 @@ def status_en_phrase(c, lead=False, quote=None, label="对账"):
             r = c["resolve_dates"]; s += f'; final / review-until date{"s" if len(r) > 1 else ""} read from the card: {", ".join(r)}' + ("; overdue" if c.get("overdue") else "")
         if c.get("backfill"): s += f'; retrospective, written {c["written_date"]}, not scored as a forward call'
     return s
-ZH_ST = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立"}
+ZH_ST = {"verified": "✓ 已验证", "corrected": "✗ 已公开修正", "partly": "◐ 部分成立", "unresolvable": "⊘ 无法裁定"}
 def verdict_template_zh(n, c, d):
     """the lead line when no dated note has been quoted yet: ledger status words only"""
     k = c.get("correction_entry")
@@ -223,7 +224,7 @@ for q in Q:
         same = any(g["entry"] == n and g["date"] == d for g in got)   # a second quote from the same note: no repeated status
         got.append(dict(entry=n, date=d, rank=(0, k), zh=f"{d} {lab}（ENTRY {n}）：{v}",
                         en=(f"Same {d} {NOTE_EN.get(lab, 'dated note')} (ENTRY {n}, Chinese only): 「{v}」" if same else
-                            f"Ledger update {d} (ENTRY {n}): " + (status_en_phrase(c, True, v, lab) if c else f"{NOTE_EN.get(lab, 'dated note')} (Chinese only): 「{v}」"))))
+                            f"Ledger update {d} (ENTRY {n}): " + (status_en_phrase(c, True, v, lab) if c and (c["status"] == "open" or d >= (decision_date(n, c) or "")) else f"{NOTE_EN.get(lab, 'dated note')} (Chinese only): 「{v}」"))))
     for n in q["entries"]:       # required: a cited call whose status changed after the question was written
         c = LEDGER.get(n); d = decision_date(n, c) if c else None
         if not d or d <= q["date"] or any(g["entry"] == n and g["date"] >= d for g in got): continue
@@ -269,7 +270,7 @@ for q in Q:
         if len(seg.strip()) >= 8 and seg.strip() not in cited: problems.append(f"{q['id']} falsify_zh: clause not verbatim in cited entries — {seg.strip()[:40]}")
     if q.get("status_en") and HL.CJK.search(q["status_en"]): problems.append(f"{q['id']} status_en: contains CJK characters")
     if q.get("status_en"):          # a hand-written English status that no longer shows a cited call's ✗ / ◐ / ✓ is stale: template instead
-        miss = [n for n in q["entries"] if n in LEDGER and {"corrected": "✗", "partly": "◐", "verified": "✓"}.get(LEDGER[n]["status"], "") not in q["status_en"]]
+        miss = [n for n in q["entries"] if n in LEDGER and {"corrected": "✗", "partly": "◐", "verified": "✓", "unresolvable": "⊘"}.get(LEDGER[n]["status"], "") not in q["status_en"]]
         if miss: WARN.append(f"{q['id']} status_en disagrees with the ledger for ENTRY {', '.join(map(str, miss))} — ledger template used"); q.pop("status_en")
     for f in ("lead_zh", "lead_en", "judgment_zh", "judgment_en", "facts_zh", "facts_en", "landing_zh", "landing_en", "status_zh", "status_en", "verdict_zh"):
         v = q.get(f) or ""; v = " ".join(v) if isinstance(v, list) else v
@@ -377,7 +378,7 @@ def lead_parts(q, zh):
     if not vs: return "", lead, cut300(lead), ""
     end = lambda x, z: x if x[-1:] in ("。", "！", "？", ".") else x + ("。" if z else ".")
     vline = ("" if zh else " ").join(end(v["zh" if zh else "en"], zh) for v in vs)
-    if not zh and any(not v.get("later") and (LEDGER.get(v["entry"]) or {}).get("status") in ("corrected", "partly") or
+    if not zh and any(not v.get("later") and (LEDGER.get(v["entry"]) or {}).get("status") in ("corrected", "partly", "unresolvable") or
                       (LEDGER.get(v["entry"]) or {}).get("subclaim_judged_wrong") for v in vs):
         vline += " The original call below is kept as written."
     orig = f"原判断（{q['date']}）：{lead}" if zh else f"Original call ({q['date']}): {lead}"
@@ -567,14 +568,14 @@ for q in Q:
 OUT["answers/index.html"] = index_page(True); OUT["answers/en/index.html"] = index_page(False)
 # llms.txt Q&A index: its own <!-- gen:answers --> block (scripts/llms_sections.py), one line per question with both URLs, the
 # question as the page title, the same dates as the index page and each cited entry's status from data/ledger.json
-SYM = {"verified": "✓", "corrected": "✗", "partly": "◐", "open": "⏳"}
+SYM = {"verified": "✓", "corrected": "✗", "partly": "◐", "open": "⏳", "unresolvable": "⊘"}
 # the badge on each theses.html card (the ledger's source of truth): a card data/ledger.json does not have yet (buildN.py added
 # it, gen-ledger.py has not run) or whose badge changed since (a reconciliation without gen-ledger.py) is marked 台账待同步,
 # never printed with a stale status or as a bare number (which the legend reserves for entries without a card)
 TH_ST = {}
 for _c in re.split(r'(?=<div class="call"[^>]*>)', th_raw)[1:]:
-    _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open)">', _c)
-    if _n and _b: TH_ST[int(_n.group(1))] = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open"}[_b.group(1)]
+    _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
+    if _n and _b: TH_ST[int(_n.group(1))] = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}[_b.group(1)]
 _unsynced = set()
 def llms_line(q):
     u, uk = page_updated(q)
@@ -594,7 +595,7 @@ if os.path.exists(os.path.join(ROOT, "llms.txt")):
     _llq = [q for q in Q if q.get("lead_zh")]
     _llb = [f"## 问答索引 Q&A index\n\n{len(_llq)} 个投资人与 AI 创业者会问的问题，一题一页，中文与英文各一个 URL，链接文字照抄页面上的问题。"
             "每行之后：判断日（「台账更新 / 更新」日期与问答总索引页一致）· 所引日记及其在判断台账里的当前状态（✓ 已验证 / ✗ 已公开修正 / "
-            f"◐ 部分成立 / ⏳ 进行中，取自 data/ledger.json{'（' + LEDGER_UPD + ' 更新）' if LEDGER_UPD else ''}；「子判断 ✗」为对账时判错的子判断、卡片状态不变；"
+            f"◐ 部分成立 / ⏳ 进行中 / ⊘ 无法裁定，取自 data/ledger.json{'（' + LEDGER_UPD + ' 更新）' if LEDGER_UPD else ''}；「子判断 ✗」为对账时判错的子判断、卡片状态不变；"
             "「补记」为事后补记、单独计数；「台账待同步」为台账页已有卡片、data/ledger.json 尚未更新，以台账页为准；不在台账的只列编号）。"
             f"总索引 [answers/]({BASE}answers/) · [answers/en/]({BASE}answers/en/)，站点地图 [sitemap-answers.xml]({BASE}sitemap-answers.xml)。"]
     _groups = [("投资人", "### 投资人 Investors"), ("创业者", "### 创业者 Founders")]
