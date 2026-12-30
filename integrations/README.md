@@ -36,7 +36,7 @@ var SITE_URL = 'https://cynthia-git11.github.io/clawq-diary/';
 
 ### 方式 C · 子域名（最省事，零集成代码）
 
-如果不想动主站代码，最简单：把日记挂成子域名 `diary.futurex.capital`，主站导航的「AI 成长日记 / Diary」链接直接指过去即可。详见仓库根目录 `SETUP-CUSTOM-DOMAIN.md`。
+如果不想动主站代码，最简单：把日记挂成子域名 `diary.futurex.capital`，主站导航的「AI 成长日记 / Diary」链接直接指过去即可。
 
 ---
 

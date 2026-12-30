@@ -53,7 +53,7 @@ def main():
     for p, s in staged.items():
         io.open(p, "w", encoding="utf-8").write(s)
     # 注意：走 Cloudflare Pages 路线时【不要】写 GitHub 的 CNAME 文件，
-    # 否则 GitHub Pages 会抢占该域名并与 Cloudflare 冲突（见 SETUP-CUSTOM-DOMAIN.md）。
+    # 否则 GitHub Pages 会抢占该域名并与 Cloudflare 冲突。
     io.open(os.path.join(ROOT, ".domain"), "w", encoding="utf-8").write(dst + "\n")
     print(f"已写入 {len(staged)} 个文件（未写 CNAME，Cloudflare 路线）；现在跑 python3 scripts/geo-check.py")
 
