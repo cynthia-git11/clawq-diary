@@ -1,12 +1,12 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 379,
-    "uniques": 420,
+    "pv": 390,
+    "uniques": 434,
     "median_time_sec": 0,
     "completion_rate": 0.007,
     "shares": 0
@@ -206,11 +206,19 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-29",
-      "pv": 10,
-      "uniques": 23,
+      "pv": 16,
+      "uniques": 31,
       "shares": 0,
       "median_time_sec": 1,
-      "completion_rate": 0.043
+      "completion_rate": 0.032
+    },
+    {
+      "date": "2026-12-30",
+      "pv": 5,
+      "uniques": 6,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
     }
   ],
   "countries": [
@@ -218,42 +226,42 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.47,
-      "pv": 178
+      "pct": 0.477,
+      "pv": 186
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.211,
-      "pv": 80
+      "pct": 0.208,
+      "pv": 81
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.037,
-      "pv": 14
+      "pct": 0.038,
+      "pv": 15
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.034,
+      "pct": 0.033,
       "pv": 13
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.029,
+      "pct": 0.028,
       "pv": 11
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.024,
+      "pct": 0.023,
       "pv": 9
     },
     {
@@ -264,17 +272,17 @@ window.CLAWQ_ANALYTICS = {
       "pv": 7
     },
     {
-      "name": "CO",
-      "code": "CO",
-      "flag": "🌐",
-      "pct": 0.016,
-      "pv": 6
-    },
-    {
       "name": "BR",
       "code": "BR",
       "flag": "🌐",
-      "pct": 0.016,
+      "pct": 0.018,
+      "pv": 7
+    },
+    {
+      "name": "CO",
+      "code": "CO",
+      "flag": "🌐",
+      "pct": 0.015,
       "pv": 6
     },
     {
@@ -288,21 +296,21 @@ window.CLAWQ_ANALYTICS = {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.011,
+      "pct": 0.01,
       "pv": 4
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.011,
+      "pct": 0.01,
       "pv": 4
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.071
+      "pct": 0.069
     },
     {
       "lang": "topics/zhipu-glm",
@@ -310,18 +318,22 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "lang": "topics/index",
-      "pct": 0.011
-    },
-    {
-      "lang": "answers/index",
-      "pct": 0.011
-    },
-    {
-      "lang": "topics/mistral",
-      "pct": 0.008
+      "pct": 0.01
     },
     {
       "lang": "判断总账 (theses)",
+      "pct": 0.01
+    },
+    {
+      "lang": "answers/index",
+      "pct": 0.01
+    },
+    {
+      "lang": "topics/model-pricing",
+      "pct": 0.008
+    },
+    {
+      "lang": "topics/mistral",
       "pct": 0.008
     },
     {
@@ -335,16 +347,12 @@ window.CLAWQ_ANALYTICS = {
     {
       "lang": "entries/166",
       "pct": 0.008
-    },
-    {
-      "lang": "topics/model-pricing",
-      "pct": 0.005
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 372
+      "pv": 383
     },
     {
       "ref": "futurex.capital",
