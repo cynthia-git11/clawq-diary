@@ -5,8 +5,8 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 390,
-    "uniques": 434,
+    "pv": 407,
+    "uniques": 457,
     "median_time_sec": 0,
     "completion_rate": 0.007,
     "shares": 0
@@ -214,8 +214,8 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-30",
-      "pv": 5,
-      "uniques": 6,
+      "pv": 22,
+      "uniques": 29,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -226,56 +226,56 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.477,
-      "pv": 186
+      "pct": 0.499,
+      "pv": 203
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.208,
+      "pct": 0.199,
       "pv": 81
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.038,
+      "pct": 0.037,
       "pv": 15
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.033,
+      "pct": 0.032,
       "pv": 13
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.028,
+      "pct": 0.027,
       "pv": 11
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.023,
+      "pct": 0.022,
       "pv": 9
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.018,
+      "pct": 0.017,
       "pv": 7
     },
     {
       "name": "BR",
       "code": "BR",
       "flag": "🌐",
-      "pct": 0.018,
+      "pct": 0.017,
       "pv": 7
     },
     {
@@ -289,7 +289,7 @@ window.CLAWQ_ANALYTICS = {
       "name": "EC",
       "code": "EC",
       "flag": "🌐",
-      "pct": 0.013,
+      "pct": 0.012,
       "pv": 5
     },
     {
@@ -310,11 +310,11 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.069
+      "pct": 0.066
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.013
+      "pct": 0.012
     },
     {
       "lang": "topics/index",
@@ -330,29 +330,29 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "lang": "topics/model-pricing",
-      "pct": 0.008
+      "pct": 0.007
     },
     {
       "lang": "topics/mistral",
-      "pct": 0.008
+      "pct": 0.007
     },
     {
       "lang": "entries/175",
-      "pct": 0.008
+      "pct": 0.007
     },
     {
       "lang": "entries/168",
-      "pct": 0.008
+      "pct": 0.007
     },
     {
       "lang": "entries/166",
-      "pct": 0.008
+      "pct": 0.007
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 383
+      "pv": 400
     },
     {
       "ref": "futurex.capital",
