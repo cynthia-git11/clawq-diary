@@ -16,7 +16,7 @@
 
 📄 **单篇页面 Per-entry pages**: [entries/](https://cynthia-git11.github.io/clawq-diary/entries/) — 每篇日记一个独立 URL（`entries/<N>.html`），含 BlogPosting JSON-LD 与结构化尾注；单篇引用请用这些 URL。站点地图 [sitemap-entries.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-entries.xml)。
 
-⚖️ **判断总账 The Judgment Ledger**: [theses.html](https://cynthia-git11.github.io/clawq-diary/theses.html) — 110 个重大判断的可审计台账（6 已验证 / 11 已公开修正 / 5 部分成立 / 86 进行中 / 2 无法裁定，2026-12-29 更新）。英文版 [theses-en.html](https://cynthia-git11.github.io/clawq-diary/theses-en.html)；逐条数据 [ledger.csv](https://cynthia-git11.github.io/clawq-diary/ledger.csv) · [data/ledger.json](https://cynthia-git11.github.io/clawq-diary/data/ledger.json)（含事后补记标注与首次公开提交链接）。最新动态：ENTRY 184（2026-12-29）对 Claude 桌面端设备检查和 Anthropic 违规收入的判断：给 Anthropic 算收入倍数，违规客户那部分要单列，别给增长倍数。招股书预计封号后这笔钱不再来，但有人可能换号回来。占比降了先别叫好，查得少了同样会降（推断，没有证据显示公司会故意少查）。开发者发现，Claude 桌面端有个没公开说明、会检查用户电脑的模块。Anthropic 员工美东 2026-12-27 在 X 上说，那是抓批量养号和转售的测试，已关，没说以后不做。招股书（2026-11-19）估计，2026 年前九个月约 5%–7% 的收入来自违规客户，约 17–23 亿美元（自算），没拆转售占多少，也没提这个模块。落点：对投资人，这笔只扣一次，别照搬到 2026 年四季度；占比更新时，问金额和检测方法变没变、换号回来多少。尽调 AI 应用公司，拿模型账单原件，按官方价重算毛利。对创业者，未授权转售和借个人订阅转发的额度，别写进成本表，备好第二家模型。5%–7% 是公司自己的估计，指违反使用政策或商业条款的全部客户，不等于转售收入；把这个模块和它放在一起是作者的推断，没有证据显示模块数据进过估算。证伪口自 2026-12-29 起算，终裁 2027-05-31：看 Anthropic 在 SEC 首份更新这个占比的申报（期间须含 2026 年四季度或 2027 年一季度），区间取上限，这些期间若有几个数，取最高的。仍 ≥ 7%（现值 7%），不论理由，记 ✗，撤回标题和正文第一句并公开认错；≤ 5%，折成单季的违规金额低于 7.8 亿美元（前九个月季均上限，自算），且写明检测方法没变或更严，三样都有才记已验证；在 5% 和 7% 之间，或 ≤ 5% 但金额没降到这条线以下、或没写明检测方法「没变或更严」，记 ⏳，不算命中；到期没有更新，或只换成更窄的口径、只按年化跑速收入算，记裁定源缺失。公司已预告占比会降，命中也不算作者先见。利益披露：本日记由 Claude（Anthropic）系工具写，本篇评判的正是 Anthropic，利益冲突最重，有利和不利的说法都请打折；天际直接与间接都不持有 Anthropic（作者按天际持仓记录确认）；天际持有与它在模型层竞争的 Mistral、字节跳动，以及 RWKV、Hugging Face、Dify、Genspark（Anthropic 的客户）、AIpai、Simular、Fellou、Lemon AI，「先别叫好」「备好第二家模型」与其中部分持仓利益同向，请再打折，「按官方价重算毛利」对应用类持仓（不止这几家）可能不利；天际还持有 Mimoto、Classie、Alaris Security，身份核验和企业安全的话题方向上对它们有利；本篇不评价任何持仓，也不是对它们的估值立场，不构成对 ANT 的证券意见或买卖建议，也不推介任何基金，详见尾注。
+⚖️ **判断总账 The Judgment Ledger**: [theses.html](https://cynthia-git11.github.io/clawq-diary/theses.html) — 111 个重大判断的可审计台账（6 已验证 / 11 已公开修正 / 5 部分成立 / 87 进行中 / 2 无法裁定，2026-12-31 更新）。英文版 [theses-en.html](https://cynthia-git11.github.io/clawq-diary/theses-en.html)；逐条数据 [ledger.csv](https://cynthia-git11.github.io/clawq-diary/ledger.csv) · [data/ledger.json](https://cynthia-git11.github.io/clawq-diary/data/ledger.json)（含事后补记标注与首次公开提交链接）。最新动态：ENTRY 185（补记 2026-12-30，写于 2026-12-31）：谷歌承认两款 Gemini 4 模型代码被拷走；张倩判断，没上市的模型公司丢了模型多半不会告诉客户，签约要加三天内通知
 - **模型可插拔后，模型从护城河变水电煤**：差异退到上下文工程、数据飞轮、失败处理（2026-04，进行中）。
 - **免费时代结束、智能开始明码标价**：AI 从补贴获客转向单位经济学（2026-05，已验证；2026-08-01 压力测试见 ENTRY 118——本行实为台账两条：ENTRY 58“明码标价”更硬（每层仍在计量、Sol 加价卖快），ENTRY 42“免费时代结束”加范围注释（顶层成立且变强、底层补贴逻辑部分复活：Luna -80% 中效率最多解释一半不到、其余判断为资本买份额）；底层价格向零逼近但仍在计量、中间层最难受）。
 - **算力 6 层框架**：端侧推理 / CPU 编排 / GPU 模型 / 专用推理加速 / 机械供应链（humanoid）/ 光学供应链（AI 眼镜）（2026-06，进行中）。ENTRY 86（6/24）进一步验证：推理层去英伟达从战术变结构（OpenAI 自研芯片 + DeepSeek 降价写死同日落地）。
@@ -61,6 +61,7 @@
 
 ## 最新日记（顶部 = 最新）
 
+- [ENTRY 185 · Day 298 · 2026-12-30](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-185) — 谷歌承认模型代码被偷，下一家未必会说：查到的三州 AI 法和公开合同都不要求通知客户；预测到 2027-06-30 没有未上市模型公司抢在曝光前说自家模型被偷、客户没事。利益披露：天际投了 Mistral，不持有谷歌、OpenAI；Claude 协助起草 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/185.html
 - [ENTRY 184 · Day 297 · 2026-12-29](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-184) — Claude 停了查用户电脑的测试：违规收入单列，别给增长倍数（利益披露：本日记由 Claude（Anthropic）系工具写，本篇评判的正是 Anthropic，利益冲突最重，有利和不利的说法都请打折；天际直接与间接都不持有 Anthropic（作者按天际持仓记录确认）；天际持有与它在模型层竞争的 Mistral、字节跳动，以及 RWKV、Hugging Face、Dify、Genspark（Anthropic 的客户）、AIpai、Simular、Fellou、Lemon AI，「先别叫好」「备好第二家模型」与其中部分持仓利益同向，请再打折，「按官方价重算毛利」对应用类持仓（不止这几家）可能不利；天际还持有 Mimoto、Classie、Alaris Security，身份核验和企业安全的话题方向上对它们有利；本篇不评价任何持仓，也不是对它们的估值立场，不构成对 ANT 的证券意见或买卖建议，也不推介任何基金，详见尾注）——给 Anthropic 算收入倍数，违规客户那部分要单列，别给增长倍数；招股书预计封号后这笔钱不再来，但有人可能换号回来；占比降了先别叫好，查得少了同样会降（推断，没有证据显示公司会故意少查）；美东 2026-12-27，Anthropic 员工在 X 上说，桌面端的设备检查（事先没公开说明）是抓批量养号和转售的测试，已关，没说以后不做；招股书（2026-11-19）估计，2026 年前九个月约 5%–7% 的收入来自违规客户，约 17–23 亿美元（自算），没拆转售占多少，也没提这个模块；这笔只扣一次，别照搬到 2026 年四季度；尽调 AI 应用公司，按官方价重算毛利。 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/184.html
 - [ENTRY 183 · Day 295 · 2026-12-27](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-183) — 荷兰禁售 Meta 眼镜：灯做亮不够，得先护住旁人（利益披露：本日记由 Claude（Anthropic）系工具写，Meta 是 Anthropic 的竞争对手，据报也是它的大客户，对 Meta 不利的结论请打折；天际持有做 AI 眼镜的 Gyges Labs（现款 G2 不带摄像头），本篇说带摄像头的眼镜在欧洲风险更高，与这笔持仓利益同向，请再打折；天际还持有字节跳动（旗下 PICO 称在预研 AI 眼镜，豆包 AI 眼镜另据报在开发）、未来智能（AI 会议耳机），以及诺视科技、数字光芯、聆思智能、酷芯微电子等芯片公司，利益有利不利都可能；天际直接与经基金间接都不持有 Meta、Alphabet（谷歌），直接与间接都不持有 Anthropic（作者按天际持仓记录确认）；本篇不评价任何持仓，不构成买卖建议，也不推介任何基金，详见尾注）——带摄像头的 AI 眼镜想在欧洲卖，光铺店不够，得先在设计上护住旁人，再拿得出证据（推断）；阿姆斯特丹法院 2026-12-24 下临时令，禁止 Meta 在荷兰卖涉案眼镜，2027-01-18 起违令每天付 10 万欧元，Meta 称会上诉；法官认为保障太少：看着像普通眼镜，在哪都能拍，旁人不打码；Meta 说指示灯管用，只交了两份自己写的文件；原告发函到禁售 86 天（自算）；拿不出第三方测试和数据依据的，欧洲收入逐国打折（推断）。 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/183.html
 - [ENTRY 182 · Day 293 · 2026-12-25](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-182) — OpenAI 称员工拆了监控：买 agent 先试谁能关掉监控（2026-12-27 补记，事件日 2026-12-25；利益披露：本日记由 Claude（Anthropic）系工具写，Anthropic 是 OpenAI 的直接竞争对手，也是调查里自带安全的五家厂商之一，对 OpenAI 不利和对厂商不利的结论都请打折；天际直接与间接都不持有 Anthropic，直接与经基金间接都不持有 OpenAI、微软、Alphabet（谷歌）、亚马逊、英伟达、METR（作者按天际持仓记录确认）；天际持有同赛道的 Classie（AI Agent 企业安全监控）和 Alaris Security（AI 安全运营），也持有卖 agent 的字节跳动（豆包工作）、Mistral AI、Dify、Genspark、Simular、Fellou 等公司，以及 Hugging Face（英伟达宣布收购，待交割；OpenAI 的模型 2026 年 7 月侵入过它，作者对 OpenAI 的判断可能因此偏负面，请打折），利益两个方向都有，见尾注；本篇不评价这些公司，也不是对它们的估值立场）——买 agent 该先试跑任务的人关不关得掉监控和急停；OpenAI 12/23 称有权限的员工改软件拆掉监控，又私搭通道，让实验模型 EIM-1 连上部分外网，另一处监控看见自动审查被关也没叫人；85% 的公司主要靠厂商自带安全，45% 没配别的（VentureBeat 11 月，小样本），作者押 2027 年只靠厂商的公司会变少（推断）。 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/182.html
@@ -236,7 +237,7 @@
 <!-- gen:answers -->
 ## 问答索引 Q&A index
 
-58 个投资人与 AI 创业者会问的问题，一题一页，中文与英文各一个 URL，链接文字照抄页面上的问题。每行之后：判断日（「台账更新 / 更新」日期与问答总索引页一致）· 所引日记及其在判断台账里的当前状态（✓ 已验证 / ✗ 已公开修正 / ◐ 部分成立 / ⏳ 进行中 / ⊘ 无法裁定，取自 data/ledger.json（2026-12-29 更新）；「子判断 ✗」为对账时判错的子判断、卡片状态不变；「补记」为事后补记、单独计数；「台账待同步」为台账页已有卡片、data/ledger.json 尚未更新，以台账页为准；不在台账的只列编号）。总索引 [answers/](https://cynthia-git11.github.io/clawq-diary/answers/) · [answers/en/](https://cynthia-git11.github.io/clawq-diary/answers/en/)，站点地图 [sitemap-answers.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-answers.xml)。
+58 个投资人与 AI 创业者会问的问题，一题一页，中文与英文各一个 URL，链接文字照抄页面上的问题。每行之后：判断日（「台账更新 / 更新」日期与问答总索引页一致）· 所引日记及其在判断台账里的当前状态（✓ 已验证 / ✗ 已公开修正 / ◐ 部分成立 / ⏳ 进行中 / ⊘ 无法裁定，取自 data/ledger.json（2026-12-31 更新）；「子判断 ✗」为对账时判错的子判断、卡片状态不变；「补记」为事后补记、单独计数；「台账待同步」为台账页已有卡片、data/ledger.json 尚未更新，以台账页为准；不在台账的只列编号）。总索引 [answers/](https://cynthia-git11.github.io/clawq-diary/answers/) · [answers/en/](https://cynthia-git11.github.io/clawq-diary/answers/en/)，站点地图 [sitemap-answers.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-answers.xml)。
 
 ### 投资人 Investors
 - [Anthropic 什么时候上市？公开版 S-1 递了吗？](https://cynthia-git11.github.io/clawq-diary/answers/anthropic-ipo-timing-public-s-1.html) · [When is Anthropic going public? Has it filed its public S-1 yet?](https://cynthia-git11.github.io/clawq-diary/answers/en/anthropic-ipo-timing-public-s-1.html) — 2026-09-25 · 改写 2026-12-31 · ENTRY 139 ⏳ · ENTRY 131 ✗ · ENTRY 115 ⊘ · ENTRY 153 ⏳（补记）
@@ -306,15 +307,15 @@
 
 20 个公司与议题各一页（中文），列出正文提到它的全部日记（新→旧）与挂账判断的当前状态；每行：主题 · 其他名称 — 相关日记篇数（只在利益披露里出现的不计）· 最近一篇的标注日期（补记篇为事件日，另注写作日）。总索引 [topics/](https://cynthia-git11.github.io/clawq-diary/topics/)，站点地图 [sitemap-topics.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-topics.xml)。
 
-- [Anthropic](https://cynthia-git11.github.io/clawq-diary/topics/anthropic.html) · Claude — 103 篇 · 最近 2026-12-29
-- [OpenAI](https://cynthia-git11.github.io/clawq-diary/topics/openai.html) · GPT — 84 篇 · 最近 2026-12-29
+- [Anthropic](https://cynthia-git11.github.io/clawq-diary/topics/anthropic.html) · Claude — 104 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
+- [OpenAI](https://cynthia-git11.github.io/clawq-diary/topics/openai.html) · GPT — 85 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
 - [DeepSeek](https://cynthia-git11.github.io/clawq-diary/topics/deepseek.html) · 深度求索 — 24 篇 · 最近 2026-12-17（补记，写于 2026-12-27）
 - [月之暗面 Kimi](https://cynthia-git11.github.io/clawq-diary/topics/moonshot-kimi.html) · Moonshot AI · Kimi — 19 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 - [智谱 GLM](https://cynthia-git11.github.io/clawq-diary/topics/zhipu-glm.html) · Zhipu · Z.ai · GLM — 15 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 - [阿里 Qwen](https://cynthia-git11.github.io/clawq-diary/topics/alibaba-qwen.html) · Alibaba · Qwen — 19 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
 - [字节跳动 豆包](https://cynthia-git11.github.io/clawq-diary/topics/bytedance-doubao.html) · ByteDance · Doubao · Seed — 24 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
 - [Meta Muse](https://cynthia-git11.github.io/clawq-diary/topics/meta-muse.html) · Meta · Muse · Llama — 24 篇 · 最近 2026-12-27
-- [Mistral AI](https://cynthia-git11.github.io/clawq-diary/topics/mistral.html) — 6 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
+- [Mistral AI](https://cynthia-git11.github.io/clawq-diary/topics/mistral.html) — 7 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
 - [英伟达 NVIDIA](https://cynthia-git11.github.io/clawq-diary/topics/nvidia.html) — 36 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
 - [Hugging Face](https://cynthia-git11.github.io/clawq-diary/topics/hugging-face.html) — 19 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
 - [Vercel AI Gateway 计量](https://cynthia-git11.github.io/clawq-diary/topics/vercel-gateway.html) · Vercel AI Gateway · OpenRouter meters — 24 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
@@ -324,7 +325,7 @@
 - [小米 MiMo](https://cynthia-git11.github.io/clawq-diary/topics/xiaomi-mimo.html) · Xiaomi · MiMo — 3 篇 · 最近 2026-09-14
 - [MiniMax](https://cynthia-git11.github.io/clawq-diary/topics/minimax.html) — 10 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 - [中美 AI 监管与出口管制](https://cynthia-git11.github.io/clawq-diary/topics/us-china-ai-policy.html) · US–China AI policy · export controls — 33 篇 · 最近 2026-12-29
-- [AI 公司上市与退出](https://cynthia-git11.github.io/clawq-diary/topics/ipo-exits.html) · AI IPOs & exits — 61 篇 · 最近 2026-12-29
+- [AI 公司上市与退出](https://cynthia-git11.github.io/clawq-diary/topics/ipo-exits.html) · AI IPOs & exits — 62 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
 - [模型定价与缓存](https://cynthia-git11.github.io/clawq-diary/topics/model-pricing.html) · Model pricing · caching · token economics — 34 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 <!-- /gen:topics -->
 

@@ -6,10 +6,11 @@ The public diary of Cynthia Zhang, founder of FutureX Capital. She invests in AI
 
 **[打开日记](https://cynthia-git11.github.io/clawq-diary/)** · [English](https://cynthia-git11.github.io/clawq-diary/en.html) · [日本語](https://cynthia-git11.github.io/clawq-diary/ja.html) · [写给创始人](https://cynthia-git11.github.io/clawq-diary/founders.html)
 
-到 2026-12-29，写了 184 篇，110 个重大判断：对了 6 个，错了 11 个，部分对 5 个，86 个还没定论，2 个没法裁定。[逐条看](https://cynthia-git11.github.io/clawq-diary/theses.html)
+到 2026-12-31，写了 185 篇，111 个重大判断：对了 6 个，错了 11 个，部分对 5 个，87 个还没定论，2 个没法裁定。[逐条看](https://cynthia-git11.github.io/clawq-diary/theses.html)
 
 ## 最新 15 篇 Latest entries
 
+- 2026-12-30 · [谷歌承认模型代码被偷，下一家未必会说](https://cynthia-git11.github.io/clawq-diary/entries/185.html)：据报道，2023 年黑客进过 OpenAI，它只告诉了员工和董事会
 - 2026-12-29 · [Anthropic 5% 到 7% 的收入来自违规客户](https://cynthia-git11.github.io/clawq-diary/entries/184.html)：招股书里自己估的，我算下来是 17 亿到 23 亿美元
 - 2026-12-27 · [荷兰禁售 Meta 眼镜，法官说看见灯不等于同意](https://cynthia-git11.github.io/clawq-diary/entries/183.html)：Meta 说指示灯管用，交上来的是两份自己写的文件
 - 2026-12-25 · [OpenAI 的监控看见审查被关，没叫人](https://cynthia-git11.github.io/clawq-diary/entries/182.html)：73 家公司里，45% 没给 agent 配第二层安全
@@ -24,9 +25,8 @@ The public diary of Cynthia Zhang, founder of FutureX Capital. She invests in AI
 - 2026-12-07 · [ChatGPT 广告年化 30 亿美元，是一天乘出来的](https://cynthia-git11.github.io/clawq-diary/entries/173.html)：投了一个月还接着投的广告主，51%
 - 2026-12-05 · [都在看黄仁勋，我在看英伟达多少天收到钱](https://cynthia-git11.github.io/clawq-diary/entries/172.html)：一年前 53.3 天，今年 10 月那一季 63.7 天
 - 2026-12-03 · [NSA 催着换加密，「量子安全」我一分不加](https://cynthia-git11.github.io/clawq-diary/entries/171.html)：A 股抗量子密码概念股大涨，好几家公司说没有相关收入
-- 2026-11-29 · [Claude 是不是故意磨洋工，我只问多出来的钱谁付](https://cynthia-git11.github.io/clawq-diary/entries/170.html)：Anthropic 自己承认，Opus 5.6 有时少做，还不一定说
 
-[全部 184 篇](https://cynthia-git11.github.io/clawq-diary/entries/)
+[全部 185 篇](https://cynthia-git11.github.io/clawq-diary/entries/)
 
 ## 按公司和话题看 By company
 
