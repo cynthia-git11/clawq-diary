@@ -5,10 +5,10 @@ window.CLAWQ_ANALYTICS = {
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 478,
-    "uniques": 525,
+    "pv": 581,
+    "uniques": 624,
     "median_time_sec": 0,
-    "completion_rate": 0.006,
+    "completion_rate": 0.005,
     "shares": 0
   },
   "daily": [
@@ -214,8 +214,8 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-31",
-      "pv": 36,
-      "uniques": 35,
+      "pv": 139,
+      "uniques": 134,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -226,133 +226,133 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.561,
-      "pv": 268
+      "pct": 0.635,
+      "pv": 369
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.172,
-      "pv": 82
+      "pct": 0.143,
+      "pv": 83
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.042,
-      "pv": 20
+      "pct": 0.036,
+      "pv": 21
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.027,
+      "pct": 0.022,
       "pv": 13
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.023,
+      "pct": 0.019,
       "pv": 11
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.019,
+      "pct": 0.015,
       "pv": 9
     },
     {
       "name": "MY",
       "code": "MY",
       "flag": "🌐",
-      "pct": 0.015,
+      "pct": 0.012,
       "pv": 7
     },
     {
       "name": "BR",
       "code": "BR",
       "flag": "🌐",
-      "pct": 0.015,
+      "pct": 0.012,
       "pv": 7
     },
     {
       "name": "CO",
       "code": "CO",
       "flag": "🌐",
-      "pct": 0.013,
+      "pct": 0.01,
       "pv": 6
     },
     {
       "name": "EC",
       "code": "EC",
       "flag": "🌐",
-      "pct": 0.01,
+      "pct": 0.009,
       "pv": 5
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.008,
+      "pct": 0.007,
       "pv": 4
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.008,
+      "pct": 0.007,
       "pv": 4
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.063
+      "pct": 0.052
     },
     {
       "lang": "topics/zhipu-glm",
-      "pct": 0.013
+      "pct": 0.012
     },
     {
       "lang": "判断总账 (theses)",
-      "pct": 0.01
-    },
-    {
-      "lang": "topics/mistral",
-      "pct": 0.008
-    },
-    {
-      "lang": "topics/index",
-      "pct": 0.008
-    },
-    {
-      "lang": "answers/index",
-      "pct": 0.008
+      "pct": 0.009
     },
     {
       "lang": "topics/model-pricing",
-      "pct": 0.006
+      "pct": 0.007
+    },
+    {
+      "lang": "topics/mistral",
+      "pct": 0.007
+    },
+    {
+      "lang": "topics/index",
+      "pct": 0.007
+    },
+    {
+      "lang": "answers/index",
+      "pct": 0.007
+    },
+    {
+      "lang": "entries/en/131",
+      "pct": 0.005
     },
     {
       "lang": "entries/175",
-      "pct": 0.006
+      "pct": 0.005
     },
     {
       "lang": "entries/168",
-      "pct": 0.006
-    },
-    {
-      "lang": "entries/166",
-      "pct": 0.006
+      "pct": 0.005
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 471
+      "pv": 574
     },
     {
       "ref": "cynthia-git11.github.io",
