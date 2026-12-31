@@ -1,0 +1,7 @@
+feed{display:block;max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.7 -apple-system,"PingFang SC",sans-serif;color:#16181D}
+feed>title{display:block;font-size:26px;font-weight:700}
+subtitle{display:block;color:#5b5f68}
+link,id,feed>updated,generator,icon,logo,rights,author,published,category,summary{display:none}
+entry{display:block;border-top:1px solid #ddd;padding:16px 0}
+entry>title{display:block;font-weight:600}
+entry>updated{display:block;color:#777;font-size:13px}

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Dates of an ENTRY, shared by gen-entry-pages.py (Chinese pages) and gen-entries-en.py (English editions).
 
-Both scripts read the same things from index.html and data/ledger.json in the same run: the entry date, the footnote
+Both scripts read the same things from timeline.html and data/ledger.json in the same run: the entry date, the footnote
 items, the latest dated change the footnote names, and the ledger dates the status strip shows. Before 2026-11-21 the
 English page read the Chinese page's previous build, so a footnote-only correction reached it one run late.
 The written date of a backfill (written_of) is also read here, by gen-ledger.py, gen-topics.py and scripts/machine_dates.py.
@@ -25,7 +25,7 @@ def entry_date_d(date_txt):
 WRITTEN_RE = re.compile(r"本篇写于 (\d{4}-\d{2}-\d{2})")
 BF_LINE_RE = re.compile(r"（(\d{1,2})/(\d{1,2}) 补记）")
 def written_of(blk, date_txt, date_d):
-    """written date of one index.html entry block: 「本篇写于 YYYY-MM-DD」 anywhere in it, or its date line's 「（M/D 补记）」 in the
+    """written date of one timeline.html entry block: 「本篇写于 YYYY-MM-DD」 anywhere in it, or its date line's 「（M/D 补记）」 in the
     entry year (ENTRY 126/127 style); "" when it carries neither. date_txt: the plain text of its .entry-date; date_d: entry_date_d().
     ValueError when the entry names several written dates or the two markers disagree."""
     wm = sorted(set(WRITTEN_RE.findall(blk)))
@@ -50,11 +50,11 @@ def backfill_written(blk, date_txt, date_d):
 DISC_CLAUSE = re.compile(r'利益披露(?:置尾注首项)?：.*?(?=｜|<span class="ef-sep">|</div>|</p>)', re.S)
 DISC_SOURCE = re.compile(r'[^；。｜>]*(?:只用于利益冲突披露|持仓披露用)[^；。｜<]*')   # source items kept only for the disclosure (2026-12-27)
 def topic_text(blk):
-    """plain text of one index.html entry block for topic matching, without disclosure clauses and dated 更新 notes"""
+    """plain text of one timeline.html entry block for topic matching, without disclosure clauses and dated 更新 notes"""
     return strip(re.sub(r'｜\d{4}-\d{2}-\d{2} 更新：[^｜<]*', '', DISC_SOURCE.sub("", DISC_CLAUSE.sub("", blk))))
 
 def foot_of(blk):
-    """(footnote html, footnote text) of one index.html entry block"""
+    """(footnote html, footnote text) of one timeline.html entry block"""
     body = (re.search(r'<div class="entry-body">(.*?)$', blk, re.S) or [None, ""])[1]
     foot_html = (re.search(r'<div class="entry-foot">(.*?)</div>', body, re.S) or [None, ""])[1]
     return foot_html, strip(foot_html)

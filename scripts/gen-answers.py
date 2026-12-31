@@ -12,9 +12,9 @@ Input : data/answers.json  — list of items:
          notes_reviewed {entry: date}: a newer dated note that was read and does not bear on this answer (it stays out of
          the lead; the STALE warning comes back as soon as a note newer than that date lands)}
         q20's lead may carry the placeholder {holdings}: it is replaced by holdings_lib.portfolio() (never typed by hand).
-Reads : index.html (number-fidelity gate: every number in every text field must appear verbatim in a cited ENTRY, allowing
+Reads : timeline.html (number-fidelity gate: every number in every text field must appear verbatim in a cited ENTRY, allowing
         亿↔B/M unit conversions ×/÷10,100,1000; falsify_zh must be verbatim, clause by clause, after the same normalisation),
-        theses.html + index.html footnotes (dated notes 「（D 对账/补对账/读数/更正：…）」「｜D 对账：…」), data/ledger.json (status),
+        theses.html + timeline.html footnotes (dated notes 「（D 对账/补对账/读数/更正：…）」「｜D 对账：…」), data/ledger.json (status),
         data/entries-en-map.json + entries/en/<N>.html (English h1 for source links), data/topics.json (entity names,
         non-holdings disclosure sentences), holdings.json via scripts/holdings_lib.py (every holdings sentence).
 Verdict-first lead (2026-11-21): when a cited card changed after the question's date, the lead opens with the dated note
@@ -52,12 +52,13 @@ DRY = "--dry" in sys.argv; VERIFY = "--no-verify" not in sys.argv; STRICT_DISC =
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True   # no scripts/__pycache__ in the repo
 import holdings_lib as HL
+import site_brand as SB, plain as PL
 import llms_sections as LS
 HOLD = HL.load()
 SRC = ROOT
 if DRY:
     W = tempfile.mkdtemp(prefix="answers-")
-    for f in ["index.html", "robots.txt", "llms.txt"]:
+    for f in ["timeline.html", "robots.txt", "llms.txt"]:
         if os.path.exists(os.path.join(ROOT, f)): shutil.copy(os.path.join(ROOT, f), W)
     shutil.copytree(os.path.join(ROOT, "data"), os.path.join(W, "data"))
     ROOT = W
@@ -73,7 +74,7 @@ WARN = []
 
 Q = json.load(open(os.path.join(ROOT, "data/answers.json"), encoding="utf-8"))
 TOPICS = {t["slug"]: t for t in json.load(open(os.path.join(ROOT, "data/topics.json"), encoding="utf-8"))}
-idx = rd("index.html")
+idx = rd("timeline.html")
 def block_at(s, start):
     i = start; depth = 0; tag = re.compile(r"<(/?)div\b[^>]*>", re.I)
     while True:
@@ -112,7 +113,7 @@ EN_TITLE = {}
 try:
     for k, rel in json.load(open(os.path.join(SRC, "data/entries-en-map.json"), encoding="utf-8")).items():
         fp = os.path.join(SRC, rel)
-        h1 = re.search(r'<h1 class="ee-h1">(.*?)</h1>', open(fp, encoding="utf-8").read(), re.S) if os.path.exists(fp) else None
+        h1 = re.search(r'<h1 class="ee-h1"[^>]*>(.*?)</h1>', open(fp, encoding="utf-8").read(), re.S) if os.path.exists(fp) else None
         if h1: EN_TITLE[int(k)] = plain(h1.group(1))
 except FileNotFoundError: pass
 HAS_EN_LEDGER = os.path.exists(os.path.join(SRC, "theses-en.html"))
@@ -136,7 +137,7 @@ def card_seg(n):
         _cardseg[n] = plain(th_raw[i:j if j != -1 else len(th_raw)]) if i != -1 else ""
     return _cardseg[n]
 def notes_for(n):
-    """dated notes on ENTRY n → [(date, label, text, where)]: the theses.html card 「（D 对账：…）」 and the index.html
+    """dated notes on ENTRY n → [(date, label, text, where)]: the theses.html card 「（D 对账：…）」 and the timeline.html
     footnote 「｜D 对账：…」, labels 对账 / 补对账 / 读数 / 更正 (the author's published wording; a verdict quotes one verbatim)"""
     if n in _notes: return _notes[n]
     out = []; seg = card_seg(n)
@@ -176,7 +177,7 @@ def decision_date(n, c):
     return ds[0] if ds else (c.get("corrected_on") if st == "corrected" else None) or c.get("reconciled")
 def written_of(n): return (LEDGER.get(n) or {}).get("written_date") or edate.get(n, "")
 
-LE = {"verified": "✓ Verified", "corrected": "✗ Publicly corrected", "partly": "◐ Partly right", "open": "⏳ Open", "unresolvable": "⊘ Unresolvable"}   # = gen-entries-en.py
+LE = {"verified": "✓ Right", "corrected": "✗ Marked wrong", "partly": "◐ Partly right", "open": "Not settled", "unresolvable": "– Can’t be settled"}   # = gen-entries-en.py
 NOTE_EN = {"对账": "reconciliation note", "补对账": "reconciliation note", "读数": "reading note", "更正": "correction note"}
 def status_en_phrase(c, lead=False, quote=None, label="对账"):
     """English status from data/ledger.json fields only; the author's Chinese wording is quoted, never translated"""
@@ -275,6 +276,19 @@ for q in Q:
     for f in ("lead_zh", "lead_en", "judgment_zh", "judgment_en", "facts_zh", "facts_en", "landing_zh", "landing_en", "status_zh", "status_en", "verdict_zh"):
         v = q.get(f) or ""; v = " ".join(v) if isinstance(v, list) else v
         if HL.banned_hits(v): problems.append(f"{q['id']} {f}: banned disclosure phrase {HL.banned_hits(v)}")
+# the reader's answer (plain_zh / now_zh / plain_en / now_en): every number must be in the cited entries, the question's own checked fields or the ledger rows
+PLAIN_F = ["plain_zh", "now_zh", "plain_en", "now_en"]
+EN_MON = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
+for q in Q:
+    pool = " ".join(etext.get(n, "") for n in q["entries"]) + " " + " ".join(enorm(" ".join(v) if isinstance(v, list) else v) for v in (q.get(f) or "" for f in FIELDS_ZH + FIELDS_EN)) + " " + json.dumps([LEDGER.get(n) for n in q["entries"]], ensure_ascii=False)
+    for f in PLAIN_F:
+        v = q.get(f) or ""; v = " ".join(v) if isinstance(v, list) else v
+        for tok in set(NUM.findall(v.replace(",", "").replace("，", ""))):
+            if tok in SMALL or re.fullmatch(r"20\d\d", tok): continue
+            x = float(tok); alts = {tok} | {f"{x * k:g}" for k in (.0001, .001, .01, .1, 10, 100, 1000, 10000)}
+            if not any(a in pool for a in alts): problems.append(f"{q['id']} {f}: number {tok} not found in the cited entries or the checked answer")
+        if HL.banned_hits(v): problems.append(f"{q['id']} {f}: banned disclosure phrase {HL.banned_hits(v)}")
+        if re.search(r"台账|证伪口|记 ?[✓✗◐⏳]|ENTRY ?\d", v): problems.append(f"{q['id']} {f}: internal wording — {re.search(r'台账|证伪口|记 ?[✓✗◐⏳]|ENTRY ?[0-9]+', v)[0]}")
 if VERIFY and problems:
     print("NUMBER-FIDELITY GATE FAILED:"); [print("  ✗", p) for p in problems]; sys.exit(1)
 no_en = [q["id"] for q in Q if not q.get("status_en")]
@@ -322,44 +336,12 @@ def named_not_disclosed(q):
 SCAN_ONLY = {"字节跳动": ["字节", "火山引擎"]}   # short forms the site writes; used by the WARN scan only, never printed
 HOLD_UPD = HOLD.get("updated", "")
 
-CSS = """
-    .aw-wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
-    .aw-nav{font-family:var(--sans,Inter,sans-serif);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px;color:var(--muted)}
-    .aw-nav a{color:var(--claw2,#B8860B);text-decoration:none;font-weight:600}.aw-nav .aw-brand{font-weight:800;color:var(--text);font-size:15px}
-    .aw-crumb{font-family:var(--sans,Inter,sans-serif);font-size:12px;color:var(--muted2);margin-bottom:14px}.aw-crumb a{color:var(--muted2);text-decoration:none}
-    h1.aw-h1{font-size:26px;line-height:1.35;margin-bottom:10px}
-    .aw-meta{font-family:var(--sans,Inter,sans-serif);font-size:12.5px;color:var(--muted2);margin-bottom:20px;line-height:1.8}.aw-meta time{color:var(--muted)}
-    .aw-lead{font-size:17px;line-height:1.85;color:var(--text);font-weight:600;margin-bottom:22px;padding:14px 16px;border-left:3px solid var(--claw2,#B8860B);background:var(--panel,rgba(0,0,0,.03))}
-    .aw-lead .aw-orig{display:inline-block;margin-top:8px;font-weight:500;color:var(--muted)}
-    .aw-h2{font-size:13px;font-family:var(--sans,Inter,sans-serif);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:26px 0 8px}
-    .aw-p{font-size:15.5px;line-height:1.9;color:var(--muted)}.aw-p strong{color:var(--text)}
-    .aw-falsify{font-size:13.5px;line-height:1.8;color:var(--muted);padding:12px 14px;border:1px dashed var(--border);border-radius:6px;margin-top:6px}
-    .aw-status{font-family:var(--sans,Inter,sans-serif);font-size:13px;color:var(--text);margin-top:8px}
-    .aw-disc{font-size:12.5px;line-height:1.75;color:var(--muted2);margin-top:26px;padding-top:14px;border-top:1px solid var(--border)}
-    .aw-src,.aw-rel{font-family:var(--sans,Inter,sans-serif);font-size:13px;color:var(--muted);line-height:1.9;margin-top:14px}.aw-src a,.aw-rel a{color:var(--claw2,#B8860B);text-decoration:none}
-    .aw-foot{margin-top:40px;font-size:12px;color:var(--muted2);line-height:1.7;border-top:1px solid var(--border);padding-top:16px}
-    .aw-list{list-style:none;padding:0;margin:0 0 26px}.aw-list li{padding:12px 0;border-bottom:1px solid var(--border)}
-    .aw-list a{font-size:16px;color:var(--text);text-decoration:none;font-weight:600;line-height:1.5}.aw-list a:hover{color:var(--claw2,#B8860B)}
-    .aw-list .aw-lp{font-size:14px;color:var(--muted);line-height:1.75;margin-top:4px}.aw-list .aw-ld{font-family:var(--sans,Inter,sans-serif);font-size:12px;color:var(--muted2);margin-top:4px}
-"""
-def head_links(depth):
-    up = "../" * depth
-    return f"""  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{up}assets/css/main.css?v=10" />
-  <link rel="icon" type="image/png" href="{up}assets/clawq-square.jpg" />"""
-PERSON = {"@type": "Person", "@id": f"{BASE}#cynthia", "name": "张倩 Cynthia Zhang", "url": BASE, "worksFor": {"@type": "Organization", "name": "天际资本 FutureX Capital", "url": "https://futurex.capital"}}
-BLOG = {"@type": "Blog", "@id": f"{BASE}#blog", "name": "倩小虾日记 · The ClawQ Chronicles", "url": BASE}
+PERSON, BLOG = SB.PERSON, SB.BLOG
+PLAIN = PL.load(SRC)
 BYID = {q["id"]: q for q in Q}
 
-def nav(zh, depth, alt_href):
-    up = "../" * depth
-    L = (["🤖 倩小虾日记", "问答", "EN", "主题", "全部日记", "⚖️ 判断台账"] if zh else ["🤖 The ClawQ Chronicles", "Q&A", "中文", "Topics", "All entries", "⚖️ Ledger"])
-    idxh = f"{up}answers/" if zh else f"{up}answers/en/"
-    ledger = f"{up}theses.html" if zh or not HAS_EN_LEDGER else f"{up}theses-en.html"
-    return (f'<nav class="aw-nav" aria-label="nav"><a class="aw-brand" href="{up}">{L[0]}</a><a href="{idxh}">{L[1]}</a><a href="{alt_href}">{L[2]}</a>'
-            f'<a href="{up}topics/">{L[3]}</a><a href="{up}entries/">{L[4]}</a><a href="{ledger}">{L[5]}</a></nav>')
-
+MONS = "January February March April May June July August September October November December".split()
+def en_day(d): return f"{MONS[int(d[5:7]) - 1]} {int(d[8:10])}, {d[:4]}" if d and len(d) == 10 else (d or "")
 ZHQ = re.compile(r"「[^「」]*(?:「[^「」]*」[^「」]*)*」")
 def zh_spans(h): return ZHQ.sub(lambda m: f'<span lang="zh-CN">{m.group(0)}</span>', h)   # Chinese quotes on English pages
 def cut300(s, n=300):
@@ -387,7 +369,9 @@ def page_updated(q):
     """→ (date, label kind): the newest of the question's own update, its verdicts, and the holdings record for {holdings}"""
     vdate = lead_parts(q, True)[3]
     u = max(q.get("updated", ""), q.get("date", ""), vdate, HOLD_UPD if uses_portfolio(q) else "")
-    return u, ("ledger" if u == vdate else "page")
+    k = "ledger" if u == vdate else "page"
+    pd = q.get("plain_date", "")                   # the day the visible answer was reworded
+    return (pd, "plain") if pd > u else (u, k)
 def status_en_html(q, up):
     """→ (html, plain): hand-written status_en, else one template line per cited entry from data/ledger.json"""
     if q.get("status_en"): return esc(q["status_en"]), q["status_en"]
@@ -413,15 +397,17 @@ def page(q, zh):
     if zh: status_h = esc(q.get("status_zh", "")); status = q.get("status_zh", "")
     else: status_h, status = status_en_html(q, up)
     C = "：" if zh else ": "
-    answer_txt = " ".join(x for x in [vline, orig, judg, facts, land, (("证伪口：" if zh else "Falsifier: ") + fals) if fals else "",
+    pl0 = q.get("plain_zh" if zh else "plain_en")
+    if pl0: desc = cut300(" ".join(pl0) if not zh else "".join(pl0))
+    answer_txt = (("" if zh else " ").join(pl0) + (("现在：" if zh else " Now: ") + (q.get("now_zh" if zh else "now_en") or "") if q.get("now_zh" if zh else "now_en") else "") + ("" if zh else " ") + disclosure(q, zh)) if pl0 else " ".join(x for x in [vline, orig, judg, facts, land, (("证伪口：" if zh else "Falsifier: ") + fals) if fals else "",
                                       (("台账状态：" if zh else "Ledger status: ") + status) if status else ""] if x)
     date = q.get("date") or max((edate.get(n, "") for n in q["entries"]), default="")
     updated, ukind = page_updated(q)
     def src1(n):
-        if zh: return f'<a href="{up}entries/{n}.html">ENTRY {n} · {esc(etitle.get(n, ""))}</a>'
-        if n in EN_TITLE: return f'<a href="{up}entries/en/{n}.html">ENTRY {n} · {esc(EN_TITLE[n])}</a>'
+        if zh: return f'<a href="{up}entries/{n}.html">{esc(PLAIN[n]["title"] if n in PLAIN else etitle.get(n, ""))}</a>（{edate.get(n, "")}）'
+        if n in EN_TITLE: return f'<a href="{up}entries/en/{n}.html">{esc(EN_TITLE[n])}</a> ({edate.get(n, "")})'
         return f'<a href="{up}entries/{n}.html" hreflang="zh-CN">ENTRY {n} · <span lang="zh-CN">{esc(etitle.get(n, ""))}</span></a> (Chinese)'
-    src = " · ".join(src1(n) for n in q["entries"])
+    src = "".join(f"<li>{src1(n)}</li>" for n in q["entries"])
     cites = [f"{BASE}entries/{n}.html" if zh or n not in EN_TITLE else f"{BASE}entries/en/{n}.html" for n in q["entries"]]
     rel = [BYID[r] for r in q.get("related", []) if r in BYID and r != q["id"]]
     rel_html = "".join(f'<li><a href="{r["slug"]}.html">{esc(r["q_zh"] if zh else r["q_en"])}</a></li>' for r in rel)
@@ -432,64 +418,75 @@ def page(q, zh):
          "datePublished": date, "dateModified": updated, "isPartOf": {"@id": f"{BASE}#blog"}, "author": {"@id": f"{BASE}#cynthia"},
          "about": [{"@type": "Organization", "name": t["name_en"] if not zh else t["name"], "url": t.get("url", "")} if t.get("url") else {"@type": "Thing", "name": t["name_en"] if not zh else t["name"]} for t in tops],
          "citation": cites,
-         "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1.aw-h1", ".aw-lead"]},
+         "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".aw-lead"]},
          "mainEntity": [{"@type": "Question", "@id": f"{url}#q", "name": title, "dateCreated": date, "author": {"@id": f"{BASE}#cynthia"},
                          "acceptedAnswer": {"@type": "Answer", "text": answer_txt, "dateCreated": date, **({"dateModified": updated} if updated != date else {}),
                                             "url": url, "author": {"@id": f"{BASE}#cynthia"}, "citation": cites}}]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "倩小虾日记" if zh else "The ClawQ Chronicles", "item": BASE},
+            {"@type": "ListItem", "position": 1, "name": SB.NAME["zh" if zh else "en"], "item": BASE},
             {"@type": "ListItem", "position": 2, "name": "问答" if zh else "Q&A", "item": BASE + ("answers/" if zh else "answers/en/")},
             {"@type": "ListItem", "position": 3, "name": title, "item": url}]},
         PERSON, BLOG]}
-    L = {"lead": "", "judg": "判断" if zh else "Judgment", "facts": "事实" if zh else "Facts", "land": "落点" if zh else "What to do", "fals": "证伪口（逐字取自日记尾注）" if zh else "Falsifier (verbatim from the diary footnote)",
-         "status": "台账状态" if zh else "Ledger status", "src": "原文" if zh else "Source entries", "rel": "相关问题" if zh else "Related questions", "topics": "主题页" if zh else "Topic pages (Chinese)",
-         "judged": "判断日期" if zh else "Judged", "who": "提问者" if zh else "Asked by", "home": "首页" if zh else "Home", "qa": "问答" if zh else "Q&A"}
-    who = q.get("persona", "") if zh else {"投资人": "Investor", "创业者": "Founder"}.get(q.get("persona_group"), "")
+    L = ({"judg": "我的判断", "facts": "依据", "land": "怎么用", "fold": "怎么算我错、利益披露", "src": "出自这几篇", "rel": "相关问题", "topics": "按公司看", "judged": "最早写于", "now": "现在：", "full": "当初的完整回答", "fold0": "怎么算我错、利益披露", "fold1": "当初的完整回答、怎么算我错、利益披露"} if zh else
+         {"judg": "My call", "facts": "What it rests on", "land": "What to do with it", "fold": "What would prove me wrong, disclosures", "src": "From these entries", "rel": "Related questions", "topics": "By company (Chinese)", "judged": "First written", "now": "Now: ", "full": "The full answer as first written", "fold0": "What would prove me wrong, disclosures", "fold1": "The full original answer, what would prove me wrong, disclosures"})
     T = (lambda h: h) if zh else zh_spans
-    lead_html = (f'<span class="aw-verdict">{T(esc(vline))}</span><br /> <span class="aw-orig">{T(esc(orig))}</span>' if vline else T(esc(orig)))
-    sections = []
-    if judg: sections.append(f'  <h2 class="aw-h2">{L["judg"]}</h2>\n  <p class="aw-p">{esc(judg)}</p>')
-    if facts: sections.append(f'  <h2 class="aw-h2">{L["facts"]}</h2>\n  <p class="aw-p">{esc(facts)}</p>')
-    if land: sections.append(f'  <h2 class="aw-h2">{L["land"]}</h2>\n  <p class="aw-p">{esc(land)}</p>')
-    if fals: sections.append(f'  <h2 class="aw-h2">{L["fals"]}</h2>\n  <div class="aw-falsify">{esc(fals)}</div>' + (f'\n  <div class="aw-status">{L["status"]}{C}{status_h}</div>' if status else ""))
-    elif status: sections.append(f'  <div class="aw-status">{L["status"]}{C}{status_h}</div>')
+    if not zh and vline:                           # the dated notes are Chinese: say the verdict in English and link the card
+        bits = []
+        for n in q["entries"]:
+            c = LEDGER.get(n)
+            if c and c["status"] == "corrected": bits.append(f'Entry {n} was marked wrong on {en_day(c.get("corrected_on") or c.get("reconciled"))}.')
+            elif c and c["status"] == "partly": bits.append(f"Entry {n} was marked partly right.")
+        n1 = next((v["entry"] for v in VERD.get(q["id"], []) if v["entry"] in LEDGER), None)
+        see = f'Later readings are on the <a href="{up}theses.html{f"#call-{n1}" if n1 else ""}" hreflang="zh-CN">scorecard</a> (in Chinese).'
+        lead_html = f'<span class="aw-verdict">{esc(" ".join(bits))}{" " if bits else ""}{see}</span><br /> <span class="aw-orig">{T(esc(orig))}</span>'
+    else: lead_html = (f'<span class="aw-verdict">{T(esc(vline))}</span><br /> <span class="aw-orig">{T(esc(orig))}</span>' if vline else T(esc(orig)))
+    sections = [f'<h2>{L[k]}</h2>\n<p>{esc(v)}</p>' for k, v in (("judg", judg), ("facts", facts), ("land", land)) if v]
+    pl, now = q.get("plain_zh" if zh else "plain_en"), q.get("now_zh" if zh else "now_en")
+    fold = (f'<p><b>{"证伪口" if zh else "Falsifier"}{C}</b>{esc(fals)}</p>' if fals else "") + (f'<p><b>{"对账状态" if zh else "Status"}{C}</b>{status_h}</p>' if status else "") + f"<p>{esc(disclosure(q, zh))}</p>"
+    if pl:      # the reader sees the plain answer; the original, checked answer sits in the fold
+        disp = [x if zh else PL.curly(x) for x in pl]; now = now if zh or not now else PL.curly(now)
+        body = "\n".join(f'<p class="{"aw-lead aw-p" if i == 0 else "aw-p"}">{T(esc(x))}</p>' for i, x in enumerate(disp)) + (f'\n<p class="later aw-now"><b>{L["now"]}</b>{T(esc(now))}</p>' if now else "")
+        fold = f'<h3>{L["full"]}</h3><p>{lead_html}</p>' + "".join(f"<h3>{L[k]}</h3><p>{esc(v)}</p>" for k, v in (("judg", judg), ("facts", facts), ("land", land)) if v) + f'<h3>{L["fold0"]}</h3>' + fold
+        L["fold"] = L["fold1"]
+    else: body = f'<p class="aw-lead">{lead_html}</p>\n' + chr(10).join(sections)
     mod = f'<meta property="article:modified_time" content="{updated}" />' if updated != date else ""
-    rel_div = ('  <div class="aw-rel">' + L["rel"] + C + '<ul>' + rel_html + '</ul></div>') if rel_html else ''
-    top_div = ('  <div class="aw-rel">' + L["topics"] + C + tops_html + '</div>') if tops_html else ''
-    ulab = ("台账更新" if zh else "Ledger updated") if ukind == "ledger" else ("更新" if zh else "Updated")
+    rel_div = f'<h2>{L["rel"]}</h2><ul>{rel_html}</ul>' if rel_html else ""
+    top_div = f'<p style="margin-top:12px">{L["topics"]}{C}{tops_html}</p>' if tops_html else ""
+    ulab = {"ledger": "台账更新" if zh else "Ledger updated", "plain": "改写" if zh else "Reworded"}.get(ukind, "更新" if zh else "Updated")
     upd_meta = (f' · {ulab} <time datetime="{updated}">{updated}</time>') if updated != date else ''
+    lg = "zh" if zh else "en"
     return f"""<!DOCTYPE html>
 <html lang="{'zh-CN' if zh else 'en'}">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} · {'倩小虾日记' if zh else 'The ClawQ Chronicles'}</title>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(title)} · {SB.NAME[lg]}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{url}" />
   <link rel="alternate" hreflang="{'zh-CN' if zh else 'en'}" href="{url}" /><link rel="alternate" hreflang="{'en' if zh else 'zh-CN'}" href="{alt}" /><link rel="alternate" hreflang="x-default" href="{BASE}answers/{q['slug']}.html" />
   <meta name="robots" content="index,follow,max-snippet:-1" />
-  <meta property="og:type" content="article" /><meta property="og:title" content="{esc(title)}" /><meta property="og:description" content="{esc(desc)}" /><meta property="og:url" content="{url}" /><meta property="og:image" content="{BASE}assets/clawq-banner.jpg" />
-  <meta property="article:published_time" content="{date}" />{mod}<meta name="author" content="张倩 Cynthia Zhang" />
-{head_links(depth)}
+  <meta property="og:type" content="article" /><meta property="og:title" content="{esc(title)}" /><meta property="og:description" content="{esc(desc)}" /><meta property="og:url" content="{url}" /><meta property="og:image" content="{SB.og()}" />
+  <meta property="article:published_time" content="{date}" />{mod}
+{SB.head(depth, lg)}
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
   </script>
-  <style>{CSS}  </style>
 </head>
 <body>
-<div class="aw-wrap">
-  {nav(zh, depth, alt_rel)}
-  <div class="aw-crumb"><a href="{up}">{L["home"]}</a> › <a href="./">{L["qa"]}</a> › {esc(title[:40])}</div>
-  <h1 class="aw-h1">{esc(title)}</h1>
-  <div class="aw-meta">{L["who"]}{C}{esc(who)} · {L["judged"]} <time datetime="{date}">{date}</time>{upd_meta} · 张倩 Cynthia Zhang · FutureX Capital</div>
-  <p class="aw-lead">{lead_html}</p>
-{chr(10).join(sections)}
-  <div class="aw-disc">{esc(disclosure(q, zh))}</div>
-  <div class="aw-src">{L["src"]}{C}{src}</div>
-{rel_div}
-{top_div}
-  <footer class="aw-foot">张倩 Cynthia Zhang · 天际资本 FutureX Capital · {'本日记不构成对任何基金产品的推介或募集要约；数字与原文逐字一致，判断的验证状态以判断台账为准。' if zh else 'Nothing here is an offer or solicitation for any fund product; numbers match the source entry verbatim, and verification status lives in the ledger.'}</footer>
+{SB.masthead(depth, lg, "answers", [("EN" if zh else "中文", alt_rel, "en" if zh else "zh-CN")])}
+<main class="ar">
+<article>
+<p class="ar-m">{L["judged"]} <time datetime="{date}">{date}</time>{upd_meta}</p>
+<h1>{SB.tt(title)}</h1>
+<div class="ar-b">
+{body}
 </div>
-<script src="{up}assets/js/tracker.js?v=5" defer></script>
+<div class="folds"><details class="fold" id="notes"><summary>{L["fold"]}</summary><div class="fold-in">{fold}</div></details></div>
+<section class="rel"><h2>{L["src"]}</h2><ul class="aw-src">{src}</ul>{rel_div}{top_div}</section>
+</article>
+{SB.author_box(depth, lg)}
+</main>
+{SB.footer(depth, lg)}
+{SB.tracker(depth)}
 </body>
 </html>
 """
@@ -498,59 +495,65 @@ def index_page(zh):
     depth = 1 if zh else 2; up = "../" * depth
     url = BASE + ("answers/" if zh else "answers/en/"); alt = BASE + ("answers/en/" if zh else "answers/")
     items = [q for q in Q if q.get("lead_zh" if zh else "lead_en")]
-    groups = [("投资人", "投资人 · 估值、退出、算力合同、份额" if zh else "Investors · valuation, exits, compute contracts, share"),
-              ("创业者", "创业者 · 定价、融资、算力采购、合规、选型" if zh else "Founders · pricing, fundraising, compute, compliance, model choice")]
+    groups = [("创业者", "做公司的人会问" if zh else "If you’re building"), ("投资人", "投公司的人会问" if zh else "If you invest")]   # founders first: they are who this page is for
     upd = {q["id"]: page_updated(q) for q in items}
     T = (lambda h: h) if zh else zh_spans
     def li(q):
         u, uk = upd[q["id"]]
-        ul = (" · " + (("台账更新 " if zh else "ledger updated ") if uk == "ledger" else ("更新 " if zh else "updated ")) + u) if u != q.get("date", "") else ""
+        ul = (" · " + (("台账更新 " if zh else "ledger updated ") if uk == "ledger" else ("改写 " if zh else "reworded ") if uk == "plain" else ("更新 " if zh else "updated ")) + u) if u != q.get("date", "") else ""
         vline, orig = lead_parts(q, zh)[:2]      # the full lead, never the cut meta description
-        return (f'    <li><a href="{q["slug"]}.html">{esc(q["q_zh"] if zh else q["q_en"])}</a>\n'
-                f'      <div class="aw-lp">{T(esc((vline + " " + orig) if vline else orig))}</div>\n'
-                f'      <div class="aw-ld">{esc(q.get("date", ""))}{ul} · {" · ".join("ENTRY " + str(n) for n in q["entries"])}</div></li>')
+        pl = q.get("plain_zh" if zh else "plain_en")
+        if pl: return f'<li class="nd"><div><a href="{q["slug"]}.html">{esc(q["q_zh"] if zh else q["q_en"])}</a><p>{T(esc(pl[0] if zh else PL.curly(pl[0])))}</p></div></li>'
+        return (f'<li><span class="ls-d">{u}</span><div><a href="{q["slug"]}.html">{esc(q["q_zh"] if zh else q["q_en"])}</a>'
+                f'<p>{T(esc((vline + " " + orig) if vline else orig))}</p></div></li>')
     secs = []
     for key, label in groups:
         qs = [q for q in items if q.get("persona_group") == key]
         if not qs: continue
-        secs.append(f'  <h2 class="aw-h2">{esc(label)}</h2>\n  <ul class="aw-list">\n' + "\n".join(li(q) for q in qs) + '\n  </ul>')
-    title = f"投资人与 AI 创业者会问的 {len(items)} 个问题" if zh else f"{len(items)} questions investors and AI founders ask"
-    desc = ("张倩（FutureX Capital 创始人）用日记里的一手判断回答投资人与 AI 创业者此刻最常问的问题：估值倍数、上市时间表、算力合同、模型定价、网关份额、监管与出海。一题一页，每页带判断日期、证伪口与原文链接。" if zh else
-            "Cynthia Zhang (founder, FutureX Capital) answers the questions investors and AI founders ask right now — valuation multiples, IPO timing, compute contracts, model pricing, gateway share, regulation. One page per question, each dated, with its falsifier and a link to the diary entry it comes from.")
+        qs.sort(key=lambda q: q["slug"] != "arr-and-token-volume-in-pitch-deck")   # stable: the ARR question opens its group
+        hid = ' id="founders"' if key == "创业者" else ""
+        secs.append(f'<h2{hid}>{esc(label)}</h2>\n<ul class="ls ls-a">\n' + "\n".join(li(q) for q in qs) + "\n</ul>")
+    title = f"{len(items)} 个问题，我直接答" if zh else f"{len(items)} questions, answered straight"
+    desc = ("估值倍数、上市时间、算力合同、模型定价、出海合规。张倩用写过的日记回答，每条都有日期、出处和对错。" if zh else
+            "Valuation multiples, IPO timing, compute contracts, model pricing, compliance. Cynthia Zhang answers from her diary; every answer is dated and sourced, and I say so where I got it wrong.")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "zh-CN" if zh else "en", "isPartOf": {"@id": f"{BASE}#blog"}, "author": {"@id": f"{BASE}#cynthia"},
          "dateModified": max([u for u, _ in upd.values()] + [HOLD_UPD]),
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": q["q_zh"] if zh else q["q_en"], "url": BASE + (f"answers/{q['slug']}.html" if zh else f"answers/en/{q['slug']}.html")} for i, q in enumerate(items)]}},
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "倩小虾日记" if zh else "The ClawQ Chronicles", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "问答" if zh else "Q&A", "item": url}]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": SB.NAME["zh" if zh else "en"], "item": BASE}, {"@type": "ListItem", "position": 2, "name": "问答" if zh else "Q&A", "item": url}]},
         PERSON, BLOG]}
-    intro = ("每条答案都来自某一篇日记的原判断，带日期与链接；数字与原文逐字一致，证伪口逐字取自尾注，判断的验证状态以判断台账为准；原判断之后有对账结论的，答案先写对账结论、再写原判断。本日记由 Claude 系工具写作与核实，涉及 Anthropic 的答案请打折读。利益披露：" + "；".join(HL.portfolio(HOLD, True)) + "。" if zh else
-             "Every answer is the judgment of one diary entry, dated and linked; numbers match the source verbatim, falsifiers are copied from the footnotes, and verification status lives in the ledger; where a later ledger reconciliation exists, the answer opens with it and then gives the original call. This diary is written and verified with Claude; discount answers touching Anthropic. Disclosure: " + ". ".join(HL.portfolio(HOLD, False)) + ".")
+    intro = ("答案都出自我写过的日记，按今天的看法回答。以前说错的会直说，当初的完整回答折叠在每页下面。" if zh else
+             "Every answer comes from entries I wrote, brought up to date. Where I got it wrong I say so; the original answer is folded at the bottom of each page.")
+    fold = (("本日记由 Claude 系工具写作与核实，涉及 Anthropic 的答案请打折读。利益披露：" + "；".join(HL.portfolio(HOLD, True)) + "。") if zh else
+            ("This diary is written and verified with Claude; discount answers touching Anthropic. Disclosure: " + ". ".join(HL.portfolio(HOLD, False)) + "."))
+    lg = "zh" if zh else "en"
     return f"""<!DOCTYPE html>
 <html lang="{'zh-CN' if zh else 'en'}">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} · {'倩小虾日记' if zh else 'The ClawQ Chronicles'}</title>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(title)} · {SB.NAME[lg]}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{url}" />
   <link rel="alternate" hreflang="{'zh-CN' if zh else 'en'}" href="{url}" /><link rel="alternate" hreflang="{'en' if zh else 'zh-CN'}" href="{alt}" /><link rel="alternate" hreflang="x-default" href="{BASE}answers/" />
   <meta name="robots" content="index,follow,max-snippet:-1" />
-  <meta property="og:type" content="website" /><meta property="og:title" content="{esc(title)}" /><meta property="og:description" content="{esc(desc)}" /><meta property="og:url" content="{url}" /><meta property="og:image" content="{BASE}assets/clawq-banner.jpg" />
-{head_links(depth)}
+  <meta property="og:type" content="website" /><meta property="og:title" content="{esc(title)}" /><meta property="og:description" content="{esc(desc)}" /><meta property="og:url" content="{url}" /><meta property="og:image" content="{SB.og()}" />
+{SB.head(depth, lg)}
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
   </script>
-  <style>{CSS}  </style>
 </head>
 <body>
-<div class="aw-wrap">
-  {nav(zh, depth, 'en/' if zh else '../')}
-  <h1 class="aw-h1">{esc(title)}</h1>
-  <p class="aw-p" style="margin-bottom:22px">{esc(intro)}</p>
+{SB.masthead(depth, lg, "answers", [("EN", "en/", "en")] if zh else [("中文", "../", "zh-CN")])}
+<main class="pg">
+<h1>{esc(title)}</h1>
+<p class="sub">{esc(intro)}</p>
 {chr(10).join(secs)}
-  <footer class="aw-foot">张倩 Cynthia Zhang · 天际资本 FutureX Capital · {'本日记不构成对任何基金产品的推介或募集要约。' if zh else 'Nothing here is an offer or solicitation for any fund product.'}</footer>
-</div>
-<script src="{up}assets/js/tracker.js?v=5" defer></script>
+<div class="folds"><details class="fold"><summary>{"利益披露" if zh else "Disclosures"}</summary><div class="fold-in"><p>{esc(fold)}</p></div></details></div>
+{SB.author_box(depth, lg)}
+</main>
+{SB.footer(depth, lg)}
+{SB.tracker(depth)}
 </body>
 </html>
 """
@@ -574,12 +577,12 @@ SYM = {"verified": "✓", "corrected": "✗", "partly": "◐", "open": "⏳", "u
 # never printed with a stale status or as a bare number (which the legend reserves for entries without a card)
 TH_ST = {}
 for _c in re.split(r'(?=<div class="call"[^>]*>)', th_raw)[1:]:
-    _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
+    _n = re.search(r'<div class="claim"><a href="(?:(?:index|timeline)\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
     if _n and _b: TH_ST[int(_n.group(1))] = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}[_b.group(1)]
 _unsynced = set()
 def llms_line(q):
     u, uk = page_updated(q)
-    when = q.get("date", "") + ((" · " + ("台账更新 " if uk == "ledger" else "更新 ") + u) if u != q.get("date", "") else "")
+    when = q.get("date", "") + ((" · " + ("台账更新 " if uk == "ledger" else "改写 " if uk == "plain" else "更新 ") + u) if u != q.get("date", "") else "")
     st = []
     for n in q["entries"]:
         c = LEDGER.get(n)

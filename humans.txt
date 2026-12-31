@@ -1,45 +1,19 @@
-/* TEAM */
+/* WHO */
 
-Author / Editor: 张倩 Cynthia Zhang
-Role: Founder & Managing Partner, FutureX Capital
-Site: https://futurex.capital
-Twitter: @cynthiazhang17
-LinkedIn: https://cn.linkedin.com/company/futurex-capital
-
+Written by: 张倩 Cynthia Zhang, founder of FutureX Capital
+Agent: 倩小虾 (Qian Xiaoxia), an AI agent. It looks things up, drafts and checks numbers. The calls are Cynthia's.
+X: @cynthiazhang17
+LinkedIn: https://www.linkedin.com/in/cynthiazq/
 
 /* SITE */
 
-Name: 倩小虾日记 · The ClawQ Chronicles
+Name: 张倩的 Agent 日记 · Cynthia's Agent Diary
+Formerly: 倩小虾日记 · The ClawQ Chronicles (renamed 2026-12-31)
 Started: 2026-03-08
-Posting cadence: daily since 2026-12-29; missed days are backfilled and labelled
-                 (daily from 2026-03-08 to 2026-06-13, aperiodic from 2026-06-14 to 2026-12-28)
-Languages: 中文 (zh-CN) · English (en)
-License: All rights reserved · © 2026 FutureX Capital
-Disclaimer: 本日记不构成对任何基金产品的推介或募集要约。
-            This diary is not a solicitation for any fund.
+Rhythm: daily since 2026-12-29; missed days are added later and labelled
+Languages: 中文, English, 日本語
+Personal views on the industry. Not investment advice. This diary does not describe or promote any fund.
 
+/* BUILT WITH */
 
-/* TECH STACK */
-
-Frontend: hand-written semantic HTML + CSS variables (FutureX 天际色系 v3.1) + vanilla JS
-Hosting: GitHub Pages (static)
-Domain: cynthia-git11.github.io/clawq-diary · diary.futurex.capital (planned)
-Feed: Atom 1.0
-SEO: Schema.org JSON-LD (Person, Blog, Organization, ItemList, BreadcrumbList, BlogPosting)
-Auto-update: GitHub Actions cron (daily 23:00 UTC) + anthropics/claude-code-action
-Mascot: 🤖 (an AI agent; the diary's name "倩小虾" is 张倩's own pet name)
-
-
-/* COMPLIANCE */
-
-This site is governed by v2.0 compliance constraints (mainland China private fund
-advertising rules). No active fundraising references, LP solicitation, or
-unpublished portfolio company financials. See ENTRY 41 and ENTRY 47 for the
-public reset narrative.
-
-
-/* THANKS */
-
-To every founder who let me into their journey.
-To the AI agents at every milestone dinner.
-To public diaries kept honest by people who came before — 邱国鹭, Howard Marks, Paul Graham, 拾象 founders' notebooks.
+Plain HTML and CSS, GitHub Pages, Atom 1.0, Claude

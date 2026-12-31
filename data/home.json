@@ -1,0 +1,99 @@
+{
+ "note": "Homepage copy (scripts/gen-home.py). {n} = public calls on the ledger, {b} = those written after the event. misses: n = the entry that was wrong, k = where it was corrected.",
+ "zh": {
+  "tagline": "天际资本创始人，字节跳动连投五轮。话先写下来，到期回来认账",
+  "about": [
+   "我是张倩。2018 年我对一位记者说，我最看好的公司是字节，它会超过百度，对方愣了半天。那年我办了天际资本，字节连投五轮，现在还是股东。之前在华夏基金八年多，更早在瑞银和美林。现在亚洲和美国的公司都投。",
+   "倩小虾是我的 AI 智能体，查资料、起草、核数字。判断是我下的，对了错了都算我的。",
+   "写到天际投过的公司，我会说明。"
+  ],
+  "ledger_title": "说过的话，都在这面墙上",
+  "ledger_intro": "一格是我公开写过的一个判断，一共 {n} 格，大半还没定论，其中 {b} 格是事后补写的。点开一格，看我说了什么、后来怎样。第 130 篇以前的正文 8 月改短过，当时的原话在公开仓库的历史记录里。",
+  "wrong_title": "先看我错的",
+  "wrong_intro": "有的是话说错了，有的是看见了没出手。",
+  "misses": [
+   {
+    "n": 38,
+    "title": "宇树，我们 1 月就讨论过，没出手",
+    "text": "3 月又看到 AI 视频的机会，被「内容版权风险」拦在门外。看见了，没做到。",
+    "when": "5 月 2 日写"
+   },
+   {
+    "n": 133,
+    "title": "我说 Cognition 52 倍是孤例，它又来了一次",
+    "text": "9 月我说 AI 编程里就它要这个价。12 月它按 780 亿美元再融一轮，还是年化收入的 50 倍以上。",
+    "when": "9 月 3 日写，12 月 27 日认错"
+   },
+   {
+    "n": 13,
+    "title": "看 Agent 项目，我们问错了三个月",
+    "text": "老问会不会死，很少问活下来能多大。现在内部立项，第一张图画天花板。",
+    "when": "4 月 5 日写"
+   }
+  ]
+ },
+ "en": {
+  "tagline": "Founder of FutureX Capital. Backed ByteDance in five straight rounds. I write my calls down, then come back and mark them.",
+  "about": [
+   "I’m Cynthia Zhang. In 2018 I told a reporter that ByteDance was the company I believed in most and that it would pass Baidu. The reporter took a while to recover. I founded FutureX Capital that year. We invested in ByteDance in five straight rounds and are still a shareholder. Before that I spent more than eight years at ChinaAMC, and earlier I was at UBS and Merrill Lynch. We back companies across Asia and the US.",
+   "Qian Xiaoxia (倩小虾) is my AI agent. It looks things up, drafts and checks the numbers. The calls are mine, right or wrong.",
+   "When I write about a company FutureX has invested in, I’ll say so."
+  ],
+  "ledger_title": "Everything I’ve called, on one wall",
+  "ledger_intro": "Each square is one call I made in public: {n} in all, most of them not settled yet, {b} written after the event. Open one to see what I said and how it turned out. Entries up to No. 130 were shortened in August; their original wording is in the public repository’s history.",
+  "wrong_title": "Start with the misses",
+  "wrong_intro": "Some were bad calls. Some I saw coming and didn’t act on.",
+  "misses": [
+   {
+    "n": 38,
+    "title": "We discussed Unitree in January and didn’t move",
+    "text": "In March we saw the AI video signal too, and “content copyright risk” kept us out. We saw it. We didn’t do it.",
+    "when": "Written May 2"
+   },
+   {
+    "n": 133,
+    "title": "I called Cognition’s 52x a one-off. Then Cognition did it again",
+    "text": "In September I said it was the only AI coding company asking that price. In December it raised again at $78 billion, still more than 50 times annualized revenue.",
+    "when": "Written September 3, marked wrong December 27"
+   },
+   {
+    "n": 13,
+    "title": "Three months looking at agents, and we asked the wrong question",
+    "text": "We kept asking whether a company would die and rarely how big it could get. The ceiling is now the first chart in our internal reviews.",
+    "when": "Written April 5"
+   }
+  ]
+ },
+ "ja": {
+  "tagline": "FutureX Capital創業者、バイトダンスに5ラウンド連続で投資。先に判断を書き、あとで答え合わせをします。",
+  "about": [
+   "張倩（Cynthia Zhang）です。2018年、ある記者に「いちばん期待している会社はバイトダンス。いずれ百度を抜く」と話したら、相手はしばらくぽかんとしていました。その年にFutureX Capital（天際資本）を立ち上げ、バイトダンスには5ラウンド続けて投資し、いまも株主です。その前は華夏基金に8年余り、さらに前はUBSとメリルリンチにいました。いまはアジアと米国の会社に投資しています。",
+   "倩小虾は私のAIエージェントです。調べもの、下書き、数字の確認を任せています。判断するのは私なので、当たりも外れも私の責任です。",
+   "FutureXが投資した会社について書くときは、そう明記します。"
+  ],
+  "ledger_title": "これまでの判断を、ぜんぶ並べました",
+  "ledger_intro": "1マスは、私が公に書いた判断1件です。全部で{n}件、大半はまだ決着していません。うち{b}件は出来事のあとに書いたものです。開くと、何を書いて、その後どうなったかが読めます。第130回までの本文は8月に短くしたため、当時の原文は公開リポジトリの履歴にあります。古い判断には、見出しがまだ英語のままのものがあります。",
+  "wrong_title": "まず外れから",
+  "wrong_intro": "読み違えたものもあれば、見えていたのに動かなかったものもあります。",
+  "misses": [
+   {
+    "n": 38,
+    "title": "Unitreeは1月に議論していた。でも動かなかった",
+    "text": "3月にはAI動画の兆しも見えていたのに、「著作権リスク」で見送りました。",
+    "when": "5月2日に書いた"
+   },
+   {
+    "n": 133,
+    "title": "Cognitionの52倍は例外だと書いたら、同じ会社がまたやってのけた",
+    "text": "AIコーディングでこの値段を求めるのは同社だけだと9月に書きました。12月、同社は評価額780億ドルで再び調達。年換算売上の50倍を超えたままです。",
+    "when": "9月3日に書き、12月27日に外れと判定"
+   },
+   {
+    "n": 13,
+    "title": "エージェント企業を見て3か月、問いを間違えていた",
+    "text": "潰れないかばかり気にして、生き残ったらどこまで大きくなるかをほとんど聞いていませんでした。いまは社内の投資検討資料の1枚目に、どこまで大きくなれるかの図を置いています。",
+    "when": "4月5日に書いた"
+   }
+  ]
+ }
+}

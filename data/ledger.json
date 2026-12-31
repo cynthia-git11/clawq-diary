@@ -1,5 +1,5 @@
 {
- "name": "The ClawQ Judgment Ledger · 判断总账",
+ "name": "张倩公开判断对账 · Cynthia Zhang’s public calls, scored",
  "source": "https://cynthia-git11.github.io/clawq-diary/theses.html",
  "updated": "2026-12-29",
  "temporal_coverage": "2026-05-09/2026-12-29",
@@ -25,7 +25,7 @@
   "with_falsifier": 84,
   "with_acceptance_line": 18,
   "with_coi_disclosure": 55,
-  "english": 102,
+  "english": 105,
   "first_commit_linked": 110,
   "correction_days_min": 1,
   "correction_days_max": 122
@@ -179,9 +179,9 @@
    "acceptance_line": false,
    "coi": false,
    "url_zh": "https://cynthia-git11.github.io/clawq-diary/entries/56.html",
-   "url_en": null,
+   "url_en": "https://cynthia-git11.github.io/clawq-diary/entries/en/56.html",
    "claim_zh": "通用 harness 将被\"上有托管 Agent 降维、下有垂直 Agent 抢场景\"双向夹击",
-   "claim_en": null,
+   "claim_en": "General-purpose harnesses like OpenClaw are getting squeezed from both ends",
    "first_commit": "57041b2f072b93e0ac507fff6e32262734e2b61d",
    "first_commit_date": "2026-05-17",
    "first_commit_url": "https://github.com/cynthia-git11/clawq-diary/commit/57041b2f072b93e0ac507fff6e32262734e2b61d",
@@ -609,9 +609,9 @@
    "acceptance_line": true,
    "coi": false,
    "url_zh": "https://cynthia-git11.github.io/clawq-diary/entries/73.html",
-   "url_en": null,
+   "url_en": "https://cynthia-git11.github.io/clawq-diary/entries/en/73.html",
    "claim_zh": "AI 眼镜瓶颈不在芯片在光学：光波导镜片是真正的窄口",
-   "claim_en": null,
+   "claim_en": "Formally adding AI glasses to the compute-stack framework",
    "first_commit": "e6ec128e18d50591f42becb747a7f2de1025e1e5",
    "first_commit_date": "2026-06-10",
    "first_commit_url": "https://github.com/cynthia-git11/clawq-diary/commit/e6ec128e18d50591f42becb747a7f2de1025e1e5",
@@ -1153,9 +1153,9 @@
    "acceptance_line": false,
    "coi": false,
    "url_zh": "https://cynthia-git11.github.io/clawq-diary/entries/102.html",
-   "url_en": null,
+   "url_en": "https://cynthia-git11.github.io/clawq-diary/entries/en/102.html",
    "claim_zh": "为一边合规写的代码，自动成为另一边的罪证：双边国家化是自增强螺旋——脱钩第一次以“企业采购自保”而非政府禁令形式落地",
-   "claim_en": null,
+   "claim_en": "Alibaba banned Claude Code. I thought other big companies would follow",
    "first_commit": "6865d69bda5e147c56bdc0c5cc449393003c993d",
    "first_commit_date": "2026-07-14",
    "first_commit_url": "https://github.com/cynthia-git11/clawq-diary/commit/6865d69bda5e147c56bdc0c5cc449393003c993d",
@@ -1384,7 +1384,7 @@
     "2027-01-22"
    ],
    "resolve_what": {
-    "2027-01-22": "结案：降级条件已不可能成立，原文没写怎样算验证，由作者定状态"
+    "2027-01-22": "降级条件已不可能成立，原文没写怎样算说对，到这天我来定"
    },
    "resolve_by": "2027-01-22",
    "late_dates": null,

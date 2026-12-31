@@ -46,7 +46,7 @@ def page(f):
     return None
 
 HEAD = git("rev-parse", "HEAD")[1].strip()
-FIXED = ["", "en.html", "ja.html", "theses.html", "theses-en.html", "ledger.csv", "atom.xml", "llms.txt", "llms-full.txt",
+FIXED = ["", "en.html", "ja.html", "timeline.html", "timeline-en.html", "timeline-ja.html", "theses.html", "theses-en.html", "ledger.csv", "atom.xml", "llms.txt", "llms-full.txt",
          "sitemap-index.xml", "sitemap.xml", "sitemap-entries.xml", "sitemap-entries-en.xml", "sitemap-topics.xml",
          "sitemap-answers.xml", "entries/", "entries/en/", "topics/", "answers/", "answers/en/"]
 FIXED = [p for p in FIXED if os.path.exists(file_of(p))]

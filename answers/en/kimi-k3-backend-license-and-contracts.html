@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building on Kimi K3 as my backend: what has to go into my license review and customer contracts? · The ClawQ Chronicles</title>
-  <meta name="description" content="Ledger update 2026-12-27 (ENTRY 114): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): 「MaaS 这道闸很可能已经触发（推断），只差一方公开承认签约。AWS 的 K3 和 K3.1 Pro 文档写明，经 Bedrock 使用算作经「Certified Inference Partners」（认证推理伙伴）使用，正是许可证第 4 条让用户免签约、免标注的那一类（12/26 拉取）」.…" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building on Kimi K3 as my backend: what has to go into my license review and customer contracts? · Cynthia’s Agent Diary</title>
+  <meta name="description" content="It depends how you get K3. Through Amazon Bedrock, AWS&#x27;s documentation says you don&#x27;t need a separate agreement and you don&#x27;t need to label it. If you host the weights yourself and sell model access…" />
   <link rel="canonical" href="https://cynthia-git11.github.io/clawq-diary/answers/en/kimi-k3-backend-license-and-contracts.html" />
   <link rel="alternate" hreflang="en" href="https://cynthia-git11.github.io/clawq-diary/answers/en/kimi-k3-backend-license-and-contracts.html" /><link rel="alternate" hreflang="zh-CN" href="https://cynthia-git11.github.io/clawq-diary/answers/kimi-k3-backend-license-and-contracts.html" /><link rel="alternate" hreflang="x-default" href="https://cynthia-git11.github.io/clawq-diary/answers/kimi-k3-backend-license-and-contracts.html" />
   <meta name="robots" content="index,follow,max-snippet:-1" />
-  <meta property="og:type" content="article" /><meta property="og:title" content="Building on Kimi K3 as my backend: what has to go into my license review and customer contracts?" /><meta property="og:description" content="Ledger update 2026-12-27 (ENTRY 114): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): 「MaaS 这道闸很可能已经触发（推断），只差一方公开承认签约。AWS 的 K3 和 K3.1 Pro 文档写明，经 Bedrock 使用算作经「Certified Inference Partners」（认证推理伙伴）使用，正是许可证第 4 条让用户免签约、免标注的那一类（12/26 拉取）」.…" /><meta property="og:url" content="https://cynthia-git11.github.io/clawq-diary/answers/en/kimi-k3-backend-license-and-contracts.html" /><meta property="og:image" content="https://cynthia-git11.github.io/clawq-diary/assets/clawq-banner.jpg" />
-  <meta property="article:published_time" content="2026-09-14" /><meta property="article:modified_time" content="2026-12-27" /><meta name="author" content="张倩 Cynthia Zhang" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/css/main.css?v=10" />
-  <link rel="icon" type="image/png" href="../../assets/clawq-square.jpg" />
+  <meta property="og:type" content="article" /><meta property="og:title" content="Building on Kimi K3 as my backend: what has to go into my license review and customer contracts?" /><meta property="og:description" content="It depends how you get K3. Through Amazon Bedrock, AWS&#x27;s documentation says you don&#x27;t need a separate agreement and you don&#x27;t need to label it. If you host the weights yourself and sell model access…" /><meta property="og:url" content="https://cynthia-git11.github.io/clawq-diary/answers/en/kimi-k3-backend-license-and-contracts.html" /><meta property="og:image" content="https://cynthia-git11.github.io/clawq-diary/assets/og/site.jpg" />
+  <meta property="article:published_time" content="2026-09-14" /><meta property="article:modified_time" content="2026-12-31" />
+  <link rel="stylesheet" href="../../assets/css/diary.css?v=2629fa5f" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" /><link rel="apple-touch-icon" href="../../assets/icon-180.png" /><meta name="theme-color" content="#FFFFFF" />
+  <link rel="alternate" type="application/atom+xml" title="Cynthia’s Agent Diary" href="../../atom.xml" />
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -26,10 +25,10 @@
    "url": "https://cynthia-git11.github.io/clawq-diary/answers/en/kimi-k3-backend-license-and-contracts.html",
    "name": "Building on Kimi K3 as my backend: what has to go into my license review and customer contracts?",
    "headline": "Building on Kimi K3 as my backend: what has to go into my license review and customer contracts?",
-   "description": "Ledger update 2026-12-27 (ENTRY 114): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): 「MaaS 这道闸很可能已经触发（推断），只差一方公开承认签约。AWS 的 K3 和 K3.1 Pro 文档写明，经 Bedrock 使用算作经「Certified Inference Partners」（认证推理伙伴）使用，正是许可证第 4 条让用户免签约、免标注的那一类（12/26 拉取）」.…",
+   "description": "It depends how you get K3. Through Amazon Bedrock, AWS's documentation says you don't need a separate agreement and you don't need to label it. If you host the weights yourself and sell model access…",
    "inLanguage": "en",
    "datePublished": "2026-09-14",
-   "dateModified": "2026-12-27",
+   "dateModified": "2026-12-31",
    "isPartOf": {
     "@id": "https://cynthia-git11.github.io/clawq-diary/#blog"
    },
@@ -56,7 +55,7 @@
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
-     "h1.aw-h1",
+     "h1",
      ".aw-lead"
     ]
    },
@@ -71,9 +70,9 @@
      },
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ledger update 2026-12-27 (ENTRY 114): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): 「MaaS 这道闸很可能已经触发（推断），只差一方公开承认签约。AWS 的 K3 和 K3.1 Pro 文档写明，经 Bedrock 使用算作经「Certified Inference Partners」（认证推理伙伴）使用，正是许可证第 4 条让用户免签约、免标注的那一类（12/26 拉取）」. Same 2026-12-27 reading note (ENTRY 114, Chinese only): 「许可证第 2 条要求，做 MaaS、连同关联方连续 12 个月收入超 2000 万美元的，商用前须与月之暗面另签协议」. Ledger update 2026-12-27 (ENTRY 112): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): 「11/13 至 12/26 联邦公报的 6 份行政令，都没有限用中国开放权重。国会 12/21 通过的 S.6088 第 6 条要求公开蒸馏美国闭源模型的公司和模型名单，并表决是否列入实体清单，但不禁止使用。特朗普 12/24 称会签，截至北京时间 2026-12-26 晚未见签署」. Ledger update 2026-11-13 (ENTRY 112): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): 「美国仍无限用中国开放权重的普适规则，DHS 10/20 令只管联邦民用机构采购；亚马逊 Bedrock 新增 Kimi K3、GLM 5.3，续看至 2027-07-26」. Original call (2026-09-14): The K3 license is not MIT; it sets gates by revenue line. Running K3 as MaaS with revenue, affiliates included, above USD 20 million over 12 consecutive months requires a separate agreement with Moonshot AI before commercial use; a product above 100 million monthly active users or USD 20 million in monthly revenue must display \"Kimi K3\" in its interface (the entry listed no source line for this display rule; not independently recovered). Users who reach K3 through a certified inference partner such as Bedrock need neither the agreement nor the label (note of 2026-12-27, per AWS documentation). The mainstream reading is that open source means cheap and free to use. The diary's call is that \"open source\" released the weights and kept the pricing power, and the mechanism sits in the license: whoever reaches scale on the weights comes back to pay the toll. Customer contracts carry a second layer, the data-routing question raised by the distillation allegations, which are unproven. Moonshot AI released the K3 weights in July 2026; 11 days before that, the official API output price went from ¥27 to ¥100 per million tokens, about 3.7 times (the entry listed no source line; not independently recovered). The weights are about 1.56TB, so self-hosting needs a multi-node cluster. Anthropic's September report alleges Moonshot silently forwarded user requests to Claude; all of it rests on Anthropic's internal logs, unaudited. Amazon listed Kimi K3 on Bedrock on 9/18. For founders: treat USD 20 million in revenue as the license renegotiation point and open talks a year ahead, before the trigger; state in customer contracts who the replies come from and where the data goes. For investors: ask one diligence question, how much of this company's value disappears if the base model is swapped. Falsifier: If within one year the United States puts restrictions on the use of Chinese open weights into effect, and large companies broadly drop them, then \"open weights are a business\" is downgraded to geopolitical hostage and this call is withdrawn; the adjudicating sources are a formal executive order and public statements of abandonment by large companies. Ledger status: ENTRY 114: ⏳ Open; last reading 2026-12-27; final / review-until date read from the card: 2027-07-28 · ENTRY 135: ⏳ Open (reconciled 2026-10-02); last reading 2026-12-27; final / review-until dates read from the card: 2027-03-14, 2027-09-14 · ENTRY 112: ⏳ Open; last reading 2026-12-27; final / review-until date read from the card: 2027-07-26. Generated from the judgment ledger; the dated reconciliation notes are in Chinese on the ledger cards.",
+      "text": "It depends how you get K3. Through Amazon Bedrock, AWS's documentation says you don't need a separate agreement and you don't need to label it. If you host the weights yourself and sell model access, you need a signed agreement with Moonshot before commercial use once you and your affiliates pass $20 million in revenue over twelve straight months. Start that talk a year early. A product with more than 100 million monthly users, or more than $20 million in monthly revenue, also has to show \"Kimi K3\" in the interface. I couldn't re-source the labelling rule, so check it against the license text. My first guess was a modified MIT license, and I was wrong. In customer contracts, say who actually produces the answer and where the data goes. Anthropic accuses Moonshot of quietly passing user requests to Claude. The only evidence is Anthropic's own logs, and nobody has audited them. Now: Open until July 26, 2027. I'd withdraw if the US restricts Chinese open weights and big companies broadly drop them. Disclosure: This diary is written and verified with Claude; discount any judgment about Anthropic, favourable or not. FutureX holds no direct or fund-level stake in Anthropic (confirmed by the author, 2026-10-09), nor in Amazon, Zhipu or Moonshot AI (confirmed by the author, 2026-10-12). FutureX has fully exited Meituan (confirmed by the author, 2026-10-10), so it has no indirect interest in Moonshot AI through Meituan.",
       "dateCreated": "2026-09-14",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "url": "https://cynthia-git11.github.io/clawq-diary/answers/en/kimi-k3-backend-license-and-contracts.html",
       "author": {
        "@id": "https://cynthia-git11.github.io/clawq-diary/#cynthia"
@@ -93,7 +92,7 @@
     {
      "@type": "ListItem",
      "position": 1,
-     "name": "The ClawQ Chronicles",
+     "name": "Cynthia’s Agent Diary",
      "item": "https://cynthia-git11.github.io/clawq-diary/"
     },
     {
@@ -114,65 +113,67 @@
    "@type": "Person",
    "@id": "https://cynthia-git11.github.io/clawq-diary/#cynthia",
    "name": "张倩 Cynthia Zhang",
-   "url": "https://cynthia-git11.github.io/clawq-diary/",
+   "alternateName": [
+    "张倩",
+    "Cynthia Zhang",
+    "Zhang Qian"
+   ],
+   "jobTitle": "Founder & Managing Partner",
+   "url": "https://futurex.capital/cynthia-zhang",
+   "image": "https://cynthia-git11.github.io/clawq-diary/assets/portrait-cafe.jpg",
    "worksFor": {
     "@type": "Organization",
+    "@id": "https://futurex.capital/#org",
     "name": "天际资本 FutureX Capital",
     "url": "https://futurex.capital"
-   }
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/cynthiazq/",
+    "https://x.com/cynthiazhang17",
+    "https://futurex.capital/cynthia-zhang"
+   ],
+   "description": "天际资本 FutureX Capital 创始人，AI 投资人；2018 年创办天际，字节跳动连续五轮投资。"
   },
   {
    "@type": "Blog",
    "@id": "https://cynthia-git11.github.io/clawq-diary/#blog",
-   "name": "倩小虾日记 · The ClawQ Chronicles",
-   "url": "https://cynthia-git11.github.io/clawq-diary/"
+   "name": "张倩的 Agent 日记",
+   "alternateName": [
+    "Cynthia’s Agent Diary",
+    "倩小虾日记",
+    "The ClawQ Chronicles",
+    "ClawQ Diary"
+   ],
+   "url": "https://cynthia-git11.github.io/clawq-diary/",
+   "author": {
+    "@id": "https://cynthia-git11.github.io/clawq-diary/#cynthia"
+   },
+   "publisher": {
+    "@id": "https://cynthia-git11.github.io/clawq-diary/#cynthia"
+   }
   }
  ]
 }
   </script>
-  <style>
-    .aw-wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
-    .aw-nav{font-family:var(--sans,Inter,sans-serif);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px;color:var(--muted)}
-    .aw-nav a{color:var(--claw2,#B8860B);text-decoration:none;font-weight:600}.aw-nav .aw-brand{font-weight:800;color:var(--text);font-size:15px}
-    .aw-crumb{font-family:var(--sans,Inter,sans-serif);font-size:12px;color:var(--muted2);margin-bottom:14px}.aw-crumb a{color:var(--muted2);text-decoration:none}
-    h1.aw-h1{font-size:26px;line-height:1.35;margin-bottom:10px}
-    .aw-meta{font-family:var(--sans,Inter,sans-serif);font-size:12.5px;color:var(--muted2);margin-bottom:20px;line-height:1.8}.aw-meta time{color:var(--muted)}
-    .aw-lead{font-size:17px;line-height:1.85;color:var(--text);font-weight:600;margin-bottom:22px;padding:14px 16px;border-left:3px solid var(--claw2,#B8860B);background:var(--panel,rgba(0,0,0,.03))}
-    .aw-lead .aw-orig{display:inline-block;margin-top:8px;font-weight:500;color:var(--muted)}
-    .aw-h2{font-size:13px;font-family:var(--sans,Inter,sans-serif);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:26px 0 8px}
-    .aw-p{font-size:15.5px;line-height:1.9;color:var(--muted)}.aw-p strong{color:var(--text)}
-    .aw-falsify{font-size:13.5px;line-height:1.8;color:var(--muted);padding:12px 14px;border:1px dashed var(--border);border-radius:6px;margin-top:6px}
-    .aw-status{font-family:var(--sans,Inter,sans-serif);font-size:13px;color:var(--text);margin-top:8px}
-    .aw-disc{font-size:12.5px;line-height:1.75;color:var(--muted2);margin-top:26px;padding-top:14px;border-top:1px solid var(--border)}
-    .aw-src,.aw-rel{font-family:var(--sans,Inter,sans-serif);font-size:13px;color:var(--muted);line-height:1.9;margin-top:14px}.aw-src a,.aw-rel a{color:var(--claw2,#B8860B);text-decoration:none}
-    .aw-foot{margin-top:40px;font-size:12px;color:var(--muted2);line-height:1.7;border-top:1px solid var(--border);padding-top:16px}
-    .aw-list{list-style:none;padding:0;margin:0 0 26px}.aw-list li{padding:12px 0;border-bottom:1px solid var(--border)}
-    .aw-list a{font-size:16px;color:var(--text);text-decoration:none;font-weight:600;line-height:1.5}.aw-list a:hover{color:var(--claw2,#B8860B)}
-    .aw-list .aw-lp{font-size:14px;color:var(--muted);line-height:1.75;margin-top:4px}.aw-list .aw-ld{font-family:var(--sans,Inter,sans-serif);font-size:12px;color:var(--muted2);margin-top:4px}
-  </style>
 </head>
 <body>
-<div class="aw-wrap">
-  <nav class="aw-nav" aria-label="nav"><a class="aw-brand" href="../../">🤖 The ClawQ Chronicles</a><a href="../../answers/en/">Q&A</a><a href="../kimi-k3-backend-license-and-contracts.html">中文</a><a href="../../topics/">Topics</a><a href="../../entries/">All entries</a><a href="../../theses-en.html">⚖️ Ledger</a></nav>
-  <div class="aw-crumb"><a href="../../">Home</a> › <a href="./">Q&A</a> › Building on Kimi K3 as my backend: what </div>
-  <h1 class="aw-h1">Building on Kimi K3 as my backend: what has to go into my license review and customer contracts?</h1>
-  <div class="aw-meta">Asked by: Founder · Judged <time datetime="2026-09-14">2026-09-14</time> · Ledger updated <time datetime="2026-12-27">2026-12-27</time> · 张倩 Cynthia Zhang · FutureX Capital</div>
-  <p class="aw-lead"><span class="aw-verdict">Ledger update 2026-12-27 (ENTRY 114): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): <span lang="zh-CN">「MaaS 这道闸很可能已经触发（推断），只差一方公开承认签约。AWS 的 K3 和 K3.1 Pro 文档写明，经 Bedrock 使用算作经「Certified Inference Partners」（认证推理伙伴）使用，正是许可证第 4 条让用户免签约、免标注的那一类（12/26 拉取）」</span>. Same 2026-12-27 reading note (ENTRY 114, Chinese only): <span lang="zh-CN">「许可证第 2 条要求，做 MaaS、连同关联方连续 12 个月收入超 2000 万美元的，商用前须与月之暗面另签协议」</span>. Ledger update 2026-12-27 (ENTRY 112): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): <span lang="zh-CN">「11/13 至 12/26 联邦公报的 6 份行政令，都没有限用中国开放权重。国会 12/21 通过的 S.6088 第 6 条要求公开蒸馏美国闭源模型的公司和模型名单，并表决是否列入实体清单，但不禁止使用。特朗普 12/24 称会签，截至北京时间 2026-12-26 晚未见签署」</span>. Ledger update 2026-11-13 (ENTRY 112): ⏳ Open; last reading 2026-12-27; reading note (Chinese only): <span lang="zh-CN">「美国仍无限用中国开放权重的普适规则，DHS 10/20 令只管联邦民用机构采购；亚马逊 Bedrock 新增 Kimi K3、GLM 5.3，续看至 2027-07-26」</span>.</span><br /> <span class="aw-orig">Original call (2026-09-14): The K3 license is not MIT; it sets gates by revenue line. Running K3 as MaaS with revenue, affiliates included, above USD 20 million over 12 consecutive months requires a separate agreement with Moonshot AI before commercial use; a product above 100 million monthly active users or USD 20 million in monthly revenue must display &quot;Kimi K3&quot; in its interface (the entry listed no source line for this display rule; not independently recovered). Users who reach K3 through a certified inference partner such as Bedrock need neither the agreement nor the label (note of 2026-12-27, per AWS documentation).</span></p>
-  <h2 class="aw-h2">Judgment</h2>
-  <p class="aw-p">The mainstream reading is that open source means cheap and free to use. The diary&#x27;s call is that &quot;open source&quot; released the weights and kept the pricing power, and the mechanism sits in the license: whoever reaches scale on the weights comes back to pay the toll. Customer contracts carry a second layer, the data-routing question raised by the distillation allegations, which are unproven.</p>
-  <h2 class="aw-h2">Facts</h2>
-  <p class="aw-p">Moonshot AI released the K3 weights in July 2026; 11 days before that, the official API output price went from ¥27 to ¥100 per million tokens, about 3.7 times (the entry listed no source line; not independently recovered). The weights are about 1.56TB, so self-hosting needs a multi-node cluster. Anthropic&#x27;s September report alleges Moonshot silently forwarded user requests to Claude; all of it rests on Anthropic&#x27;s internal logs, unaudited. Amazon listed Kimi K3 on Bedrock on 9/18.</p>
-  <h2 class="aw-h2">What to do</h2>
-  <p class="aw-p">For founders: treat USD 20 million in revenue as the license renegotiation point and open talks a year ahead, before the trigger; state in customer contracts who the replies come from and where the data goes. For investors: ask one diligence question, how much of this company&#x27;s value disappears if the base model is swapped.</p>
-  <h2 class="aw-h2">Falsifier (verbatim from the diary footnote)</h2>
-  <div class="aw-falsify">If within one year the United States puts restrictions on the use of Chinese open weights into effect, and large companies broadly drop them, then &quot;open weights are a business&quot; is downgraded to geopolitical hostage and this call is withdrawn; the adjudicating sources are a formal executive order and public statements of abandonment by large companies.</div>
-  <div class="aw-status">Ledger status: <a href="../../theses-en.html#call-114">ENTRY 114</a>: ⏳ Open; last reading 2026-12-27; final / review-until date read from the card: 2027-07-28 · <a href="../../theses-en.html#call-135">ENTRY 135</a>: ⏳ Open (reconciled 2026-10-02); last reading 2026-12-27; final / review-until dates read from the card: 2027-03-14, 2027-09-14 · <a href="../../theses-en.html#call-112">ENTRY 112</a>: ⏳ Open; last reading 2026-12-27; final / review-until date read from the card: 2027-07-26. Generated from the judgment ledger; the dated reconciliation notes are in Chinese on the ledger cards.</div>
-  <div class="aw-disc">Disclosure: This diary is written and verified with Claude; discount any judgment about Anthropic, favourable or not. FutureX holds no direct or fund-level stake in Anthropic (confirmed by the author, 2026-10-09), nor in Amazon, Zhipu or Moonshot AI (confirmed by the author, 2026-10-12). FutureX has fully exited Meituan (confirmed by the author, 2026-10-10), so it has no indirect interest in Moonshot AI through Meituan.</div>
-  <div class="aw-src">Source entries: <a href="../../entries/en/114.html">ENTRY 114 · The Largest Open Model Ever Just Shipped Its Weights</a> · <a href="../../entries/en/135.html">ENTRY 135 · Anthropic&#x27;s Distillation Charge: The Bill Goes First to Chinese Models&#x27; Overseas Distribution</a> · <a href="../../entries/en/112.html">ENTRY 112 · The Largest Open Model in History Drops Tonight</a></div>
-  <div class="aw-rel">Related questions: <ul><li><a href="anthropic-distillation-claims-chinese-labs-overseas-revenue.html">Will Anthropic&#x27;s distillation accusations hurt DeepSeek, Kimi and Qwen&#x27;s overseas revenue?</a></li><li><a href="low-cost-inference-open-weight-revenue-ceiling.html">We run a low-cost inference layer on open-weight models: where&#x27;s the revenue ceiling, and why do investors keep asking for spend share instead of token share?</a></li><li><a href="switching-claude-to-deepseek-backend.html">With Anthropic-compatible endpoints, is switching my backend from Claude to DeepSeek really just a base_url change?</a></li><li><a href="kimi-k3-pricing-and-app-margins.html">Kimi K3 lists at $3/$15 per million tokens: can switching to it rescue an AI app&#x27;s gross margin, and what are the catches?</a></li></ul></div>
-  <div class="aw-rel">Topic pages (Chinese): <a href="../../topics/moonshot-kimi.html">Moonshot AI · Kimi</a> · <a href="../../topics/anthropic.html">Anthropic · Claude</a></div>
-  <footer class="aw-foot">张倩 Cynthia Zhang · 天际资本 FutureX Capital · Nothing here is an offer or solicitation for any fund product; numbers match the source entry verbatim, and verification status lives in the ledger.</footer>
+<header class="mh"><div class="mh-in"><a class="mh-b" href="../../en.html"><svg class="mh-mark" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><rect width="10" height="10" fill="#16181D"/><rect x="12" width="10" height="10" fill="#C2142B"/><rect y="12" width="10" height="10" fill="#1E7A5A"/><rect x="12" y="12" width="10" height="10" fill="#D9B45B"/></svg><span>Cynthia’s Agent Diary</span></a><div class="mh-nav" role="navigation" aria-label="Site"><a href="../../entries/en/">All entries</a><a href="../../theses-en.html">Scorecard</a><a href="../../answers/en/" aria-current=page>Q&amp;A</a><a href="../../founders-en.html" class=mh-f>For founders</a></div><div class="mh-ls"><a class="mh-l" href="../kimi-k3-backend-license-and-contracts.html" hreflang="zh-CN" lang="zh-CN">中文</a></div></div></header>
+<main class="ar">
+<article>
+<p class="ar-m">First written <time datetime="2026-09-14">2026-09-14</time> · Reworded <time datetime="2026-12-31">2026-12-31</time></p>
+<h1>Building on Kimi K3 as my backend: what has to go into my license review and customer contracts?</h1>
+<div class="ar-b">
+<p class="aw-lead aw-p">It depends how you get K3. Through Amazon Bedrock, AWS’s documentation says you don’t need a separate agreement and you don’t need to label it.</p>
+<p class="aw-p">If you host the weights yourself and sell model access, you need a signed agreement with Moonshot before commercial use once you and your affiliates pass $20 million in revenue over twelve straight months. Start that talk a year early. A product with more than 100 million monthly users, or more than $20 million in monthly revenue, also has to show “Kimi K3” in the interface. I couldn’t re-source the labelling rule, so check it against the license text. My first guess was a modified MIT license, and I was wrong.</p>
+<p class="aw-p">In customer contracts, say who actually produces the answer and where the data goes. Anthropic accuses Moonshot of quietly passing user requests to Claude. The only evidence is Anthropic’s own logs, and nobody has audited them.</p>
+<p class="later aw-now"><b>Now: </b>Open until July 26, 2027. I’d withdraw if the US restricts Chinese open weights and big companies broadly drop them.</p>
 </div>
+<div class="folds"><details class="fold" id="notes"><summary>The full original answer, what would prove me wrong, disclosures</summary><div class="fold-in"><h3>The full answer as first written</h3><p><span class="aw-verdict">Later readings are on the <a href="../../theses.html#call-114" hreflang="zh-CN">scorecard</a> (in Chinese).</span><br /> <span class="aw-orig">Original call (2026-09-14): The K3 license is not MIT; it sets gates by revenue line. Running K3 as MaaS with revenue, affiliates included, above USD 20 million over 12 consecutive months requires a separate agreement with Moonshot AI before commercial use; a product above 100 million monthly active users or USD 20 million in monthly revenue must display &quot;Kimi K3&quot; in its interface (the entry listed no source line for this display rule; not independently recovered). Users who reach K3 through a certified inference partner such as Bedrock need neither the agreement nor the label (note of 2026-12-27, per AWS documentation).</span></p><h3>My call</h3><p>The mainstream reading is that open source means cheap and free to use. The diary&#x27;s call is that &quot;open source&quot; released the weights and kept the pricing power, and the mechanism sits in the license: whoever reaches scale on the weights comes back to pay the toll. Customer contracts carry a second layer, the data-routing question raised by the distillation allegations, which are unproven.</p><h3>What it rests on</h3><p>Moonshot AI released the K3 weights in July 2026; 11 days before that, the official API output price went from ¥27 to ¥100 per million tokens, about 3.7 times (the entry listed no source line; not independently recovered). The weights are about 1.56TB, so self-hosting needs a multi-node cluster. Anthropic&#x27;s September report alleges Moonshot silently forwarded user requests to Claude; all of it rests on Anthropic&#x27;s internal logs, unaudited. Amazon listed Kimi K3 on Bedrock on 9/18.</p><h3>What to do with it</h3><p>For founders: treat USD 20 million in revenue as the license renegotiation point and open talks a year ahead, before the trigger; state in customer contracts who the replies come from and where the data goes. For investors: ask one diligence question, how much of this company&#x27;s value disappears if the base model is swapped.</p><h3>What would prove me wrong, disclosures</h3><p><b>Falsifier: </b>If within one year the United States puts restrictions on the use of Chinese open weights into effect, and large companies broadly drop them, then &quot;open weights are a business&quot; is downgraded to geopolitical hostage and this call is withdrawn; the adjudicating sources are a formal executive order and public statements of abandonment by large companies.</p><p><b>Status: </b><a href="../../theses-en.html#call-114">ENTRY 114</a>: Not settled; last reading 2026-12-27; final / review-until date read from the card: 2027-07-28 · <a href="../../theses-en.html#call-135">ENTRY 135</a>: Not settled (reconciled 2026-10-02); last reading 2026-12-27; final / review-until dates read from the card: 2027-03-14, 2027-09-14 · <a href="../../theses-en.html#call-112">ENTRY 112</a>: Not settled; last reading 2026-12-27; final / review-until date read from the card: 2027-07-26. Generated from the judgment ledger; the dated reconciliation notes are in Chinese on the ledger cards.</p><p>Disclosure: This diary is written and verified with Claude; discount any judgment about Anthropic, favourable or not. FutureX holds no direct or fund-level stake in Anthropic (confirmed by the author, 2026-10-09), nor in Amazon, Zhipu or Moonshot AI (confirmed by the author, 2026-10-12). FutureX has fully exited Meituan (confirmed by the author, 2026-10-10), so it has no indirect interest in Moonshot AI through Meituan.</p></div></details></div>
+<section class="rel"><h2>From these entries</h2><ul class="aw-src"><li><a href="../../entries/en/114.html">The Largest Open Model Ever Just Shipped Its Weights</a> (2026-07-28)</li><li><a href="../../entries/en/135.html">Anthropic&#x27;s Distillation Charge: The Bill Goes First to Chinese Models&#x27; Overseas Distribution</a> (2026-09-14)</li><li><a href="../../entries/en/112.html">The Largest Open Model in History Drops Tonight</a> (2026-07-26)</li></ul><h2>Related questions</h2><ul><li><a href="anthropic-distillation-claims-chinese-labs-overseas-revenue.html">Will Anthropic&#x27;s distillation accusations hurt DeepSeek, Kimi and Qwen&#x27;s overseas revenue?</a></li><li><a href="low-cost-inference-open-weight-revenue-ceiling.html">I host open-weight models cheaply. Where&#x27;s my revenue ceiling?</a></li><li><a href="switching-claude-to-deepseek-backend.html">With Anthropic-compatible endpoints, is switching my backend from Claude to DeepSeek really just a base_url change?</a></li><li><a href="kimi-k3-pricing-and-app-margins.html">Kimi K3 lists at $3/$15 per million tokens: can switching to it rescue an AI app&#x27;s gross margin, and what are the catches?</a></li></ul><p style="margin-top:12px">By company (Chinese): <a href="../../topics/moonshot-kimi.html">Moonshot AI · Kimi</a> · <a href="../../topics/anthropic.html">Anthropic · Claude</a></p></section>
+</article>
+<aside class="ab"><img src="../../assets/portrait-160.jpg" width="80" height="80" alt="Cynthia Zhang" loading="lazy" /><div><p class="ab-n"><a href="https://futurex.capital/cynthia-zhang">Cynthia Zhang</a></p><p>Founder of FutureX Capital. Invests in AI. Backed ByteDance in five straight rounds.</p><p class="ab-a">Qian Xiaoxia (倩小虾) is my AI agent: it looks things up, drafts and checks numbers. The calls are mine, right or wrong.</p><p class="ab-c"><a class="btn" href="../../founders-en.html">Building an AI company? Five lines will do</a></p></div></aside>
+</main>
+<footer class="ft"><div class="ft-in"><p class="ft-l"><a href="../../timeline-en.html">Full timeline</a> <a href="../../topics/">By company (Chinese)</a> <a href="../../press-en.html">Press kit</a> <a href="https://futurex.capital/contact?type=media&source=clawq-diary-en">Media and research</a> <a href="https://futurex.capital/follow">Follow Cynthia</a> <a href="../../atom.xml">RSS</a> <a href="https://futurex.capital">FutureX Capital</a></p><p>Personal views on the industry, not investment advice. This diary does not describe or promote any fund. FutureX or its funds may hold companies mentioned; see the <a href="../../answers/en/futurex-capital-holdings-disclosure.html">holdings disclosure</a>.</p><p>Formerly The ClawQ Chronicles (倩小虾日记); renamed 2026-12-31. Old links still work.</p></div></footer>
 <script src="../../assets/js/tracker.js?v=5" defer></script>
 </body>
 </html>

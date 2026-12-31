@@ -1,7 +1,7 @@
 {
-  "name": "倩小虾日记 · The ClawQ Chronicles",
-  "short_name": "倩小虾日记",
-  "description": "天际资本张倩的AI 投资日记（每天更新） · An AI Investing Diary by Cynthia Zhang, FutureX Capital",
+  "name": "张倩的 Agent 日记",
+  "short_name": "Agent 日记",
+  "description": "天际资本创始人张倩公开写的 AI 投资日记。判断标上日期，到期回来对账。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "/clawq-diary/",
@@ -9,68 +9,51 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#FFFFFF",
-  "theme_color": "#1357B0",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "assets/clawq-square.jpg",
+      "src": "assets/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "assets/clawq-square.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/clawq-square.jpg",
+      "src": "assets/icon-180.png",
       "sizes": "180x180",
-      "type": "image/jpeg",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ],
   "categories": [
     "business",
-    "finance",
-    "productivity"
+    "finance"
   ],
   "shortcuts": [
     {
-      "name": "最新日记 Latest Entry",
-      "short_name": "最新",
-      "description": "Jump to the latest diary entry",
-      "url": "/clawq-diary/#diary",
-      "icons": [
-        {
-          "src": "assets/clawq-square.jpg",
-          "sizes": "96x96"
-        }
-      ]
+      "name": "全部日记",
+      "short_name": "日记",
+      "url": "/clawq-diary/entries/"
     },
     {
-      "name": "致 LP · For LPs",
-      "short_name": "LP",
-      "description": "Institutional LP information center",
-      "url": "/clawq-diary/#invest",
-      "icons": [
-        {
-          "src": "assets/clawq-square.jpg",
-          "sizes": "96x96"
-        }
-      ]
+      "name": "对账",
+      "short_name": "对账",
+      "url": "/clawq-diary/theses.html"
+    },
+    {
+      "name": "写给创始人",
+      "short_name": "创始人",
+      "url": "/clawq-diary/founders.html"
     },
     {
       "name": "English",
       "short_name": "EN",
-      "description": "English version",
-      "url": "/clawq-diary/en.html",
-      "icons": [
-        {
-          "src": "assets/clawq-square.jpg",
-          "sizes": "96x96"
-        }
-      ]
+      "url": "/clawq-diary/en.html"
     }
   ]
 }

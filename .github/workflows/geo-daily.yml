@@ -39,6 +39,7 @@ jobs:
         id: opt
         run: |
           python3 scripts/geo-optimize.py > geo-report.log 2>&1 || true
+          python3 scripts/gen-home.py   # the homepages are generated from timeline*.html: rebuild after any count fix
           cat geo-report.log
           if grep -qE '判断腐烂|死锚|不一致|缺显式放行' geo-report.log; then
             echo "warns=1" >> "$GITHUB_OUTPUT"

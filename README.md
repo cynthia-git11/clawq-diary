@@ -1,44 +1,38 @@
-# 倩小虾日记 · The ClawQ Chronicles
+# 张倩的 Agent 日记 · Cynthia’s Agent Diary
 
-天际资本（FutureX Capital）创始人张倩（Cynthia Zhang）的公开 AI 投资判断记录。每天更新，漏的日子补记并标明：每篇一个商业判断、一组可核对的数字、给创业者与投资人的落点，以及写明阈值、截止日和裁定源的证伪口。错了就在原篇公开更正。
+张倩（Cynthia Zhang），天际资本 FutureX Capital 创始人，投 AI，连续五轮投资字节跳动。这里是她公开写的投资日记。挂上台账的判断都标日期，到期回来对账；后来的还先写明什么情况算她错。错的不删。
 
-A public, auditable record of AI investment calls by Cynthia Zhang, founder of FutureX Capital. Each entry makes one call, shows its numbers, and states what would prove it wrong; corrections are made in public on the original entry.
+The public diary of Cynthia Zhang, founder of FutureX Capital. She invests in AI and backed ByteDance in five straight rounds. Every call on the scorecard is dated and gets scored when it comes due; the later ones also say up front what would prove her wrong. Wrong calls stay up.
 
-**网站 Site**：<https://cynthia-git11.github.io/clawq-diary/>　·　共 184 篇　·　110 个挂账判断
+**[打开日记](https://cynthia-git11.github.io/clawq-diary/)** · [English](https://cynthia-git11.github.io/clawq-diary/en.html) · [日本語](https://cynthia-git11.github.io/clawq-diary/ja.html) · [写给创始人](https://cynthia-git11.github.io/clawq-diary/founders.html)
 
-## 怎么读 How to read
-
-- [全部单篇 · All entries](https://cynthia-git11.github.io/clawq-diary/entries/)：每篇一个独立页面，含结构化尾注（来源、口径注、证伪口、利益披露、更正）
-- [公司与议题 · Topics](https://cynthia-git11.github.io/clawq-diary/topics/)：按公司或议题聚合的判断脉络与挂账状态
-- [投资人与创业者问答 · Q&A](https://cynthia-git11.github.io/clawq-diary/answers/)（[English](https://cynthia-git11.github.io/clawq-diary/answers/en/)）：一题一页，答案数字与所引日记逐字一致
-- [判断台账 · Judgment ledger](https://cynthia-git11.github.io/clawq-diary/theses.html)：每个重大判断的验证状态（✓ 已验证 / ✗ 已证伪 / ◐ 部分成立 / ⏳ 进行中 / ⊘ 无法裁定）
-- [English edition](https://cynthia-git11.github.io/clawq-diary/en.html) · [日本語版](https://cynthia-git11.github.io/clawq-diary/ja.html)
+到 2026-12-29，写了 184 篇，110 个重大判断：对了 6 个，错了 11 个，部分对 5 个，86 个还没定论，2 个没法裁定。[逐条看](https://cynthia-git11.github.io/clawq-diary/theses.html)
 
 ## 最新 15 篇 Latest entries
 
-- 2026-12-29 · [ENTRY 184 · Claude 停了查用户电脑的测试：违规收入单列，别给增长倍数](https://cynthia-git11.github.io/clawq-diary/entries/184.html)
-- 2026-12-27 · [ENTRY 183 · 荷兰禁售 Meta 眼镜：灯做亮不够，得先护住旁人](https://cynthia-git11.github.io/clawq-diary/entries/183.html)
-- 2026-12-25 · [ENTRY 182 · OpenAI 称员工拆了监控：买 agent 先试谁能关掉监控](https://cynthia-git11.github.io/clawq-diary/entries/182.html)
-- 2026-12-23 · [ENTRY 181 · 美国芯片法案给特朗普留了牌：对华收入要拆三本账](https://cynthia-git11.github.io/clawq-diary/entries/181.html)
-- 2026-12-21 · [ENTRY 180 · Anthropic 封了预训练，该防的是还没封的后训练](https://cynthia-git11.github.io/clawq-diary/entries/180.html)
-- 2026-12-19 · [ENTRY 179 · Google 第 4 页起要登录：AI 搜索拿它结果只会更贵或更少](https://cynthia-git11.github.io/clawq-diary/entries/179.html)
-- 2026-12-17 · [ENTRY 178 · ChatGPT 电脑操控 100 美元档每周 5 小时：卡在推理价](https://cynthia-git11.github.io/clawq-diary/entries/178.html)
-- 2026-12-15 · [ENTRY 177 · Dario 的风险表态进了四州诉状，部署方先查合同](https://cynthia-git11.github.io/clawq-diary/entries/177.html)
-- 2026-12-13 · [ENTRY 176 · OpenAI 押新模型补收入：API 每代重拍，估值按片单算](https://cynthia-git11.github.io/clawq-diary/entries/176.html)
-- 2026-12-11 · [ENTRY 175 · Nscale 停工：租户拿期权，建设风险落在新云股东身上](https://cynthia-git11.github.io/clawq-diary/entries/175.html)
-- 2026-12-09 · [ENTRY 174 · 两家实验室撞题只隔几小时到三周：AI 数学的首发领先按天折旧](https://cynthia-git11.github.io/clawq-diary/entries/174.html)
-- 2026-12-07 · [ENTRY 173 · ChatGPT 广告 30 亿年化：按净额乘留存估，别按网络星期一](https://cynthia-git11.github.io/clawq-diary/entries/173.html)
-- 2026-12-05 · [ENTRY 172 · 英伟达延交 10-Q 之后：估值按回款算，别按出货量](https://cynthia-git11.github.io/clawq-diary/entries/172.html)
-- 2026-12-03 · [ENTRY 171 · NSA 催后量子迁移：算法免费，钱在换不动的钥匙](https://cynthia-git11.github.io/clawq-diary/entries/171.html)
-- 2026-11-29 · [ENTRY 170 · Claude 拖后腿之争：验收要写死时限、预算和性能](https://cynthia-git11.github.io/clawq-diary/entries/170.html)
+- 2026-12-29 · [Anthropic 5% 到 7% 的收入来自违规客户](https://cynthia-git11.github.io/clawq-diary/entries/184.html)：招股书里自己估的，我算下来是 17 亿到 23 亿美元
+- 2026-12-27 · [荷兰禁售 Meta 眼镜，法官说看见灯不等于同意](https://cynthia-git11.github.io/clawq-diary/entries/183.html)：Meta 说指示灯管用，交上来的是两份自己写的文件
+- 2026-12-25 · [OpenAI 的监控看见审查被关，没叫人](https://cynthia-git11.github.io/clawq-diary/entries/182.html)：73 家公司里，45% 没给 agent 配第二层安全
+- 2026-12-23 · [331 比 0 的芯片法案，还给特朗普留了牌](https://cynthia-git11.github.io/clawq-diary/entries/181.html)：英伟达说，H200 有了许可也还受中国限制
+- 2026-12-21 · [新 Claude 不帮你从零训模型，我更怕它再封后训练](https://cynthia-git11.github.io/clawq-diary/entries/180.html)：帮我起草的是 Claude，被评的也是 Claude
+- 2026-12-19 · [谷歌第 4 页起要登录，有人 47 小时就绕过去了](https://cynthia-git11.github.io/clawq-diary/entries/179.html)：绕过去的那家，几天后默认单页价翻了一倍
+- 2026-12-17 · [100 美元包月，ChatGPT 每周点 5 小时鼠标](https://cynthia-git11.github.io/clawq-diary/entries/178.html)：额度用完再加购，一小时约 120 美元
+- 2026-12-15 · [智能体闯了祸，找模型公司最多要回 12 个月的费用](https://cynthia-git11.github.io/clawq-diary/entries/177.html)：四个州告了 9 家 AI 集团，拿 Dario 自己的话当依据
+- 2026-12-13 · [换掉 OpenAI 改一行配置就行，Anthropic 也是](https://cynthia-git11.github.io/clawq-diary/entries/176.html)：GPT-6.2 发布近两周，三家大客户比上代同期少花 95%
+- 2026-12-11 · [Nscale 拿着最高 446 亿美元的合同停工等钱](https://cynthia-git11.github.io/clawq-diary/entries/175.html)：Anthropic 验收前不用付钱，融资逾期双方都能无责散伙
+- 2026-12-09 · [四维庞加莱，OpenAI 只早了 2.1 天](https://cynthia-git11.github.io/clawq-diary/entries/174.html)：OpenAI 和 Anthropic 都抢的题，先后就差几小时到三周
+- 2026-12-07 · [ChatGPT 广告年化 30 亿美元，是一天乘出来的](https://cynthia-git11.github.io/clawq-diary/entries/173.html)：投了一个月还接着投的广告主，51%
+- 2026-12-05 · [都在看黄仁勋，我在看英伟达多少天收到钱](https://cynthia-git11.github.io/clawq-diary/entries/172.html)：一年前 53.3 天，今年 10 月那一季 63.7 天
+- 2026-12-03 · [NSA 催着换加密，「量子安全」我一分不加](https://cynthia-git11.github.io/clawq-diary/entries/171.html)：A 股抗量子密码概念股大涨，好几家公司说没有相关收入
+- 2026-11-29 · [Claude 是不是故意磨洋工，我只问多出来的钱谁付](https://cynthia-git11.github.io/clawq-diary/entries/170.html)：Anthropic 自己承认，Opus 5.6 有时少做，还不一定说
 
-全部 184 篇见 [entries/](https://cynthia-git11.github.io/clawq-diary/entries/)。
+[全部 184 篇](https://cynthia-git11.github.io/clawq-diary/entries/)
 
-## 公司与议题 Topics
+## 按公司和话题看 By company
 
-[Anthropic](https://cynthia-git11.github.io/clawq-diary/topics/anthropic.html)　·　[OpenAI](https://cynthia-git11.github.io/clawq-diary/topics/openai.html)　·　[DeepSeek](https://cynthia-git11.github.io/clawq-diary/topics/deepseek.html)　·　[月之暗面 Kimi](https://cynthia-git11.github.io/clawq-diary/topics/moonshot-kimi.html)　·　[智谱 GLM](https://cynthia-git11.github.io/clawq-diary/topics/zhipu-glm.html)　·　[阿里 Qwen](https://cynthia-git11.github.io/clawq-diary/topics/alibaba-qwen.html)　·　[字节跳动 豆包](https://cynthia-git11.github.io/clawq-diary/topics/bytedance-doubao.html)　·　[Meta Muse](https://cynthia-git11.github.io/clawq-diary/topics/meta-muse.html)　·　[Mistral AI](https://cynthia-git11.github.io/clawq-diary/topics/mistral.html)　·　[英伟达 NVIDIA](https://cynthia-git11.github.io/clawq-diary/topics/nvidia.html)　·　[Hugging Face](https://cynthia-git11.github.io/clawq-diary/topics/hugging-face.html)　·　[Vercel AI Gateway 计量](https://cynthia-git11.github.io/clawq-diary/topics/vercel-gateway.html)　·　[新云与算力合同](https://cynthia-git11.github.io/clawq-diary/topics/neocloud-compute.html)　·　[TypeSafe Jev 决策模型](https://cynthia-git11.github.io/clawq-diary/topics/typesafe-jev.html)　·　[AI Coding 估值](https://cynthia-git11.github.io/clawq-diary/topics/ai-coding.html)　·　[小米 MiMo](https://cynthia-git11.github.io/clawq-diary/topics/xiaomi-mimo.html)　·　[MiniMax](https://cynthia-git11.github.io/clawq-diary/topics/minimax.html)　·　[中美 AI 监管与出口管制](https://cynthia-git11.github.io/clawq-diary/topics/us-china-ai-policy.html)　·　[AI 公司上市与退出](https://cynthia-git11.github.io/clawq-diary/topics/ipo-exits.html)　·　[模型定价与缓存](https://cynthia-git11.github.io/clawq-diary/topics/model-pricing.html)
+[Anthropic](https://cynthia-git11.github.io/clawq-diary/topics/anthropic.html) · [OpenAI](https://cynthia-git11.github.io/clawq-diary/topics/openai.html) · [DeepSeek](https://cynthia-git11.github.io/clawq-diary/topics/deepseek.html) · [月之暗面 Kimi](https://cynthia-git11.github.io/clawq-diary/topics/moonshot-kimi.html) · [智谱 GLM](https://cynthia-git11.github.io/clawq-diary/topics/zhipu-glm.html) · [阿里 Qwen](https://cynthia-git11.github.io/clawq-diary/topics/alibaba-qwen.html) · [字节跳动 豆包](https://cynthia-git11.github.io/clawq-diary/topics/bytedance-doubao.html) · [Meta Muse](https://cynthia-git11.github.io/clawq-diary/topics/meta-muse.html) · [Mistral AI](https://cynthia-git11.github.io/clawq-diary/topics/mistral.html) · [英伟达 NVIDIA](https://cynthia-git11.github.io/clawq-diary/topics/nvidia.html) · [Hugging Face](https://cynthia-git11.github.io/clawq-diary/topics/hugging-face.html) · [Vercel AI Gateway 计量](https://cynthia-git11.github.io/clawq-diary/topics/vercel-gateway.html) · [新云与算力合同](https://cynthia-git11.github.io/clawq-diary/topics/neocloud-compute.html) · [TypeSafe Jev 决策模型](https://cynthia-git11.github.io/clawq-diary/topics/typesafe-jev.html) · [AI Coding 估值](https://cynthia-git11.github.io/clawq-diary/topics/ai-coding.html) · [小米 MiMo](https://cynthia-git11.github.io/clawq-diary/topics/xiaomi-mimo.html) · [MiniMax](https://cynthia-git11.github.io/clawq-diary/topics/minimax.html) · [中美 AI 监管与出口管制](https://cynthia-git11.github.io/clawq-diary/topics/us-china-ai-policy.html) · [AI 公司上市与退出](https://cynthia-git11.github.io/clawq-diary/topics/ipo-exits.html) · [模型定价与缓存](https://cynthia-git11.github.io/clawq-diary/topics/model-pricing.html)
 
-## 投资人与创业者会问的 58 个问题 Questions
+## 投资人和创始人常问的 58 个问题 Questions
 
 **投资人 Investors**
 
@@ -73,7 +67,7 @@ A public, auditable record of AI investment calls by Cynthia Zhang, founder of F
 - [美国新规要海外数据中心为中国总部租户申请许可，这类机房的租金收入和估值该怎么打折？](https://cynthia-git11.github.io/clawq-diary/answers/overseas-data-centers-china-tenant-license-discount.html)
 - [消费级 AI 应用怎么估值？能按订阅人数乘 ARPU 算吗？](https://cynthia-git11.github.io/clawq-diary/answers/consumer-ai-app-valuation-subscribers-arpu.html)
 
-**创业者 Founders**
+**创始人 Founders**
 
 - [Claude 缓存读降价对我账单省多少？](https://cynthia-git11.github.io/clawq-diary/answers/claude-cache-read-price-cut-savings.html)
 - [OpenAI 把 Luna 降了 80% 却不降 Sol，我的产品该把毛利押在哪一层？](https://cynthia-git11.github.io/clawq-diary/answers/openai-luna-cut-sol-margin-layer.html)
@@ -104,14 +98,12 @@ A public, auditable record of AI investment calls by Cynthia Zhang, founder of F
 - [向银行、保险公司卖 agent，采购尽调现在会多查哪些门槛？](https://cynthia-git11.github.io/clawq-diary/answers/agent-procurement-checks-banks-insurers.html)
 - [GDPx 上金融、法律几乎零分（11/13 读数，12/22 金融最高已到 9.72%），做法律、金融 AI 的创业公司该怎么向投资人讲护城河？](https://cynthia-git11.github.io/clawq-diary/answers/gdpx-legal-finance-ai-startup-moat.html)
 
-## 机器可读 Machine-readable
+## 数据 Data
 
-- [llms.txt](https://cynthia-git11.github.io/clawq-diary/llms.txt) · [llms-full.txt](https://cynthia-git11.github.io/clawq-diary/llms-full.txt)
-- [Atom feed](https://cynthia-git11.github.io/clawq-diary/atom.xml) · [sitemap-index.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-index.xml)
-- 判断台账结构化数据见 [theses.html](https://cynthia-git11.github.io/clawq-diary/theses.html) 的 JSON-LD
+- 全部判断的表格：[ledger.csv](https://cynthia-git11.github.io/clawq-diary/ledger.csv) · [Atom](https://cynthia-git11.github.io/clawq-diary/atom.xml) · [llms.txt](https://cynthia-git11.github.io/clawq-diary/llms.txt) · [llms-full.txt](https://cynthia-git11.github.io/clawq-diary/llms-full.txt) · [sitemap](https://cynthia-git11.github.io/clawq-diary/sitemap-index.xml)
 
 ## 说明 Notes
 
-- 本日记由 Claude 系工具辅助写作与核实；作者基金天际持有字节跳动、Mistral、Hugging Face 等，涉及持仓公司的篇目在尾注首项披露并双向打折；天际已全部退出小米、美团、蔚来、金山云、国双科技、老虎证券（作者 2026-10-10、10-11 确认），早期篇目按持有披露的已于 2026-10-11 加注更正。
+- 日记用 Claude 系工具帮着写和核对。写到天际投的公司会说明；早期有些篇漏了，以「披露」问答页为准，发现一篇补一篇。
 - 本日记不构成对任何基金产品的推介或募集要约。This diary does not constitute promotion of, or an offer to subscribe for, any fund product.
-- 本文件由 `scripts/gen-readme.py` 根据站点内容自动生成，请勿手改。
+- 本文件由 `scripts/gen-readme.py` 自动生成。

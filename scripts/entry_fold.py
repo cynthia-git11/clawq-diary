@@ -6,7 +6,7 @@ A reader sees the title, date, body and quote; the footnote (利益披露｜来�
 <details class="entry-fold"> right after the quote. The footnote markup itself is never touched: the <div class="entry-foot">
 is wrapped as it is, byte for byte, so crawlers and no-JS readers keep the full text (a closed <details> is in the DOM).
 
-  fold_hub(index_html)   → (html, n): wrap every <div class="entry-foot"> in index.html; idempotent — an existing wrapper is
+  fold_hub(index_html)   → (html, n): wrap every <div class="entry-foot"> in timeline.html; idempotent — an existing wrapper is
                            taken off first and put back with a freshly computed label, so a footnote that gains a segment
                            (a correction, a 补记) gets the right label on the next run
   label(foot_html)       → the summary text: the segment kinds present, in LABEL_ORDER, at most three (「利益披露 · 来源 · 证伪口」),
@@ -15,9 +15,9 @@ is wrapped as it is, byte for byte, so crawlers and no-JS readers keep the full 
   ordered(items)         → foot_items with the 利益披露 segment first (the reading order inside the fold; the source order is kept
                            in the HTML)
 
-gen-entry-pages.py applies fold_hub to index.html before it reads the entry blocks (buildN.py writes the bare footnote and runs
+gen-entry-pages.py applies fold_hub to timeline.html before it reads the entry blocks (buildN.py writes the bare footnote and runs
 gen-entry-pages.py right after), so the single pages carry the same wrapper. The look and the client-side segment labels live in
-index.html's head (<style id="reader-css">, <script id="reader-js">) and in gen-entry-pages.py's page CSS.
+timeline.html's head (<style id="reader-css">, <script id="reader-js">) and in gen-entry-pages.py's page CSS.
 Deterministic, no I/O. Not a CLI."""
 import re, html
 
@@ -74,7 +74,7 @@ def wrap(s):
     return FOOT_RE.subn(one, s)
 
 def fold_hub(s):
-    """index.html → (index.html with every footnote folded, number of footnotes)"""
+    """timeline.html → (timeline.html with every footnote folded, number of footnotes)"""
     base = unwrap(s)
     out, n = wrap(base)
     return out, n

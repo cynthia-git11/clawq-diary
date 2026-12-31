@@ -9,7 +9,7 @@ GEO 每日优化器 · geo-optimize.py
      对齐到最新一篇的日期——只在确有偏差时改，改了就返回码 10 让 CI 提交。
   B. 判断腐烂守卫（本日记 GEO 命根子「喂给世界永远是 HEAD」）：
      扫 DECAY_RULES 里已被公开修正的旧数字/旧说法，若出现在「活」carrier
-     （llms.txt / index.html 的 FAQ+ItemList+置顶卡，而非归档快照）里就告警。
+     （llms.txt / timeline.html 的 FAQ+ItemList+置顶卡，而非归档快照）里就告警。
      B 的规则 2026-11-21 起自动并入 data/ledger.json 的撤回原话 / 判错分项；index / en / ja 的 FAQ 答案逐条整段判。
   C. 体检：死锚（#entry-N 指向不存在的条目）、篇数计数跨 carrier 一致、
      AI 爬虫清单是否覆盖 2026 主力 bot、最新一篇是否已进 FAQ、判断台账派生文件同步、
@@ -28,7 +28,7 @@ def wr(p, s): io.open(os.path.join(ROOT, p), "w", encoding="utf-8").write(s)
 
 warns, fixes, notes = [], [], []
 
-idx = rd("index.html")
+idx = rd("timeline.html")
 
 # ── 最新一篇：id 取最大、日期取该篇 @graph datePublished ──────────────
 ids = sorted(set(int(x) for x in re.findall(r'id="entry-(\d+)"', idx)))
@@ -39,13 +39,14 @@ if not m:
     latest_date = "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
 else:
     latest_date = m.group(1)
-dm = re.search(r"<title>倩小虾日记 · Day (\d+)", idx)
+dm = re.search(r'<div id="entry-%d"[^>]*>\s*<div class="entry-date">[^<]*?Day (\d+)' % latest, idx)
 title_day = int(dm.group(1)) if dm else None
 
 # ── A. 新鲜度自动修：核心页 sitemap lastmod 对齐最新日期 ───────────────
 CORE = ["https://cynthia-git11.github.io/clawq-diary/",
         "https://cynthia-git11.github.io/clawq-diary/en.html",
         "https://cynthia-git11.github.io/clawq-diary/ja.html",
+        "https://cynthia-git11.github.io/clawq-diary/timeline.html", "https://cynthia-git11.github.io/clawq-diary/timeline-en.html", "https://cynthia-git11.github.io/clawq-diary/timeline-ja.html",
         "https://cynthia-git11.github.io/clawq-diary/theses.html"]
 if latest_date:
     sm = rd("sitemap.xml")
@@ -62,7 +63,7 @@ if latest_date:
 
 # ── A2. 新鲜度自动修：hub Blog.dateModified 与「N 篇真实判断」计数对齐最新一篇 ─────
 if latest_date:
-    h = rd("index.html"); h0 = h
+    h = rd("timeline.html"); h0 = h
     try:
         bi = h.index('"@type": "Blog"'); bj = h.index('"dateModified": "', bi); bk = h.index('"', bj + len('"dateModified": "'))
         cur = h[bj + len('"dateModified": "'):bk]
@@ -70,12 +71,10 @@ if latest_date:
         if cur[:10] < latest_iso[:10]: h = h[:bj] + '"dateModified": "' + latest_iso + h[bk:]
     except ValueError:
         pass
-    n_entries = len(re.findall(r'<div id="entry-(\d+)"', h))
-    h = re.sub(r"\d+ 篇真实判断与公开复盘", f"{n_entries} 篇真实判断与公开复盘", h)
     if h != h0:
-        wr("index.html", h); fixes.append("index.html Blog.dateModified / 篇数计数已对齐最新一篇")
+        wr("timeline.html", h); fixes.append("timeline.html Blog.dateModified / 篇数计数已对齐最新一篇")
 
-# ── A3. 新鲜度自动修：buildN 不改的 Day / 篇数锚点对齐 index.html（2026-10-02 起 press；2026-11-21 起改用
+# ── A3. 新鲜度自动修：buildN 不改的 Day / 篇数锚点对齐 timeline.html（2026-10-02 起 press；2026-11-21 起改用
 #    scripts/hub_sync.py 的同一张锚点表，与 gen-ledger.py 共用：en hero「DAY N」、en「Public entries written」、
 #    index/ja FAQ 里带日期的篇数、theses 导语、press / press-en 的 Day 与篇数、en/ja Blog.dateModified）────
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -83,7 +82,7 @@ sys.dont_write_bytecode = True   # no scripts/__pycache__ for geo-daily.yml's `g
 import hub_sync as HS
 if latest_date:
     try:
-        _site = HS.site_state(rd("index.html"))
+        _site = HS.site_state(rd("timeline.html"))
         for pf in HS.COUNT_RULES:
             if not os.path.exists(os.path.join(ROOT, pf)): continue
             s0 = rd(pf); s1, ch, _miss = HS.sync_counts(pf, s0, _site)
@@ -100,12 +99,12 @@ if latest_date:
 DECAY_RULES = [
     # ENTRY 114 更正了 ENTRY 112 的数：K3 API 涨幅 2.1→3.7 倍
     {"token": "2.1 倍", "why": "ENTRY 114 更正 K3 API 涨幅为约原价 3.7 倍",
-     "fix": ["3.7", "更正", "已修正"], "live": ["llms.txt", "index.html"]},
+     "fix": ["3.7", "更正", "已修正"], "live": ["llms.txt", "timeline.html"]},
     {"token": "~2.1x", "why": "ENTRY 114 corrected the K3 API rise to ~3.7x the old price",
-     "fix": ["3.7"], "live": ["en.html"]},
+     "fix": ["3.7"], "live": ["timeline-en.html"]},
     # 2026-11-13 对账：ENTRY 140 ◐，「接钱的是 Kimi K3 与 OpenAI」不准（FAQ 原句换了说法，原文不改，靠对账指针）
     {"token": "接钱的是标价 $3/$15 的 Kimi K3", "why": "ENTRY 140 ◐ 部分成立，接钱的不是 Kimi K3 与 OpenAI",
-     "fix": ["theses.html#call-140"], "live": ["index.html"]},
+     "fix": ["theses.html#call-140"], "live": ["timeline.html"]},
 ]
 # 2026-11-21 起自动并入 data/ledger.json：每条 ✗ 的撤回原话（retracted）与对账判错的分项原话（subclaim_judged_wrong）。
 # FAQ 答案里出现即须带 gen-ledger.py（scripts/hub_sync.py）写的对账指针 theses.html#call-N。
@@ -116,12 +115,12 @@ try:
             if _c.get(_k):
                 DECAY_RULES.append({"token": _c[_k], "why": "ENTRY %d %s（判断台账 theses.html#call-%d）" % (_c["entry"], _lab, _c["entry"]),
                                     "fix": ["theses.html#call-%d" % _c["entry"], "theses-en.html#call-%d" % _c["entry"]],
-                                    "live": ["llms.txt", "index.html", "en.html", "ja.html"]})
+                                    "live": ["llms.txt", "timeline.html", "timeline-en.html", "timeline-ja.html"]})   # the homepages show every call next to its current status, so a retracted wording there is already marked
 except (FileNotFoundError, ValueError, KeyError):
     pass
 def answer_surface(fp):
     """腐烂守卫只查「答案面」——真正会被 AI 当 HEAD 直接引用的，返回 [(文本, 是否整段判)]：
-    llms.txt 全量（prose 索引/最新日记/判断台账，按 token 前后 80 字判）；index.html / en.html / ja.html 取
+    llms.txt 全量（prose 索引/最新日记/判断台账，按 token 前后 80 字判）；timeline.html / timeline-en.html / timeline-ja.html 取
     FAQPage 的每条答案（整条答案算一段：对账指针写在答案末尾）+ 置顶卡。
     刻意排除 ItemList/@graph 的 per-entry 描述与 timeline 正文——那些是各条目的存档快照，
     HEAD 由最新条目自带的更正 + theses ✗ + llms 台账承载（本站「不改原文、喂 HEAD」模型）。"""
@@ -156,7 +155,7 @@ try:
     import json as _json, html as _html
     _L = _json.load(io.open(os.path.join(ROOT, "data/ledger.json"), encoding="utf-8"))
     _ov = _json.load(io.open(os.path.join(ROOT, "data/ledger-overrides.json"), encoding="utf-8")).get("faq_calls")
-    _idx = rd("index.html")
+    _idx = rd("timeline.html")
     _plain = lambda p: re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", rd(p)))).strip() if os.path.exists(os.path.join(ROOT, p)) else None
     _num, _ = HS.number_fixes(_plain)
     for fp in HS.LANG:
@@ -179,7 +178,7 @@ except FileNotFoundError:
 
 # ── C1. 死锚：任何 #entry-N 引用都必须指向存在的条目 ─────────────────
 idset = set(ids)
-for fp in ["index.html", "theses.html", "en.html", "ja.html"]:
+for fp in ["timeline.html", "theses.html", "timeline-en.html", "timeline-ja.html", "index.html", "en.html", "ja.html"]:
     try:
         refs = set(int(x) for x in re.findall(r"#entry-(\d+)", rd(fp)))
         dead = sorted(refs - idset)
@@ -188,27 +187,16 @@ for fp in ["index.html", "theses.html", "en.html", "ja.html"]:
     except FileNotFoundError:
         pass
 
-# ── C2. 篇数计数跨 carrier 一致（今天就踩过「114篇」漏改）──────────────
-count_claims = {}
-_ti = idx.find('<div class="timeline"'); _head = idx[:_ti] if _ti > 0 else idx  # timeline 前取计数，避开历史条目正文
-for label, pat, src in [
-    ("index 篇stat", r'claw-text">(\d+)篇', _head),
-    ("index mag篇", r"已写 (\d+) 篇", _head),
-    ("index meta篇", r'name="description" content="[^"]*?(\d+) 篇真实判断', _head),
-    ("en entries", r"Read all (\d+) entries", None),
-    ("en foot", r"· (\d+) entries · updated", None),
-    ("ja entries", r"(\d+)エントリーをすべて読む", None),
-]:
-    try:
-        text = src if src is not None else rd("en.html" if label.startswith("en") else "ja.html")
-        for v in set(re.findall(pat, text)):
-            count_claims.setdefault(int(v), []).append(label)
-    except FileNotFoundError:
-        pass
-if len(count_claims) > 1:
-    warns.append("篇数计数不一致：" + " / ".join("%d(%s)" % (k, ",".join(v)) for k, v in sorted(count_claims.items())))
-elif count_claims and latest not in count_claims:
-    notes.append("篇数=%s、最新条目=entry-%d（若非连续编号可忽略）" % (list(count_claims)[0], latest))
+# ── C2. 篇数计数跨页面一致（锚点表在 scripts/hub_sync.py；A3 已对齐，这里只报对不齐的）──────────
+try:
+    _site = HS.site_state(rd("timeline.html"))
+    for pf in HS.COUNT_RULES:
+        if os.path.exists(os.path.join(ROOT, pf)):
+            _s1, _ch, _miss = HS.sync_counts(pf, rd(pf), _site)
+            if _ch: warns.append("篇数计数不一致：%s（%s）" % (pf, "、".join(_ch)))
+            if _miss: notes.append("计数锚点没找到：%s（%s）" % (pf, "、".join(_miss)))
+except ValueError as _e:
+    warns.append("篇数计数检查跳过：" + str(_e))
 
 # ── C3. AI 爬虫清单覆盖 2026 主力 bot ───────────────────────────────
 AI_BOTS_2026 = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User",
@@ -268,7 +256,7 @@ try:
     _ST = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}
     want = {}
     for _c in re.split(r'(?=<div class="call"[^>]*>)', rd("theses.html"))[1:]:
-        _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
+        _n = re.search(r'<div class="claim"><a href="(?:(?:index|timeline)\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
         if _n and _b: want[int(_n.group(1))] = _ST[_b.group(1)]
     off, badld = [], []
     for fp in sorted(_glob.glob(os.path.join(ROOT, "entries", "*.html")) + _glob.glob(os.path.join(ROOT, "entries", "en", "*.html"))):

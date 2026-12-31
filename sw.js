@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────────
- * 倩小虾日记 · Service Worker v3.3
+ * 张倩的 Agent 日记 · Service Worker
  *
  * 策略：
  *   · HTML 页面：network-first（保证读到当天最新日记），网络挂掉再退到缓存
@@ -10,7 +10,7 @@
  *        Cloudflare/自定义域下是 /，两边都兼容。
  * ───────────────────────────────────────────────────────────────── */
 
-const VERSION = 'v4.6';
+const VERSION = 'v7.0';
 const STATIC_CACHE = `clawq-static-${VERSION}`;
 const RUNTIME_CACHE = `clawq-runtime-${VERSION}`;
 
@@ -21,15 +21,8 @@ const PRECACHE = [
   './en.html',
   './ja.html',
   './manifest.json',
-  './atom.xml',
-  './sitemap.xml',
-  './assets/css/main.css',
-  './assets/js/app.js',
-  './assets/logo-clawq.png',
-  './assets/qianxiaxia.png',
-  './assets/portrait-studio.jpeg',
-  './assets/clawq-banner.jpg',
-  './assets/clawq-square.jpg',
+  './assets/css/diary.css',
+  './assets/portrait-160.jpg',
 ];
 
 // 允许 cache-first 的字体 CDN

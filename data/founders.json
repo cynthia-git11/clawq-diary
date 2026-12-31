@@ -1,0 +1,228 @@
+{
+ "zh": {
+  "title": "创始人来信，先写五句话就够",
+  "intro": [
+   "我是张倩，2018 年办了天际资本，字节跳动连投五轮。一百多家机构没投的耳机，我们投了。国内做 3D 生成的公司，我们很早就几乎扫过一遍，却没跟紧。我会看对，也会看漏，所以别猜我爱听什么，用五句话把公司说清楚就行。",
+   "天际投 AI、硬科技、新能源和医疗，从天使轮到上市前，亚洲和美国都投。填个表就行。信先到公司的公共邮箱，保密的东西等见面再说。"
+  ],
+  "letter": [
+   {
+    "ask": "你在做什么，一句话，外行也听得懂",
+    "example": "举例，非真实公司：我们做一个替冷库值夜班的 AI，盯温度、盯门、盯压缩机，能处理的先处理，处理不了再叫人。"
+   },
+   {
+    "ask": "谁在用，用了以后走没走",
+    "example": "举例，非真实公司：11 座冷库在付钱，最早的 4 座用到第九个月，走掉过 1 座，因为我们装传感器拖了三周。"
+   },
+   {
+    "ask": "眼下最要紧的那个数，只写一个",
+    "example": "举例，非真实公司：每晚叫醒人的次数，从 7 次降到了 1 次，要降到两晚 1 次，客户才敢撤夜班。"
+   },
+   {
+    "ask": "先卖给哪个市场，你自己在不在那儿",
+    "example": "举例，非真实公司：先卖泰国和越南的水产冷库，我每个月有十天在那边，美国明年再说。"
+   },
+   {
+    "ask": "为什么是现在，你缺什么",
+    "example": "举例，非真实公司：小模型今年能在冷库的旧电脑上跑了，断网也不怕。我缺三个驻场工程师的工资，还缺一个熟悉泰国水产圈的人带路。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "十年以后，这个问题还在吗？",
+    "why": "AI 跑得太快，今天的麻烦明年模型可能顺手就解决了，我只想押十年后还有人头疼的。"
+   },
+   {
+    "q": "这件事，客户非解决不可吗？",
+    "why": "客户夸一句「不错」很容易，我想知道没有你会出什么事。"
+   },
+   {
+    "q": "为什么是你们？",
+    "why": "一个方向谁也占不了太久，我想听你们比别人早看见了什么。"
+   },
+   {
+    "q": "为什么是现在？",
+    "why": "时机不对，再好的团队也是干等，所以请讲清楚去年做不成的事，今年为什么能做。"
+   }
+  ],
+  "turnoffs": [
+   "说要做美国市场，创始人自己一年才去一次，或者干脆只派同事去。创始人出海踩的坑，我见过最大的就是这个。",
+   "创业一年多了，还拿不出 demo。我碰到过，这样的很难投。AI 这一行，一个月的变化顶得上互联网时代半年，等不起。",
+   "技术讲得很细，谁付钱一句没提。2015 到 2016 年我看了上百家 AI 公司，一家没投，就因为看不出谁会买单、用在哪里。"
+  ],
+  "stories": [
+   {
+    "title": "记者愣了半天的那句话",
+    "text": "2018 年我对一位记者说，我最看好的公司是字节，它会超过百度，对方愣了半天。当时有人说，百度和腾讯分分钟能把它干掉。字节我们连投了五轮，现在还是股东。所以今天你信里写「大厂也在做」，我不会因为这一句就放下。",
+    "source_label": "2026 年 10 月 4 日直播回放，1 小时 51 分处",
+    "source_url": "https://www.youtube.com/watch?v=5qLfjUpyx1k&t=6660s"
+   },
+   {
+    "title": "一百多家机构没投的耳机",
+    "text": "未来智能做 AI 办公耳机，是天际投的公司。2022 年团队刚创业，找了一百多家机构没人投，有人说手机厂商随便就能做，我们内部也争执不下。最后我们独家领投，因为在我这儿，有人天天用，比用户数量要紧。",
+    "source_label": "虎嗅专访，2025 年 9 月（快科技转载）",
+    "source_url": "https://news.mydrivers.com/1/1072/1072961.htm"
+   },
+   {
+    "title": "没有技术背景的导演",
+    "text": "天际投过一家公司，创始人原本是导演，没有技术背景，但在 AI 视频里泡了两年，各大平台都在用。是不是科班我不在意，可聊的时候我会问几个 AI 技术问题，一问三不知的，多半谈不下去。公司名字我受访时没提，这里也不提。",
+    "source_label": "虎嗅专访，2025 年 9 月（快科技转载）",
+    "source_url": "https://news.mydrivers.com/1/1072/1072961.htm"
+   }
+  ],
+  "reads": [
+   {
+    "n": 98,
+    "why": "BP 里写 ARR 之前先对一遍，你写的是真能续下去的收入，是最好那个月乘 12，还是签了没上线的合同。"
+   },
+   {
+    "n": 13,
+    "why": "我们看 Agent 项目，三个月老在问会不会死，很少问活下来能多大。后来内部立项的第一张图改画天花板，你的 deck 也可以从这张开始。"
+   },
+   {
+    "n": 177,
+    "why": "去翻你和模型厂的合同。按 Anthropic 和 OpenAI 的标准条款，知识产权以外的损失，一般最多拿回过去 12 个月付的费用。"
+   },
+   {
+    "n": 164,
+    "why": "转给你的 CTO。会话中途换模型，上下文要重读一遍，按 GPT-6.2 的定价，我算下来单价约是不换的 25 倍。"
+   },
+   {
+    "n": 157,
+    "why": "做法律、金融 AI 的，靠「模型做不到」能撑多久？一套公开测试里，金融题最高通过率 11 月是 2.78%，12 月 22 日到了 9.72%，法律题还只有 1.67%。"
+   }
+  ],
+  "send": {
+   "form_label": "写给天际",
+   "form_url": "https://futurex.capital/contact?type=founder&source=clawq-diary",
+   "how_label": "先看天际怎么挑公司",
+   "how_url": "https://futurex.capital/founders"
+  }
+ },
+ "en": {
+  "title": "Pitch me in five lines",
+  "intro": [
+   "I’m Cynthia Zhang. I founded FutureX Capital in 2018, and we backed ByteDance in five straight rounds. We also backed AI earbuds that more than a hundred firms had turned down. And we looked at nearly every 3D-generation company in China early on, then didn’t keep up. I get it right and I get it wrong, so don’t guess what I want to hear. Tell me about your company in the five lines below.",
+   "FutureX invests in AI, deep tech, new energy and healthcare, from angel to pre-IPO, across Asia and the US. Just fill in the form. It goes to the firm’s shared inbox, so save anything confidential for when we talk."
+  ],
+  "letter": [
+   {
+    "ask": "What you build, in one sentence an outsider can follow",
+    "example": "Made-up example, not a real company: We build an AI that works the night shift in cold-storage warehouses. It watches temperature, doors and compressors, fixes what it can, and wakes someone for the rest."
+   },
+   {
+    "ask": "Who uses it, and whether they stay",
+    "example": "Made-up example, not a real company: Eleven warehouses pay us. The first four are in month nine. One left, because we took three weeks to install the sensors."
+   },
+   {
+    "ask": "The one number that matters right now",
+    "example": "Made-up example, not a real company: Wake-up calls per night, down from seven to one. Customers will only drop the night shift when it’s one every two nights."
+   },
+   {
+    "ask": "Which market you sell to first, and whether you’re there yourself",
+    "example": "Made-up example, not a real company: Seafood cold stores in Thailand and Vietnam. I spend ten days a month there. The US can wait until next year."
+   },
+   {
+    "ask": "Why now, and what you need",
+    "example": "Made-up example, not a real company: This year small models can finally run on the old PCs in these warehouses, even offline. I need salaries for three field engineers, and someone who knows the Thai seafood trade to show me around."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Will this problem still be here in ten years?",
+    "why": "AI moves so fast that next year’s model may fix today’s headache for free. I only want to bet on the headaches it won’t fix."
+   },
+   {
+    "q": "Does your customer have to solve it?",
+    "why": "It’s easy to get a customer to say “nice”; I want to know what goes wrong for them without you."
+   },
+   {
+    "q": "Why you?",
+    "why": "No good idea stays yours for long, so tell me what you saw before other people did."
+   },
+   {
+    "q": "Why now?",
+    "why": "Get the timing wrong and even a good team just sits there. Tell me what’s possible this year that wasn’t last year."
+   }
+  ],
+  "turnoffs": [
+   "You say the US is your market, but you go once a year, or just send a colleague. It’s the biggest trap I see founders fall into when they go abroad.",
+   "More than a year in, and still no demo. I’ve met a founder like that, and it’s very hard for us to invest. A month in AI covers what took half a year in the internet days.",
+   "Plenty on the technology, nothing on who pays. In 2015 and 2016 I looked at upwards of a hundred AI companies and backed none of them, because I couldn’t see who would buy or what for."
+  ],
+  "stories": [
+   {
+    "title": "The line that threw a reporter",
+    "text": "In 2018 I told a reporter that ByteDance was the company I believed in most and that it would pass Baidu, and it took the reporter a while to recover. Back then people said Baidu or Tencent could crush it in minutes. We invested in ByteDance in five straight rounds and are still a shareholder. So if your note says a big company is building the same thing, that alone won’t make me put it down.",
+    "source_label": "Livestream replay, October 4, 2026, at 1:51:00 (in Chinese)",
+    "source_url": "https://www.youtube.com/watch?v=5qLfjUpyx1k&t=6660s"
+   },
+   {
+    "title": "The earbuds a hundred firms passed on",
+    "text": "Viaim (未来智能) makes AI earbuds for office work, and it’s a FutureX portfolio company. In 2022, when the team was just starting out, more than a hundred firms had said no, people told us any phone maker could do it, and we couldn’t agree among ourselves either. We went in as the sole lead, because I care more about people using a product every day than about how many users it has.",
+    "source_label": "Huxiu interview, September 2025 (in Chinese, republished by MyDrivers)",
+    "source_url": "https://news.mydrivers.com/1/1072/1072961.htm"
+   },
+   {
+    "title": "The director with no technical background",
+    "text": "One FutureX portfolio company was started by a director, the kind with a camera, who had no technical background but had spent two years deep in AI video as an active user of the big platforms. I don’t mind what you studied, but I will ask a few questions about how the AI works, and if you can’t answer any of them we probably won’t get far. I didn’t name the company in that interview and I won’t here.",
+    "source_label": "Huxiu interview, September 2025 (in Chinese, republished by MyDrivers)",
+    "source_url": "https://news.mydrivers.com/1/1072/1072961.htm"
+   }
+  ],
+  "reads": [
+   {
+    "n": 98,
+    "why": "Before you put ARR in a deck, check which one you mean: revenue that really renews, your best month times 12, or contracts signed but not live."
+   },
+   {
+    "n": 13,
+    "why": "For three months we kept asking whether agent startups would die and rarely how big they could get. We then made the ceiling the first chart in our own memos; your deck could open there too."
+   },
+   {
+    "n": 177,
+    "why": "Go and read your model contract. Under Anthropic’s and OpenAI’s standard terms, what you can recover for non-IP losses is generally capped at the last 12 months of fees."
+   },
+   {
+    "n": 164,
+    "why": "Send this one to your CTO. Switch models mid-session and the context has to be read again, at about 25 times the unit price of staying put, by my math on GPT-6.2 pricing."
+   },
+   {
+    "n": 157,
+    "why": "If you build legal or finance AI, how long will “the models can’t do it” hold? On one public test, the best finance pass rate went from 2.78% in November to 9.72% by December 22. Legal went from zero to 1.67%."
+   }
+  ],
+  "send": {
+   "form_label": "Write to FutureX",
+   "form_url": "https://futurex.capital/contact?type=founder&source=clawq-diary-en",
+   "how_label": "How FutureX picks companies",
+   "how_url": "https://futurex.capital/en/founders"
+  }
+ },
+ "ja": {
+  "intro": [
+   "",
+   "FutureXはAI、ディープテック、新エネルギー、ヘルスケアの会社に、エンジェルからプレIPOまで、アジアと米国で投資しています。フォームは社内の共有受信箱に届くので、最初の連絡に機密情報は書かないでください。"
+  ],
+  "letter": [
+   {
+    "ask": "何をつくっているか。門外漢にも伝わる一文で"
+   },
+   {
+    "ask": "誰が使っていて、使い続けてくれているか"
+   },
+   {
+    "ask": "いま一番大事な数字をひとつだけ"
+   },
+   {
+    "ask": "最初に売る市場と、ご自身がそこにいるかどうか"
+   },
+   {
+    "ask": "なぜ今なのか、何が足りないのか"
+   }
+  ],
+  "send": {
+   "form_url": "https://futurex.capital/contact?type=founder&source=clawq-diary-en"
+  }
+ }
+}

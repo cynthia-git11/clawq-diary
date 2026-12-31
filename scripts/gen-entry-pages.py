@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """GEO: give every ENTRY its own URL.
 
-Reads index.html (the single-page hub) and writes, idempotently:
+Reads timeline.html (the single-page hub) and writes, idempotently:
   entries/<N>.html        one static page per ENTRY (same markup/classes as the hub, so main.css applies),
                           with BlogPosting + BreadcrumbList JSON-LD, canonical, og/twitter, speakable,
                           and a machine-readable breakdown of the footnote (来源｜证伪口｜口径注｜更正｜利益披露);
@@ -13,7 +13,7 @@ Reads index.html (the single-page hub) and writes, idempotently:
                           body and quote first
   entries/index.html      archive list, newest first
   sitemap-entries.xml     one <url> per entry, lastmod = the page's dateModified date
-  index.html              wraps every footnote in the reader fold (scripts/entry_fold.py; the footnote markup stays byte for byte);
+  timeline.html              wraps every footnote in the reader fold (scripts/entry_fold.py; the footnote markup stays byte for byte);
                           adds a ¶ permalink inside each entry header (internal links = crawl discovery); a backfill's top-5
                           BlogPosting @graph datePublished / dateModified get its written date (scripts/machine_dates.py)
   atom.xml                per-entry page as the alternate link; a backfill's <published> / <updated> get its written date and
@@ -39,7 +39,8 @@ import topic_match
 from entry_dates import TODAY, entry_date_d, foot_of, foot_items, modified, ledger_dates, later_reading, topic_text, backfill_written
 import llms_sections as LS
 import machine_dates as MD   # datePublished / dateModified rule, backfill written dates, the frozen time of day, hub/atom post-processing
-import entry_fold as EF      # reader fold: the footnote behind one <details> after the quote (index.html and the single pages)
+import site_brand as SB, plain as PL
+import entry_fold as EF      # reader fold: the footnote behind one <details> after the quote (timeline.html and the single pages)
 
 BASE = "https://cynthia-git11.github.io/clawq-diary/"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -48,7 +49,7 @@ DRY = "--dry" in sys.argv
 SRC_ROOT = ROOT
 if DRY:
     W = tempfile.mkdtemp(prefix="entrypages-")
-    for f in ["index.html", "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", "atom.xml", "atom.xsl", "en.html", "ja.html", "theses.html"]:
+    for f in ["timeline.html", "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", "atom.xml", "assets/css/feed.css", "timeline-en.html", "timeline-ja.html", "theses.html"]:
         shutil.copy(os.path.join(ROOT, f), W)
     shutil.copytree(os.path.join(ROOT, "scripts"), os.path.join(W, "scripts"))
     ROOT = W
@@ -60,7 +61,7 @@ def wr(f, s):
 def strip(s): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 def esc(s): return html.escape(s, quote=True)
 
-idx0 = rd("index.html")
+idx0 = rd("timeline.html")
 # reader fold first (2026-11-23): buildN.py writes the bare footnote; wrapping it here, before the blocks are read, gives the single
 # pages the same wrapper in the same run. Idempotent: the wrapper is rebuilt from the footnote each time (label follows the segments).
 idx, FOLDED = EF.fold_hub(idx0)
@@ -100,7 +101,7 @@ assert len({e["n"] for e in entries}) == len(entries), "duplicate entry ids"
 byn = {e["n"]: e for e in entries}
 
 # datePublished (scripts/machine_dates.py): publication date = the written date of a backfill (补记), else the entry date; time of day
-# frozen in data/published-times.json the first time the entry is seen in index.html's top-5 @graph, else 13:00 — no longer read
+# frozen in data/published-times.json the first time the entry is seen in timeline.html's top-5 @graph, else 13:00 — no longer read
 # from the @graph on every run (until 2026-11-22 the time jumped from the @graph's 08:00 to 13:00 once an entry left the top 5)
 TIMES = MD.load_times(SRC_ROOT, idx, ROOT)
 def pdate(e): return MD.pub_date(e["date_d"], e["written"])
@@ -125,9 +126,10 @@ except Exception:
     ANSWERS = []
 # judgment ledger (2026-11-21): data/ledger.json is written by scripts/gen-ledger.py, which gen-entries-en.py runs just before
 # this script, so the status is fresh. Every word of the status strip is template text; every value is a ledger.json field.
-LEDGER = {}
+LEDGER = {}; LEDGER_UPD = ""
 try:
-    for _c in json.load(open(os.path.join(SRC_ROOT, "data/ledger.json"), encoding="utf-8"))["calls"]: LEDGER.setdefault(int(_c["entry"]), []).append(_c)
+    _lj = json.load(open(os.path.join(SRC_ROOT, "data/ledger.json"), encoding="utf-8")); LEDGER_UPD = _lj["updated"]
+    for _c in _lj["calls"]: LEDGER.setdefault(int(_c["entry"]), []).append(_c)
 except FileNotFoundError:
     print("WARN gen-entry-pages: data/ledger.json missing — ledger status strips skipped (run scripts/gen-ledger.py)")
 # a ledger edit to theses.html without gen-ledger.py (gen-entries-en.py runs it) leaves data/ledger.json stale: say so, the strips would be outdated
@@ -136,7 +138,7 @@ if LEDGER and os.path.exists(os.path.join(SRC_ROOT, "theses.html")):
     _ST = {"b-ok": "verified", "b-bad": "corrected", "b-part": "partly", "b-open": "open", "b-void": "unresolvable"}
     _cards = re.split(r'(?=<div class="call"[^>]*>)', _th)[1:]
     for _c in _cards:
-        _n = re.search(r'<div class="claim"><a href="(?:index\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
+        _n = re.search(r'<div class="claim"><a href="(?:(?:index|timeline)\.html#entry-|entries/)(\d+)', _c); _b = re.search(r'<span class="badge (b-ok|b-bad|b-part|b-open|b-void)">', _c)
         if _n and _b and [x["status"] for x in LEDGER.get(int(_n.group(1)), [])] != [_ST[_b.group(1)]]: _bad.append(_n.group(1))
     if _bad or len(_cards) != sum(len(v) for v in LEDGER.values()):
         print(f"WARN gen-entry-pages: data/ledger.json disagrees with theses.html (cards {len(_cards)} vs {sum(len(v) for v in LEDGER.values())}; "
@@ -157,9 +159,9 @@ def ledger_line(c):
     if c["retracted"]: bits.append(f'对账收回的说法「{esc(c["retracted"])}」')
     if c["subclaim_judged_wrong"]: bits.append(f'对账判错的子判断「{esc(c["subclaim_judged_wrong"])}」')
     if st == "unresolvable": bits.append("不算对也不算错，不计入已裁定")
-    if st in ("corrected", "partly", "unresolvable"): bits.append("原文保留不改")
+    if st in ("corrected", "partly", "unresolvable"): bits.append("原文折叠在下面" if n > 130 else "最早的原文在 Git 历史里")
     if st == "open" and c["resolve_dates"]: bits.append("卡片所列裁定日 " + "、".join(c["resolve_dates"]) + ("（已过期，待对账）" if c["overdue"] else ""))
-    if c["backfill"]: bits.append(f'补记：写于 {c["written_date"]}（事件日 {c["event_date"]}），单独计数，不计入事前命中')
+    if c["backfill"]: bits.append(f'补记：写于 {c["written_date"]}（归在 {c["event_date"]}），单独计数，不计入事前命中')
     status = "台账状态：" + " · ".join(bits)
     h = "⚖️ " + status + f' → <a href="../theses.html#call-{n}">判断台账 #call-{n}</a>'
     if c.get("first_commit"):
@@ -194,95 +196,46 @@ def ledger_bits(e):
                   + [c["reconciled"] for c in cs if c["reconciled"] and (c["status"] == "partly" or c.get("subclaim_judged_wrong"))])
     return line_html, strip_html, corr, suf, dates, corr_dates
 
+def later_html(e):
+    """what became of the call, in one line under the text (from data/ledger.json)"""
+    cs = LEDGER.get(e["n"], [])
+    if not cs: return ""
+    c = cs[0]; st = c["status"]; a, w = SB.STATUS["zh"][st]; k = c.get("correction_entry"); more = f'<a href="../theses.html#call-{c["entry"]}">对账记录</a>'
+    if st == "corrected":
+        kt = (PLAIN[k]["title"] if k in PLAIN else html.unescape(byn[k]["title"])) if k in byn else ""
+        tail = f'{c["corrected_on"]} 认错' + (f'，写在<a href="{k}.html">《{esc(kt)}》</a>' if kt else "") + f'。{more}'
+    elif st == "open":
+        due = next((d for d in (c.get("resolve_dates") or []) if d >= LEDGER_UPD), "")
+        tail = (f'{due} 到期，到时候回来对。' if due else "还没有定论。") + more
+    elif st == "unresolvable": tail = f'这一条当初没写清怎么算错，不算对也不算错。{more}'
+    else: tail = (f'{c["reconciled"]} 对过账。' if c.get("reconciled") else "") + more
+    return f'<p class="later"><span class="st {st}">{a + " " if a else ""}{w}</span>{tail}</p>'
 def topics_for(e):
     txt = topic_text(e["blk"])   # same mention rule as the topic hubs (gen-topics.py): disclosure clauses do not count
     return [t for t in TOPICS if topic_match.matches(t, txt)]   # shared matcher (scripts/topic_match.py)
 
 # ---------- page template ----------
-CSS = """
-    .ep-wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
-    .ep-nav{font-family:var(--sans,Inter,sans-serif);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px;color:var(--muted)}
-    .ep-nav a{color:var(--claw2,#B8860B);text-decoration:none;font-weight:600}
-    .ep-nav .ep-brand{font-weight:800;color:var(--text);font-size:15px}
-    .ep-wrap .entry{margin:0}
-    .ep-wrap h1.entry-title{font-size:24px}
-    .ep-wrap .entry-date time{font:inherit;color:inherit}
-    .ep-wrap .timeline{padding-left:0}
-    .ep-wrap .timeline::before{display:none}
-    .ep-meta{font-family:var(--sans,Inter,sans-serif);font-size:12px;color:var(--muted2);margin:14px 0 26px;display:flex;gap:14px;flex-wrap:wrap}
-    .ep-facts{margin-top:30px;border-top:1px solid var(--border);padding-top:18px}
-    .ep-facts h2{font-size:14px;font-family:var(--sans,Inter,sans-serif);letter-spacing:.04em;color:var(--muted);margin-bottom:12px;text-transform:uppercase}
-    .ep-facts dl{display:grid;grid-template-columns:5.5em 1fr;gap:8px 14px;font-size:13px;line-height:1.75;color:var(--muted)}
-    .ep-facts dt{font-weight:700;color:var(--text);font-family:var(--sans,Inter,sans-serif);font-size:12px;padding-top:2px}
-    .ep-facts dd{margin:0}
-    .ep-rel{margin-top:22px;font-family:var(--sans,Inter,sans-serif);font-size:13px;line-height:1.9;color:var(--muted)}
-    .ep-rel a{color:var(--claw2,#B8860B);text-decoration:none}
-    .ep-pn{display:flex;justify-content:space-between;gap:16px;margin-top:34px;font-family:var(--sans,Inter,sans-serif);font-size:13px}
-    .ep-pn a{color:var(--claw2,#B8860B);text-decoration:none;max-width:48%}
-    .ep-foot{margin-top:40px;font-size:12px;color:var(--muted2);line-height:1.7;border-top:1px solid var(--border);padding-top:16px}
-    .ep-link{margin-left:10px;color:var(--muted2);text-decoration:none;font-family:var(--sans,Inter,sans-serif);font-size:12px}
-    .ep-link:hover{color:var(--claw2,#B8860B)}
-    .ep-ledger{margin:0 0 16px;font-family:var(--sans,Inter,sans-serif);font-size:13px;line-height:1.75;color:var(--muted)}
-    .ep-ledger p{margin:0;padding:8px 12px;border-left:3px solid var(--claw2,#B8860B);background:var(--bg2,#F6F0E3);border-radius:0 8px 8px 0}
-    .ep-ledger p+p{margin-top:6px}
-    .ep-ledger b{color:var(--text);font-weight:700}
-    .ep-ledger a{color:#8A6414;text-decoration:none;border-bottom:1px dashed currentColor}
-    .ep-ledger .st-corrected{border-left-color:var(--red,#B5462A)}.ep-ledger .st-corrected b{color:var(--red,#B5462A)}
-    .ep-ledger .st-partly{border-left-color:#9a6a00}.ep-ledger .st-unresolvable{border-left-color:#5f6368}.ep-ledger .st-verified{border-left-color:#1B9E7C}
-    /* reader view (2026-11-23): title, date, body and quote first; footnote, its breakdown and the full ledger status in one fold */
-    .ep-wrap .entry-card,.ep-wrap .entry-body,.ep-facts{overflow-wrap:anywhere}
-    .ep-wrap .entry-body{font-size:16px;line-height:1.85}
-    .ep-wrap .entry-body>p{color:var(--text);max-width:42em}
-    .ep-ledger-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;font-family:var(--sans,Inter,sans-serif);font-size:12.5px;line-height:1.6;color:var(--muted)}
-    .ep-chip{display:inline-block;padding:1px 10px 1px 8px;border-left:3px solid var(--claw2,#B8860B);border-radius:0 999px 999px 0;background:var(--bg2,#F6F0E3);color:var(--text);font-weight:700}
-    .ep-chip.st-corrected{border-left-color:var(--red,#B5462A)}.ep-chip.st-partly{border-left-color:#9a6a00}.ep-chip.st-unresolvable{border-left-color:#5f6368}.ep-chip.st-verified{border-left-color:#1B9E7C}
-    .ep-ledger-line a{color:#7A5810;text-decoration:none;border-bottom:1px dashed currentColor}
-    .entry-fold{margin:2px 0 0;max-width:42em}
-    .entry-fold>.ef-sum{display:inline-flex;align-items:center;gap:7px;max-width:100%;list-style:none;cursor:pointer;font-family:var(--sans,Inter,sans-serif);font-size:12.5px;font-weight:600;line-height:1.6;letter-spacing:.02em;color:var(--muted);padding:4px 2px;border-radius:6px;white-space:nowrap;-webkit-user-select:none;user-select:none}
-    .entry-fold>.ef-sum::-webkit-details-marker{display:none}
-    .entry-fold>.ef-sum::marker{content:""}
-    .ef-sum-t{overflow:hidden;text-overflow:ellipsis;border-bottom:1px dashed var(--border2)}
-    .ef-sum::after{content:"";flex:none;width:6px;height:6px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
-    .entry-fold[open]>.ef-sum::after{transform:translateY(1px) rotate(-135deg)}
-    .ef-sum:hover,.ef-sum:focus-visible{color:var(--text)}
-    .ef-sum:hover .ef-sum-t{border-bottom-color:var(--claw)}
-    .ef-sum:focus-visible{outline:2px solid var(--gold,#9A6B16);outline-offset:2px}
-    .entry-fold .ep-ledger{margin:16px 0 0}
-    .entry-fold .ep-facts{margin-top:12px;border-top:1px dashed var(--border2);padding-top:14px}
-    .entry-fold .ep-facts h2{font-size:12px;margin-bottom:4px;text-transform:none;letter-spacing:.04em;color:var(--muted)}
-    .entry-fold .ep-facts dl{display:block;font-size:13.5px;line-height:1.85;color:var(--muted)}
-    .entry-fold .ep-facts dt{display:block;margin-top:14px;padding-top:0;font-size:12px;letter-spacing:.04em}
-    .entry-fold .ep-facts dd{margin:2px 0 0}
-    .entry-fold .ef-kh{font-weight:500;color:var(--muted)}
-    .entry-fold .ep-facts~.entry-foot{display:none}
-    .entry-fold>.entry-foot{margin-top:10px;padding-top:14px;border-top:1px dashed var(--border2);font-size:13.5px;line-height:1.85;color:var(--muted)}
-    .ef-close{display:inline-flex;margin-top:14px;padding:4px 2px;background:none;border:0;border-radius:6px;cursor:pointer;font-family:var(--sans,Inter,sans-serif);font-size:12px;font-weight:600;color:var(--muted)}
-    .ef-close:hover,.ef-close:focus-visible{color:var(--text)}.ef-close:focus-visible{outline:2px solid var(--gold,#9A6B16);outline-offset:2px}
-    @media (max-width:600px){.ep-wrap .entry-card{padding:22px 18px;border-radius:14px}.ep-wrap .entry-body{font-size:15.5px}.ep-wrap h1.entry-title{font-size:21px}}
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ef-sum::after{transition:none}}
-    @media print{.ef-close,.ef-sum::after{display:none!important}}
-    @media print{details.entry-fold::details-content{content-visibility:visible;display:block}}
-"""
-HEAD_LINKS = """  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/main.css?v=10" />
-  <link rel="icon" type="image/png" href="../assets/clawq-square.jpg" />
-  <link rel="alternate" type="application/atom+xml" title="倩小虾日记 Atom" href="../atom.xml" />"""
+PLAIN = PL.load(SRC_ROOT)   # the reader's wording (data/plain.json, scripts/plain.py)
 
 DESC_FIX = {  # n → [(原句, 摘要里的替换句)]：只用于搜索/社交摘要，正文与尾注保留原文
     135: [("天际持有被点名的小米，打折读。", "天际原持有被点名的小米（作者 2026-10-10 确认已全部退出，见尾注更新），打折读。")],
 }
 
+def date_clean(e):
+    """the date line of an early entry without its badge text and the ¶ mark"""
+    b = strip((re.search(r'<span class="entry-date-badge"[^>]*>(.*?)</span>', e["blk"], re.S) or [None, ""])[1])
+    return re.sub(r"\s+", " ", (e["date_txt"].replace(b, "") if b else e["date_txt"]).replace("¶", "")).strip(" ·")
 def page(e, prev_e, next_e):
     url = f"{BASE}entries/{e['n']}.html"
-    desc = (e["paras"][0] if e["paras"] else e["title"])
+    pv = PLAIN.get(e["n"]); title = pv["title"] if pv else e["title"]
+    desc = ((pv.get("hook", "") + "。" if pv.get("hook") else "") + pv["body"][0]) if pv else (e["paras"][0] if e["paras"] else e["title"])
     # 摘要字段（description/og/twitter）不复述已更正的事实；正文 articleBody 保留原文
     for old, new in DESC_FIX.get(e["n"], []): desc = desc.replace(old, new)
     lg_line, lg_html, lg_corr, lg_suf, lg_dates, lg_corr_dates = ledger_bits(e)
     # ✗ / ◐: the summary keeps the original opening and ends with the dated ledger status (cut from the original, never from the suffix)
     if len(desc) > 150 - len(lg_suf): desc = desc[:147 - len(lg_suf)] + "…"
     desc += lg_suf
-    body_txt = " ".join(e["paras"] + ([e["quote"]] if e["quote"] else []))
+    body_txt = " ".join(pv["body"] + ([pv["quote"]] if pv.get("quote") else [])) if pv else " ".join(e["paras"] + ([e["quote"]] if e["quote"] else []))
     items = foot_items(e["foot"])
     tops = topics_for(e)
     kw = [t["name"] for t in tops][:8] + [e["cat"]]
@@ -295,6 +248,7 @@ def page(e, prev_e, next_e):
     if lg_dates and len(e["date_d"]) == 10 and max(lg_dates) > (mod or e["date_d"]):   # dates the ledger strip shows on this page
         mod = max(lg_dates)
         mod_lab = "最后更正" if mod in lg_corr_dates else "最后更新"   # a reconciliation that kept ⏳, a later reading or a 补记 write date is not a correction
+    if pv and pv["kind"] != "native" and pv["date"] > (mod or e["date_d"]): mod, mod_lab = pv["date"], "改写"
     if e["written"]:   # a backfill: dates up to its written date (the 补记 write date included) are not changes after publication
         if mod and mod <= e["written"]: mod = ""
         MODS[e["n"]] = max(mod or e["written"], e["written"])
@@ -303,111 +257,104 @@ def page(e, prev_e, next_e):
         MODS[e["n"]] = mod or lastmod(e)
         mod_iso = MD.later(iso(e), (mod + "T13:00:00+08:00") if (mod and mod != e["date_d"]) else iso(e))
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Person", "@id": f"{BASE}#cynthia", "name": "张倩 Cynthia Zhang", "url": BASE,
-         "worksFor": {"@type": "Organization", "name": "天际资本 FutureX Capital", "url": "https://futurex.capital"}},
-        {"@type": "Blog", "@id": f"{BASE}#blog", "name": "倩小虾日记 · The ClawQ Chronicles", "url": BASE, "inLanguage": "zh-CN"},
-        {"@type": "BlogPosting", "@id": url, "mainEntityOfPage": url, "url": url, "headline": e["title"],
+        SB.PERSON, {**SB.BLOG, "inLanguage": "zh-CN"},
+        {"@type": "BlogPosting", "@id": url, "mainEntityOfPage": url, "url": url, "headline": title, **({"alternativeHeadline": e["title"]} if title != e["title"] else {}),
          "datePublished": iso(e), "dateModified": mod_iso, **({"correction": lg_corr[0] if len(lg_corr) == 1 else lg_corr} if lg_corr else {}),
          "inLanguage": "zh-CN", "articleSection": e["cat"],
          "about": [({"@type": "Organization", "name": t["name"], "url": t["url"]} if t.get("url") else {"@type": "Thing", "name": t["name"]}) for t in tops][:8],
          "keywords": kw, "description": desc, "articleBody": body_txt, "wordCount": len(re.sub(r"\s", "", body_txt)),
          "author": {"@id": f"{BASE}#cynthia"}, "publisher": {"@id": f"{BASE}#blog"}, "isPartOf": {"@id": f"{BASE}#blog"},
-         "image": f"{BASE}assets/clawq-banner.jpg",
-         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".entry-title", ".entry-body > p:first-of-type", ".entry-quote"] + ([".ep-ledger"] if lg_html else [])}},
+         "image": SB.og(e["n"]),
+         "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".ar-b > p:first-of-type"]}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "倩小虾日记", "item": BASE},
+            {"@type": "ListItem", "position": 1, "name": SB.NAME["zh"], "item": BASE},
             {"@type": "ListItem", "position": 2, "name": "全部日记", "item": f"{BASE}entries/"},
             {"@type": "ListItem", "position": 3, "name": f"ENTRY {e['n']}", "item": url}]}]}
     # structured footnote (shown inside the reader fold): the plain text keeps a literal "<6.5%" and decodes &amp; once (entry_dates.strip
     # did neither); 利益披露 first, the fund disclaimer last; data-kind keeps the machine label
     def dt(k): return ("附注" if k == "其他" else esc(k)) + (f'<span class="ef-kh">：{EF.FALSIFIER_HINT}</span>' if k == "证伪口" else "")
+    A = []   # the sources stay clickable: <a> tags go through the plain-text step as markers
+    def mk(m): A.append(m[1]); return f"\ue000{len(A)-1}\ue001{m[2]}\ue002"
+    marked = re.sub(r'(?s)<a [^>]*?href="([^"]+)"[^>]*>(.*?)</a>', mk, e["foot_html"])
     facts = "\n".join(f"    <dt>{dt(k)}</dt><dd data-kind=\"{esc(k)}\">{esc(v if not v.startswith(k) else v[len(k):].lstrip('：: '))}</dd>"
-                      for k, v in EF.ordered(foot_items(EF.plain(e["foot_html"]))))
+                      for k, v in EF.ordered(foot_items(EF.plain(marked))))
+    facts = re.sub("\ue000(\\d+)\ue001(.*?)\ue002", lambda m: f'<a href="{A[int(m[1])]}">{m[2]}</a>', facts)
     facts_html = '<section class="ep-facts" aria-label="尾注结构化">\n  <h2>尾注 · 可核对项</h2>\n  <dl>\n' + facts + "\n  </dl>\n</section>"   # indented where placed
     rel_t = [t for t in tops if os.path.exists(os.path.join(SRC_ROOT, "topics", t["slug"] + ".html"))][:8]
     rel_q = [q for q in ANSWERS if e["n"] in [int(x) for x in q.get("entries", [])]][:8]
     related = ""
     if rel_t or rel_q:
-        related = '  <section class="ep-rel" aria-label="相关">\n'
-        if rel_t: related += '    <p><strong>相关主题</strong>：' + " · ".join(f'<a href="../topics/{t["slug"]}.html">{esc(t["name"])}</a>' for t in rel_t) + "</p>\n"
-        if rel_q: related += '    <p><strong>这篇回答了</strong>：' + " · ".join(f'<a href="../answers/{q["slug"]}.html">{esc(q["q_zh"])}</a>' for q in rel_q if q.get("slug")) + "</p>\n"
-        related += "  </section>"
-    pn = ""
-    if prev_e: pn += f'<a rel="prev" href="{prev_e["n"]}.html">← ENTRY {prev_e["n"]} · {esc(prev_e["title"])}</a>'
-    else: pn += "<span></span>"
-    if next_e: pn += f'<a rel="next" href="{next_e["n"]}.html" style="text-align:right">ENTRY {next_e["n"]} · {esc(next_e["title"])} →</a>'
-    # entry block: drop the (最新) comment if any, keep classes; strip the ¶ permalink if present (page is the permalink)
-    blk = re.sub(r'\s*<a class="ep-link"[^>]*>¶</a>', "", e["blk"])
-    blk = blk.replace('src="assets/', 'src="../assets/')   # pages live one level down (2026-12-27: images on 5, 14, 15 were broken)
-    blk = blk.replace('<h3 class="entry-title">', '<h1 class="entry-title">', 1).replace("</h3>", "</h1>", 1) if '<h3 class="entry-title">' in blk else blk
-    if lg_line:   # ledger status: one line between the title and .entry-body; the full strip goes into the reader fold below
-        blk, k = re.subn(r'(\n[ \t]*)(<div class="entry-body">)', lambda m: m.group(1) + lg_line + m.group(1) + m.group(2), blk, count=1)
-        if not k: print(f"WARN gen-entry-pages: ENTRY {e['n']} has no .entry-body — ledger status line not placed")
-    # reader fold: structured footnote (利益披露 first) and then the full ledger strip, right after the summary; the verbatim footnote
-    # stays in the fold too (byte-identical to the hub, hidden by CSS while the structured copy is shown)
-    blk, k = re.subn(r'(<details class="entry-fold">\n([ \t]*)<summary class="ef-sum">(?:(?!</summary>).)*</summary>\n)',
-                     lambda m: m.group(1) + m.group(2) + facts_html.replace("\n", "\n" + m.group(2)) + "\n" + (m.group(2) + lg_html + "\n" if lg_html else ""),
-                     blk, count=1, flags=re.S)
-    facts_after = ""
-    if not k:
-        print(f"WARN gen-entry-pages: ENTRY {e['n']} has no reader fold — footnote breakdown placed after the entry")
-        facts_after = "  " + facts_html.replace("\n", "\n  ") + "\n"
-        if lg_html: blk = blk.replace(lg_line, lg_html, 1)
-    lm = lastmod(e)
-    if lm and e["date_txt"]:
-        blk = re.sub(r'(<div class="entry-date">)(.*?)(</div>)', lambda m: m.group(1) + f'<time datetime="{lm}">' + m.group(2) + "</time>" + m.group(3), blk, count=1, flags=re.S)
+        related = '<section class="rel">'
+        if rel_q: related += "<h2>相关问题</h2><ul>" + "".join(f'<li><a href="../answers/{q["slug"]}.html">{esc(q["q_zh"])}</a></li>' for q in rel_q[:4] if q.get("slug")) + "</ul>"
+        if rel_t: related += '<p style="margin-top:12px">' + " · ".join(f'<a href="../topics/{t["slug"]}.html">{esc(t["name"])}</a>' for t in rel_t) + "</p>"
+        related += "</section>"
+    vt = lambda x: (PLAIN[x["n"]]["title"] if x["n"] in PLAIN else PL.short_title(x["n"], x["title"]))
+    pn = (f'<a rel="prev" href="{prev_e["n"]}.html"><span>上一篇</span>{esc(vt(prev_e))}</a>' if prev_e else "<span></span>")
+    if next_e: pn += f'<a class="nx" rel="next" href="{next_e["n"]}.html"><span>下一篇</span>{esc(vt(next_e))}</a>'
+    # the card: its own text (title, body, quote) and its fold (footnote), both byte-identical to timeline.html
+    blk = e["blk"].replace('src="assets/', 'src="../assets/')
+    bi = blk.index('<div class="entry-body">') + len('<div class="entry-body">'); fi = blk.find('<details class="entry-fold">')
+    if fi < 0: fi = blk.rfind('<div class="entry-foot">')
+    own = blk[bi:fi if fi > 0 else len(blk)].strip()
+    foot_raw = (re.search(r'<div class="entry-foot">.*?</div>', blk[bi:], re.S) or [""])[0]
+    folds = f'<details class="fold entry-fold" id="notes"><summary>来源、怎么算我错、利益披露</summary><div class="fold-in">\n{facts_html}\n{foot_raw}\n{lg_html}\n</div></details>'
+    if pv and pv["kind"] != "native":
+        note = ((f'{pv["date"]} 重写过：旧判断没改，补了后来的结果和更正。' + ('下面是当时发出来的版本。' if e['n'] > 130 else '下面是 2026 年 8 月改短的版本，最早的长文在 Git 历史里。')) if pv["kind"] == "rewrite"
+                else f'{pv["date"]} 换回我最早的写法，删了几处，补了几句说明（出处、持仓）。下面是 8 月改写过的版本。')
+        lab0 = "旧版（8 月改写的，上面是我最早的写法）" if pv["kind"] == "original" else ("原文" if e["n"] > 130 else "旧版") + f'（上面是 {pv["date"]} 重写的）'
+        folds += f'\n<details class="fold" id="original"><summary>{lab0}</summary><div class="fold-in"><p>{note}</p><h3>{esc(e["title"])}</h3>\n{own}\n</div></details>'
+    body_html = ("".join(f"<p>{html.escape(x, quote=False)}</p>\n" for x in pv["body"]) + (f'<p class="qt">{html.escape(pv["quote"], quote=False)}</p>' if pv.get("quote") else "")) if pv else own
+    later = later_html(e)
+    lm = lastmod(e); dlab = f'{e["date_d"][:4]}年{int(e["date_d"][5:7])}月{int(e["date_d"][8:10])}日' if len(e["date_d"]) == 10 else date_clean(e)
+    bf = f'（补记，写于 {e["written"]}）' if e["written"] else ""
+    upd = f' · {mod_lab} <time datetime="{mod}">{mod}</time>' if mod and mod != (e["written"] or lastmod(e)) else ""
+    alts = [("EN", f"en/{e['n']}.html", "en")] if str(e["n"]) in EN_MAP else [("EN", "../en.html", "en")]
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(e['title'])} · ENTRY {e['n']} · 倩小虾日记</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(title)} · {SB.NAME["zh"]}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{url}" />{(chr(10) + f'  <link rel="alternate" hreflang="zh-CN" href="{url}" /><link rel="alternate" hreflang="en" href="{BASE}{EN_MAP[str(e["n"])]}" /><link rel="alternate" hreflang="x-default" href="{url}" />') if str(e["n"]) in EN_MAP else ""}
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="{esc(e['title'])} · 倩小虾日记 ENTRY {e['n']}" />
-  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc((pv or {}).get('hook') or desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:site_name" content="倩小虾日记 · The ClawQ Chronicles" />
-  <meta property="og:image" content="{BASE}assets/clawq-banner.jpg" />
+  <meta property="og:site_name" content="{SB.NAME['zh']}" />
+  <meta property="og:image" content="{SB.og(e['n'])}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
   <meta property="article:published_time" content="{iso(e)}" />
   <meta property="article:modified_time" content="{mod_iso}" />
   <meta property="article:author" content="张倩 Cynthia Zhang" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{esc(e['title'])}" />
-  <meta name="twitter:description" content="{esc(desc)}" />
-{HEAD_LINKS}
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:creator" content="@cynthiazhang17" />
+{SB.head(1)}
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
   </script>
-  <style>{CSS}  </style>
 </head>
 <body>
-<div class="ep-wrap">
-  <nav class="ep-nav" aria-label="站点导航">
-    <a class="ep-brand" href="../">🤖 倩小虾日记</a>
-    <a href="./">全部日记</a>
-    <a href="../topics/">主题</a>
-    <a href="../answers/">问答</a>
-    <a href="../theses.html">⚖️ 判断台账</a>
-    <a href="../#entry-{e['n']}">在时间线中查看</a>
-    <a href="{(f"en/{e['n']}.html" if str(e["n"]) in EN_MAP else "../en.html")}" hreflang="en">EN</a>
-  </nav>
-  <div class="ep-meta"><span>ENTRY {e['n']}</span><span>{'写于' if e["written"] else '发布'} <time datetime="{iso(e)}">{esc(pdate(e) if e["written"] else lastmod(e))}</time>{f'（补记，事件日 {e["date_d"]}）' if e["written"] else ''}{(f' · {mod_lab} <time datetime="{mod}">{mod}</time>') if mod and mod != (e["written"] or lastmod(e)) else ''}</span><span>张倩 Cynthia Zhang · FutureX Capital</span></div>
-  <div class="timeline">
-{blk}
-  </div>
-{facts_after}{related}
-  <nav class="ep-pn" aria-label="前后篇">{pn}</nav>
-  <footer class="ep-foot">
-    本页是 <a href="../#entry-{e['n']}">倩小虾日记 ENTRY {e['n']}</a> 的独立页面，正文与时间线原文逐字一致。作者张倩（Cynthia Zhang），天际资本 FutureX Capital 创始人；日记由 Claude 系工具写作与核实，判断状态以 <a href="../theses.html">判断台账</a> 为准。本日记不构成对任何基金产品的推介或募集要约。
-  </footer>
+{SB.masthead(1, "zh", "", alts)}
+<main class="ar">
+<article>
+<p class="ar-m"><time datetime="{lm}">{esc(dlab)}</time> · 第 {e['n']} 篇{bf}{upd}</p>
+<h1>{SB.tt(title)}</h1>
+<div class="ar-b">
+{body_html}
 </div>
-<script>(function(){{function o(){{var t=null;try{{t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));}}catch(e){{}}var d=t&&t.closest&&t.closest("details.entry-fold");if(d&&!d.open){{d.open=true;t.scrollIntoView();}}}}o();addEventListener("hashchange",o);
-document.addEventListener("toggle",function(e){{var d=e.target;if(!d.classList||!d.classList.contains("entry-fold")||!d.open||d.querySelector(".ef-close"))return;var b=document.createElement("button");b.type="button";b.className="ef-close";b.textContent="收起";b.addEventListener("click",function(){{d.open=false;var s=d.querySelector("summary");if(s.getBoundingClientRect().top<0)s.scrollIntoView({{block:"center"}});s.focus({{preventScroll:true}});}});d.appendChild(b);}},true);
-addEventListener("beforeprint",function(){{document.querySelectorAll("details.entry-fold:not([open])").forEach(function(d){{d.dataset.pr="1";d.open=true;}});}});addEventListener("afterprint",function(){{document.querySelectorAll("details.entry-fold[data-pr]").forEach(function(d){{d.open=false;delete d.dataset.pr;}});}});}})();</script>
-<script src="../assets/js/tracker.js?v=5" defer></script>
+{later}
+<div class="folds">
+{folds}
+</div>
+</article>
+{SB.author_box(1)}
+{related}
+<nav class="pn" aria-label="前后篇">{pn}</nav>
+</main>
+{SB.footer(1)}
+<script>(function(){{function o(){{var i=location.hash.slice(1),t=i&&document.getElementById(i),d=t&&t.closest("details");if(d&&!d.open){{d.open=true;t.scrollIntoView();}}}}o();addEventListener("hashchange",o);
+addEventListener("beforeprint",function(){{document.querySelectorAll("details:not([open])").forEach(function(d){{d.dataset.pr="1";d.open=true;}});}});addEventListener("afterprint",function(){{document.querySelectorAll("details[data-pr]").forEach(function(d){{d.open=false;delete d.dataset.pr;}});}});}})();</script>
+{SB.tracker(1)}
 </body>
 </html>
 """
@@ -422,39 +369,41 @@ for i, e in enumerate(entries):
     if not os.path.exists(os.path.join(ROOT, p)) or rd(p) != html_out: wr(p, html_out); written += 1
 
 # ---------- archive index ----------
-rows = "\n".join(f'      <li><a href="{e["n"]}.html">{esc(e["title"])}</a> <span class="ep-when">ENTRY {e["n"]} · {esc(e["date_d"])}{" · Day " + e["day"] if e["day"] else ""}</span></li>' for e in entries)
-ld_idx = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "倩小虾日记 · 全部日记", "url": f"{BASE}entries/", "inLanguage": "zh-CN",
-          "isPartOf": {"@id": f"{BASE}#blog"}, "hasPart": [{"@type": "BlogPosting", "@id": f"{BASE}entries/{e['n']}.html", "headline": e["title"], "datePublished": iso(e)} for e in entries]}
+def row(e):
+    p = PLAIN.get(e["n"]); c = (LEDGER.get(e["n"]) or [None])[0]; st = ""
+    if c and c["status"] != "open": a, w = SB.STATUS["zh"][c["status"]]; st = f'<span class="st {c["status"]}">{a} {w}</span>'
+    return (f'<li><span class="ls-d">{esc(e["date_d"] if len(e["date_d"]) == 10 else date_clean(e))}{" · 补记" if e["written"] else ""}</span><div><a href="{e["n"]}.html">{esc(p["title"] if p else PL.short_title(e["n"], e["title"]))}</a>{st}' + (f'<p>{esc(p["hook"])}</p>' if p and p.get("hook") else "") + "</div></li>")
+rows = "\n".join(row(e) for e in entries)
+ld_idx = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"全部日记 · {SB.NAME['zh']}", "url": f"{BASE}entries/", "inLanguage": "zh-CN",
+          "isPartOf": {"@id": f"{BASE}#blog"}, "hasPart": [{"@type": "BlogPosting", "@id": f"{BASE}entries/{e['n']}.html", "headline": PLAIN[e["n"]]["title"] if e["n"] in PLAIN else e["title"], "datePublished": iso(e)} for e in entries]}
 wr("entries/index.html", f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全部日记 · {len(entries)} 篇 · 倩小虾日记</title>
-  <meta name="description" content="张倩（FutureX Capital 创始人）AI 投资日记全部 {len(entries)} 篇的独立页面索引，按时间倒序；每篇一个 URL，正文 350 字内的商业判断加可核对的尾注。" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>全部 {len(entries)} 篇 · {SB.NAME['zh']}</title>
+  <meta name="description" content="张倩写的全部 {len(entries)} 篇 AI 投资日记，新的在前，说对说错都标着。" />
   <link rel="canonical" href="{BASE}entries/" />
+  <link rel="alternate" hreflang="zh-CN" href="{BASE}entries/" /><link rel="alternate" hreflang="en" href="{BASE}entries/en/" /><link rel="alternate" hreflang="x-default" href="{BASE}entries/" />
   <meta name="robots" content="index,follow" />
-{HEAD_LINKS}
+  <meta property="og:url" content="{BASE}entries/" /><meta property="og:image" content="{SB.og()}" />
+{SB.head(1)}
   <script type="application/ld+json">
 {json.dumps(ld_idx, ensure_ascii=False)}
   </script>
-  <style>{CSS}
-    .ep-list{{list-style:none;padding:0;margin:0}} .ep-list li{{padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;line-height:1.5}}
-    .ep-list a{{color:var(--text);text-decoration:none;font-weight:600}} .ep-list a:hover{{color:var(--claw2,#B8860B)}}
-    .ep-when{{display:block;font-family:var(--sans,Inter,sans-serif);font-size:12px;color:var(--muted2);margin-top:2px}}
-  </style>
 </head>
 <body>
-<div class="ep-wrap">
-  <nav class="ep-nav" aria-label="站点导航"><a class="ep-brand" href="../">🤖 倩小虾日记</a><a href="../theses.html">⚖️ 判断台账</a><a href="../en.html">EN</a><a href="../llms.txt">llms.txt</a></nav>
-  <h1 class="entry-title" style="font-size:26px">全部日记 · {len(entries)} 篇</h1>
-  <p class="entry-body">每篇一个独立 URL，正文与时间线原文一致。判断的验证状态见 <a href="../theses.html">判断台账</a>。</p>
-  <ul class="ep-list">
+{SB.masthead(1, "zh", "entries", [("EN", "en/", "en")])}
+<main class="pg">
+<h1>全部 {len(entries)} 篇</h1>
+<p class="sub">新的在前。说对了、说错了都标在标题后面，没标的还没定论，或者没有挂账。日期后面写着「补记」的，是事后补写的。找某家公司，去<a href="../topics/">按公司和议题</a>。</p>
+<ul class="ls">
 {rows}
-  </ul>
-  <footer class="ep-foot">张倩 Cynthia Zhang · 天际资本 FutureX Capital · 本日记不构成对任何基金产品的推介或募集要约。</footer>
-</div>
-<script src="../assets/js/tracker.js?v=5" defer></script>
+</ul>
+{SB.author_box(1)}
+</main>
+{SB.footer(1)}
+{SB.tracker(1)}
 </body>
 </html>
 """)
@@ -479,19 +428,19 @@ if "ep-link{" not in idx2:
 # ---------- hub: a backfill's top-5 @graph datePublished / dateModified carry its written date (buildN.py writes the event date) ----------
 DATES = {e["n"]: (e["date_d"], e["written"]) for e in entries}
 idx2, hub_fixed = MD.fix_hub(idx2, DATES, TIMES)
-if idx2 != idx0: wr("index.html", idx2)
+if idx2 != idx0: wr("timeline.html", idx2)
 
 # ---------- atom.xml: per-entry page becomes the alternate link; the hub anchor stays as rel="related" (geo-check keeps finding #entry-N) ----------
 if os.path.exists(os.path.join(ROOT, "atom.xml")):
     at = rd("atom.xml")
-    at2 = re.sub(r'<link href="' + re.escape(BASE) + r'#entry-(\d+)" ?/>',
-                 lambda m: f'<link rel="alternate" type="text/html" href="{BASE}entries/{m.group(1)}.html" />\n    <link rel="related" href="{BASE}#entry-{m.group(1)}" />', at)
+    at2 = re.sub(r'<link href="' + re.escape(BASE) + r'(?:timeline\.html)?#entry-(\d+)" ?/>',
+                 lambda m: f'<link rel="alternate" type="text/html" href="{BASE}entries/{m.group(1)}.html" />\n    <link rel="related" href="{BASE}timeline.html#entry-{m.group(1)}" />', at)
     # a few 2026-05 entries linked the hub section (#diary) instead of their anchor: use the <id> number
     def fix_diary(m):
         blk = m.group(0); idm = re.search(r"<id>" + re.escape(BASE) + r"entries/(\d+)</id>", blk)
         if not idm or 'href="' + BASE + '#diary"' not in blk: return blk
         n = idm.group(1)
-        return re.sub(r'<link href="' + re.escape(BASE) + r'#diary" ?/>', f'<link rel="alternate" type="text/html" href="{BASE}entries/{n}.html" />\n    <link rel="related" href="{BASE}#entry-{n}" />', blk, count=1)
+        return re.sub(r'<link href="' + re.escape(BASE) + r'#diary" ?/>', f'<link rel="alternate" type="text/html" href="{BASE}entries/{n}.html" />\n    <link rel="related" href="{BASE}timeline.html#entry-{n}" />', blk, count=1)
     at2 = re.sub(r"<entry>.*?</entry>", fix_diary, at2, flags=re.S)
     # a backfill's <published> / <updated> carry its written date; the feed <updated> = the latest entry <updated> (order unchanged)
     at2, atom_fixed = MD.fix_atom(at2, DATES, TIMES)
@@ -503,7 +452,7 @@ if os.path.exists(os.path.join(ROOT, "sitemap.xml")):
     if _smf and _sm2 != _sm: wr("sitemap.xml", _sm2); print(f"sitemap.xml: page <lastmod> stamps moved to the newest backfill's written date")
 # ---------- theses.html: ledger cards link to the single page ----------
 if os.path.exists(os.path.join(ROOT, "theses.html")):
-    th = rd("theses.html"); th2 = re.sub(r'href="index\.html#entry-(\d+)"', r'href="entries/\1.html"', th)
+    th = rd("theses.html"); th2 = re.sub(r'href="(?:index|timeline)\.html#entry-(\d+)"', r'href="entries/\1.html"', th)
     if th2 != th: wr("theses.html", th2)
 
 # ---------- llms.txt / llms-full.txt / robots.txt ----------
@@ -518,5 +467,5 @@ if lf2 != lf: wr("llms-full.txt", lf2)
 rb = rd("robots.txt")
 if "sitemap-entries.xml" not in rb: wr("robots.txt", rb.rstrip("\n") + f"\nSitemap: {BASE}sitemap-entries.xml\n")
 
-if hub_fixed: print(f"index.html: backfill @graph timestamps set for ENTRY {', '.join(str(x) for x in hub_fixed)}")
+if hub_fixed: print(f"timeline.html: backfill @graph timestamps set for ENTRY {', '.join(str(x) for x in hub_fixed)}")
 print(f"{'DRY RUN in ' + ROOT if DRY else 'OK'} · entries {len(entries)} · pages (re)written {written} · hub permalinks added {added} · footnotes folded {FOLDED} · sitemap-entries {len(urls)} urls")

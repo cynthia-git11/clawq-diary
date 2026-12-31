@@ -3,17 +3,17 @@
 """Hub sync (2026-11-21): the public statements of the diary's size and of the ledger's status, kept equal to the data.
 
 Three kinds of edits, all idempotent and anchored (an anchor that is not found changes nothing):
-  1. Count spans (sync_counts): Day and entry count measured from index.html (title 「倩小虾日记 · Day N」, the number of
+  1. Count spans (sync_counts): Day and entry count measured from timeline.html (title 「倩小虾日记 · Day N」, the number of
      <div id="entry-N">, the newest entry's date line) are written into the hero / stats / FAQ / press spans listed in
      COUNT_RULES, and Blog.dateModified is raised (never lowered) to the newest entry's datePublished (for a backfill, its
      written date). These are the spans buildN.py does not bump itself (en hero 「DAY N」, en 「Public entries written」,
      press kit Day/entry lines, dated 「截至 … 已发布 N 篇」).
-  2. FAQ correction pointers (faq_sync): an index.html / en.html / ja.html FAQPage answer that restates a call the ledger
+  2. FAQ correction pointers (faq_sync): an timeline.html / timeline-en.html / timeline-ja.html FAQPage answer that restates a call the ledger
      now marks ✗ or ◐ (or whose sub-claim a reconciliation judged wrong) gets a dated pointer to the ledger card that names
      the call's own ENTRY, placed before the answer's 「利益披露：」 / "Disclosure:" segment (else before the fund disclaimer,
      else at the end); the answer's own text is never rewritten (「不改原文、喂 HEAD」). Which call an answer restates:
        a. 「ENTRY N」 in the answer's lead (text before the first 「：」 / ": ");
-       b. else the lead's date (「事件日 DATE」 first) when exactly one entry carries that date in index.html;
+       b. else the lead's date (「事件日 DATE」 first) when exactly one entry carries that date in timeline.html;
        c. data/ledger-overrides.json "faq_calls" {file: {question: [N…]}} replaces a/b for that question (ambiguous dates);
        d. plus any call whose retracted / judged-wrong wording (data/ledger.json) appears verbatim in the answer.
      A historical scorecard (「N 条挂账判断」, "N ledgered calls") gets a dated 「台账现状」 pointer with today's counts, and
@@ -21,7 +21,7 @@ Three kinds of edits, all idempotent and anchored (an anchor that is not found c
      Every pointer an answer already carries is regenerated from its call's current status (✗ / ◐ / ✓ / ⏳ templates) and
      put back at the anchor, so a later status change, including one to ✓ or ⏳, updates it (geo-check check 9 compares the
      status word with data/ledger.json).
-  3. Entry-row number notes (row_fixes): the en.html entry row that states a number a later entry corrected gets the same
+  3. Entry-row number notes (row_fixes): the timeline-en.html entry row that states a number a later entry corrected gets the same
      dated note right after that sentence (gen-entries-en.py carries it to entries/en/<N>.html).
 Callers: scripts/gen-ledger.py (writes, every run), scripts/geo-optimize.py (A3 count fixes; C7 warns when a pointer is
 missing or stale) and scripts/geo-check.py (check 9). Deterministic, no I/O (file contents are passed in). Not a CLI.
@@ -31,7 +31,7 @@ import re, json
 BASE = "https://cynthia-git11.github.io/clawq-diary/"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
-# ---------------- site state (measured from index.html) ----------------
+# ---------------- site state (measured from timeline.html) ----------------
 def site_state(idx):
     """latest: the newest entry's date line (its event date, the date its Day counts — the visible 「截至 DATE（Day N）」 /
     "Last updated DATE · Day N" spans pair the two); latest_iso: its @graph datePublished, which for a backfill (补记) is the written
@@ -42,14 +42,14 @@ def site_state(idx):
     event date); putting W next to the event-date Day N would make the span contradict itself. The next normal entry ends it."""
     n_ids = [int(x) for x in re.findall(r'<div id="entry-(\d+)"', idx)]
     latest = max(n_ids)
-    dm = re.search(r"倩小虾日记 · Day (\d+)", idx)
+    dm = re.search(r'<div id="entry-%d"[^>]*>\s*<div class="entry-date">[^<]*?Day (\d+)' % latest, idx)
     pm = re.search(r'#entry-%d",\s*"datePublished":\s*"([^"]+)"' % latest, idx) or re.search(r'"datePublished": "([^"]+)"', idx)
-    if not (dm and pm): raise ValueError("index.html: Day in <title> or the newest datePublished not found")
+    if not (dm and pm): raise ValueError("timeline.html: Day on the newest card or its datePublished not found")
     ev = entry_dates(idx).get(latest) or pm.group(1)[:10]
     return dict(entries=len(n_ids), latest_entry=latest, day=int(dm.group(1)), latest_iso=pm.group(1), latest=ev)
 
 def entry_dates(idx):
-    """{N: event date YYYY-MM-DD} from each entry's date line in index.html (a <time …> or other inline tag before the date is
+    """{N: event date YYYY-MM-DD} from each entry's date line in timeline.html (a <time …> or other inline tag before the date is
     allowed, so the newest entry never falls back to its @graph datePublished, a backfill's written date; month-only entries are
     left out)"""
     out = {}
@@ -60,43 +60,22 @@ def entry_dates(idx):
 # ---------------- 1. count spans ----------------
 def _cn_date(d): return f"{int(d[:4])} 年 {int(d[5:7])} 月 {int(d[8:10])} 日"
 COUNT_RULES = {   # file → [(label, regex, replacement(st))]; every regex also matches its own output (idempotent)
-    "index.html": [
-        ("FAQ 截至…已发布 N 篇", r"截至 \d{4}-\d{2}-\d{2}（Day \d+）已发布 \d+ 篇", lambda s: f"截至 {s['latest']}（Day {s['day']}）已发布 {s['entries']} 篇"),
-        ("「你正在这里」卡片", r"(?:不定期|每天)更新 · Day \d+ · \d+ 篇</div>", lambda s: f"每天更新 · Day {s['day']} · {s['entries']} 篇</div>"),
+    "timeline.html": [
+        ("FAQ 截至…已发布 N 篇", r"截至 \d{4}-\d{2}-\d{2} 已发布 \d+ 篇", lambda s: f"截至 {s['latest']} 已发布 {s['entries']} 篇"),
     ],
-    "en.html": [
-        ("hero DAY", r'<div class="mag-tag">DAY \d+</div>', lambda s: f'<div class="mag-tag">DAY {s["day"]}</div>'),
-        ("stat Public entries written", r'<div class="stat-val claw-text">\d+</div><div class="stat-lbl">Public entries written</div>',
-         lambda s: f'<div class="stat-val claw-text">{s["entries"]}</div><div class="stat-lbl">Public entries written</div>'),
+    "timeline-en.html": [
+        ("FAQ N entries as of", r"\d+ entries as of \d{4}-\d{2}-\d{2}\.", lambda s: f"{s['entries']} entries as of {s['latest']}."),
     ],
-    "ja.html": [
+    "timeline-ja.html": [
         ("FAQ 時点で N 篇", r"\d{4} 年 \d{1,2} 月 \d{1,2} 日時点で \d+ 篇", lambda s: f"{_cn_date(s['latest'])}時点で {s['entries']} 篇"),
     ],
     "theses.html": [   # buildN.py replaces exactly 「Day {PREV_DAY}、{PREV_N} 篇」 once, PREV_N = the newest ENTRY number (not the div count)
-        ("lede Day、N 篇", r"这本日记写到 Day \d+、\d+ 篇", lambda s: f"这本日记写到 Day {s['day']}、{s['latest_entry']} 篇"),
+("lede 写到第 N 篇", r"写到第 \d+ 篇", lambda s: f"写到第 {s['latest_entry']} 篇"),
     ],
-    "press.html": [
-        ("Last updated", r"Last updated \d{4}\.\d{2}\.\d{2} · Day \d+", lambda s: f"Last updated {s['latest'].replace('-', '.')} · Day {s['day']}"),
-        ("fact sheet", r"· Day \d+ · \d+ 篇", lambda s: f"· Day {s['day']} · {s['entries']} 篇"),
-        ("bio 目前写到", r"目前(?:已连续记录 \d+ 天|写到 Day \d+)、\d+ 篇真实判断", lambda s: f"目前写到 Day {s['day']}、{s['entries']} 篇真实判断"),
-        # cadence wording as press-en.html's one-liner ("aperiodic — updated when there's a call worth making") and index.html
-        ("bio cadence", r"起(?:每天写一本公开日记|公开写一本投资日记（(?:不定期更新、有判断才写|2026-12-29 起每天更新，漏的日子补记并标明)）)，记录天际",
-         lambda s: "起公开写一本投资日记（2026-12-29 起每天更新，漏的日子补记并标明），记录天际"),
-        ("long bio 目前写到 Day N", r"起(?:每天公开发布一篇投资日记《倩小虾日记》，已连续记录 \d+ 天|公开发布投资日记《倩小虾日记》（(?:不定期更新、有判断才写|2026-12-29 起每天更新，漏的日子补记并标明)），目前写到 Day \d+)。",
-         lambda s: f"起公开发布投资日记《倩小虾日记》（2026-12-29 起每天更新，漏的日子补记并标明），目前写到 Day {s['day']}。"),
-        # cadence wording as on index.html / 404.html (2026-06-14 起不定期更新)
-        ("footer", r"(The ClawQ Chronicles</a> · )Day \d+ · (?:持续更新中|不定期更新、有判断才写|每天更新)( 🤖)", lambda s: rf"\g<1>Day {s['day']} · 每天更新\g<2>"),
-    ],
-    "press-en.html": [
-        ("Last updated", r"Last updated \d{4}\.\d{2}\.\d{2} · Day \d+", lambda s: f"Last updated {s['latest'].replace('-', '.')} · Day {s['day']}"),
-        ("fact sheet", r"· Day \d+ · \d+ entries", lambda s: f"· Day {s['day']} · {s['entries']} entries"),
-        ("bio currently Day N, N entries", r"currently <strong>Day \d+, \d+ entries</strong>", lambda s: f"currently <strong>Day {s['day']}, {s['entries']} entries</strong>"),
-        ("bio currently on Day N", r"currently on Day \d+\.", lambda s: f"currently on Day {s['day']}."),
-        # cadence wording as on en.html's footer: daily again since 2026-12-29
-        ("footer", r"(The ClawQ Chronicles</a> · )Day \d+ · (?:auto-updated daily|updated when it matters|updated daily)( 🤖)", lambda s: rf"\g<1>Day {s['day']} · updated daily\g<2>"),
-    ],
+    "press.html": [("写到第 N 篇", r"写到第 \d+ 篇", lambda s: f"写到第 {s['latest_entry']} 篇")],
+    "press-en.html": [("N entries", r"\d+ entries so far", lambda s: f"{s['entries']} entries so far")],
 }
-BLOG_DM = ("index.html", "en.html", "ja.html")
+BLOG_DM = ("timeline.html", "timeline-en.html", "timeline-ja.html")
 
 def sync_counts(name, text, st):
     """→ (text, changed labels, missing labels)"""
@@ -114,7 +93,7 @@ def sync_counts(name, text, st):
 
 # ---------------- 2. FAQ correction pointers ----------------
 QA_RE = re.compile(r'"name":\s*"((?:[^"\\]|\\.)*)",\s*"acceptedAnswer":\s*\{\s*"@type":\s*"Answer",\s*"text":\s*"((?:[^"\\]|\\.)*)"')
-LANG = {"index.html": "zh", "en.html": "en", "ja.html": "ja"}
+LANG = {"timeline.html": "zh", "timeline-en.html": "en", "timeline-ja.html": "ja"}
 TRACK_Q = {"张倩的公开判断 track record 怎么样？哪里可以核验？", "What is Cynthia Zhang's public track record and where can it be verified?",
            "張倩の実績はどこで検証できますか？"}   # kept current by gen-ledger.py itself
 DISC_TAIL = {"zh": ["本日记不构成对任何基金产品的推介或募集要约。"],
@@ -195,7 +174,7 @@ def number_fixes(read):
     rules, warns = [], []
     q = "the real move is ¥27→¥100, ~3.7x the old price"
     t = read("entries/en/114.html")
-    if t and q in t: rules.append(dict(file="en.html", token="~2.1x", entry=114, marker="see entries/en/114.html)",
+    if t and q in t: rules.append(dict(file="timeline-en.html", token="~2.1x", entry=114, marker="see entries/en/114.html)",
                                        text=" (Number corrected on {d} in ENTRY 114: " + q + "; see entries/en/114.html)"))
     else: warns.append("entries/en/114.html: the 3.7x correction sentence not found — ~2.1x pointer not written")
     return rules, warns
@@ -293,12 +272,12 @@ def faq_sync(name, text, calls, stats, updated, dates, overrides=None, num_rules
     json.loads(body2)
     return text[:blk.start(1)] + body2 + text[blk.end(1):], acts, warns
 
-# ---------------- 3. number corrections on archived English entry rows (en.html) ----------------
+# ---------------- 3. number corrections on archived English entry rows (timeline-en.html) ----------------
 ROW_TITLE_RE = re.compile(r'(<div class="entry-row">\s*<span class="erow-date">[^<]*</span>\s*<span class="erow-title">)(.*?)(</span>\s*<span class="erow-tag">.*?</span>'
                           r'(?:\s*<a class="erow-link" href="entries/en/(\d+)\.html">[^<]*</a>)?\s*</div>)', re.S)
 
 def row_fixes(name, text, num_rules, dates):
-    """→ (text, actions). The en.html entry row of an entry whose number a later entry corrected gets the same dated note as
+    """→ (text, actions). The timeline-en.html entry row of an entry whose number a later entry corrected gets the same dated note as
     the FAQ answer, right after the sentence that states the old number (the row text is the published English summary and
     is otherwise left as written; gen-entries-en.py carries the note to entries/en/<N>.html). Idempotent (marker)."""
     acts = []

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 倩小虾日记 · GitHub Pages 发布脚本
+# 张倩的 Agent 日记 · GitHub Pages 发布脚本
 # 用法: bash update.sh "提交说明（可选）"
 # 会自动 add → commit → push，GitHub Pages 自动部署
 

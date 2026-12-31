@@ -8,11 +8,11 @@ human/agent to fix correctly.
 
 Checks:
   1. JSON-LD blocks parse in index/en/ja (the most common GEO breakage)
-  2. atom.xml / sitemap.xml / atom.xsl are well-formed XML
+  2. atom.xml / sitemap.xml / assets/css/feed.css are well-formed XML
   3. robots.txt still allows the key AI crawlers
   4. The newest entry (ItemList position 1) is synced across carriers
   4b. BlogPosting @graph contains all ItemList top-5 (anti silent drift)
-  5. Day count is consistent (title vs stats) in index.html
+  5. Day count is consistent (title vs stats) in timeline.html
   6. atom.xml entries: no duplicates, descending, newest == ItemList position 1
   7. Judgment ledger: theses.html card count == badge count == "N 个重大" (×3) == numberOfItems,
      one date-only dateModified, and the llms.txt ledger line a/b/c/d == the badge counts.
@@ -25,7 +25,7 @@ Checks:
      their output, so this hourly check is the one that actually blocks.
   9. FAQ answers (index/en/ja) that quote a wording data/ledger.json lists as retracted or judged wrong carry the dated
      theses.html#call-N pointer; every such pointer names a call on the ledger and carries that call's current status word
-     (scripts/hub_sync.py STATUS_WORD); and no English answer or en.html entry row states "~2.1x" without the ~3.7x
+     (scripts/hub_sync.py STATUS_WORD); and no English answer or timeline-en.html entry row states "~2.1x" without the ~3.7x
      correction (all written by scripts/gen-ledger.py through scripts/hub_sync.py, in the same run as data/ledger.json).
  10. No dead URL in the discovery files: every <loc> and xhtml:link href in sitemap-index.xml and the sitemaps it lists, and
      every markdown link target on this site in llms.txt, is a file in the repo (a directory URL → its index.html). The
@@ -35,7 +35,7 @@ Checks:
      passes os.path.exists on a Mac and is a 404 online.
  11. Machine timestamps (2026-11-22, author-approved; scripts/machine_dates.py, applied by gen-entry-pages.py, which buildN.py
      runs after every entry): a backfill's (补记) datePublished is its written date (scripts/entry_dates.py, the rule behind
-     data/ledger.json written_date) on entries/<N>.html, entries/en/<N>.html, in the index.html top-5 @graph and as its atom
+     data/ledger.json written_date) on entries/<N>.html, entries/en/<N>.html, in the timeline.html top-5 @graph and as its atom
      <published>; dateModified / <updated> is never earlier than datePublished / <published>; a page's article:published_time /
      modified_time equal its JSON-LD; an entry in the top-5 @graph has the same datePublished there as on its pages (the time of
      day no longer moves when it leaves the top 5); the feed <updated> is not earlier than any entry <updated>.
@@ -68,7 +68,7 @@ def jsonld_blocks(html):
 
 
 # 1. JSON-LD valid
-for f in ["index.html", "en.html", "ja.html", "theses.html", "theses-en.html"]:
+for f in ["index.html", "en.html", "ja.html", "timeline.html", "timeline-en.html", "timeline-ja.html", "theses.html", "theses-en.html"]:
     try:
         for i, b in enumerate(jsonld_blocks(read(f))):
             try:
@@ -79,7 +79,7 @@ for f in ["index.html", "en.html", "ja.html", "theses.html", "theses-en.html"]:
         errors.append(f"{f}: file missing")
 
 # 2. XML well-formed
-for f in ["atom.xml", "sitemap.xml", "atom.xsl"]:
+for f in ["atom.xml", "sitemap.xml"]:
     try:
         ET.parse(f)
     except Exception as e:
@@ -95,15 +95,15 @@ except FileNotFoundError:
     errors.append("robots.txt: file missing")
 
 # 4. Latest entry synced across carriers
-idx = read("index.html")
+idx = read("timeline.html")
 m = re.search(r'"position":\s*1,\s*"url":\s*"[^"]*#(entry-\d+)"', idx)
 if not m:
-    errors.append("index.html: cannot locate latest entry in ItemList (position 1)")
+    errors.append("timeline.html: cannot locate latest entry in ItemList (position 1)")
 else:
     latest = m.group(1)          # e.g. entry-89
     num = latest.split("-")[1]   # e.g. 89
     if f'id="{latest}"' not in idx:
-        errors.append(f'index.html: missing <div id="{latest}"> for latest entry')
+        errors.append(f'timeline.html: missing <div id="{latest}"> for latest entry')
     if f"#{latest}" not in read("atom.xml"):
         errors.append(f"atom.xml: latest {latest} not present")
     if f"#{latest}" not in read("llms.txt"):
@@ -116,18 +116,22 @@ else:
 top5 = re.findall(r'"position":\s*\d+,\s*"url":\s*"[^"]*#(entry-\d+)"', idx)[:5]
 gm = re.search(r'最新 5 篇 BlogPosting.*?<script type="application/ld\+json">(.*?)</script>', idx, re.S)
 if not gm:
-    errors.append("index.html: cannot locate BlogPosting @graph block")
+    errors.append("timeline.html: cannot locate BlogPosting @graph block")
 elif top5:
     graph_ids = set(re.findall(r'#(entry-\d+)', gm.group(1)))
     missing = [e for e in top5 if e not in graph_ids]
     if missing:
-        errors.append(f"index.html: BlogPosting @graph missing {', '.join(missing)} (ItemList top-5 must all be present)")
+        errors.append(f"timeline.html: BlogPosting @graph missing {', '.join(missing)} (ItemList top-5 must all be present)")
 
-# 5. Day count consistency (title vs stats)
-title_day = re.search(r"<title>[^<]*Day (\d+)", idx)
-stats_day = re.search(r'stat-val claw-text">Day (\d+)<', idx)
-if title_day and stats_day and title_day.group(1) != stats_day.group(1):
-    errors.append(f"index.html: Day mismatch — title={title_day.group(1)} stats={stats_day.group(1)}")
+# 5. The newest card's Day number is its date counted from 2026-03-08 (Day 1)
+_c0 = re.search(r'<div class="entry-date">\s*(\d{4})年(\d{1,2})月(\d{1,2})日 · Day (\d+)', idx)
+if not _c0:
+    errors.append("timeline.html: newest card has no readable date line")
+else:
+    import datetime as _dt
+    _dd = (_dt.date(int(_c0.group(1)), int(_c0.group(2)), int(_c0.group(3))) - _dt.date(2026, 3, 8)).days + 1
+    if _dd != int(_c0.group(4)):
+        errors.append(f"timeline.html: newest card says Day {_c0.group(4)}, its date is Day {_dd}")
 
 # 6. atom.xml entries: no duplicate ENTRY numbers, descending order, newest == ItemList position 1
 #    (2026-09-09: derived build scripts silently duplicated 130/132 and dropped 131/133; #entry-N existed in the
@@ -197,9 +201,11 @@ try:
                 if not (len(_cl) >= 12 and _cl in _orig):
                     _ban.append(f"{_f}: {_cl[:60]}")
         if _f.startswith("answers/en/"):
-            for _st in re.findall(r'<div class="aw-status">(.*?)</div>', _h, re.S):
-                if CJK.search(_plain(_st)):
-                    _cjk.append(_f)
+            _st = re.findall(r'<(?:div|p) class="(?:aw-status|aw-lead[^"]*|aw-p[^"]*|later aw-now)"[^>]*>(.*?)</(?:div|p)>', _h, re.S)
+            if not _st and not _f.endswith("index.html"):
+                _cjk.append(_f + " (no answer found)")
+            if any(CJK.search(re.sub(r"[（(][^（）()]*[）)]", "", _plain(_x))) for _x in _st):
+                _cjk.append(_f)
         for _i, _blk in enumerate(jsonld_blocks(_h)):
             try:
                 json.loads(_blk)
@@ -212,7 +218,7 @@ try:
     if len(_ban) > 10:
         errors.append(f"... {len(_ban) - 10} more banned-phrase hits")
     for _x in sorted(set(_cjk))[:10]:
-        errors.append(f"{_x}: English .aw-status contains CJK characters")
+        errors.append(f"{_x}: English answer missing or holds Chinese characters")
     for _x in _ld[:10]:
         errors.append(f"JSON-LD invalid — {_x}")
 except Exception as _e:
@@ -223,7 +229,7 @@ except Exception as _e:
 #    (2026-11-21). The wordings come from data/ledger.json, which gen-ledger.py writes in the same run as the pointers
 #    (scripts/hub_sync.py), so a reconciliation that has not been through gen-ledger.py yet does not turn this red.
 #    Each pointer's status word must equal the call's status in data/ledger.json (a call moved to ✓ / ⏳ is refreshed too),
-#    and the en.html entry rows follow the same ~2.1x rule.
+#    and the timeline-en.html entry rows follow the same ~2.1x rule.
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     sys.dont_write_bytecode = True
@@ -231,7 +237,7 @@ try:
     _L = json.loads(read("data/ledger.json"))
     _C = {c["entry"]: c for c in _L["calls"]}
     _ph = [(c["entry"], p) for c in _L["calls"] for p in (c.get("retracted"), c.get("subclaim_judged_wrong")) if p]
-    for _f in ["index.html", "en.html", "ja.html"]:
+    for _f in ["timeline.html", "timeline-en.html", "timeline-ja.html"]:
         _fb = next((b for b in jsonld_blocks(read(_f)) if '"FAQPage"' in b), None)
         if _fb is None:
             errors.append(f"{_f}: FAQPage block not found")
@@ -249,11 +255,11 @@ try:
                         errors.append(f"{_f}: FAQ 「{_q['name'][:30]}」 points to call-{_n}, which is not on the ledger")
                     elif _w != {_C[_n]["status"]}:
                         errors.append(f"{_f}: FAQ 「{_q['name'][:30]}」 pointer to call-{_n} says {sorted(_w)}, ledger says {_C[_n]['status']} — run scripts/gen-ledger.py")
-            if _f == "en.html" and "~2.1x" in _t and "3.7" not in _t:
-                errors.append(f"en.html: FAQ 「{_q['name'][:30]}」 states ~2.1x without the ENTRY 114 ~3.7x correction — run scripts/gen-ledger.py")
-    for _m in _HS.ROW_TITLE_RE.finditer(read("en.html")):
+            if _f == "timeline-en.html" and "~2.1x" in _t and "3.7" not in _t:
+                errors.append(f"timeline-en.html: FAQ 「{_q['name'][:30]}」 states ~2.1x without the ENTRY 114 ~3.7x correction — run scripts/gen-ledger.py")
+    for _m in _HS.ROW_TITLE_RE.finditer(read("timeline-en.html")):
         if "~2.1x" in _m.group(2) and "3.7" not in _m.group(2):
-            errors.append(f"en.html: entry row {_m.group(4) or '?'} states ~2.1x without the ENTRY 114 ~3.7x correction — run scripts/gen-ledger.py")
+            errors.append(f"timeline-en.html: entry row {_m.group(4) or '?'} states ~2.1x without the ENTRY 114 ~3.7x correction — run scripts/gen-ledger.py")
 except Exception as _e:
     errors.append(f"FAQ ledger-pointer check crashed — {_e}")
 
@@ -308,7 +314,7 @@ except Exception as _e:
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import machine_dates as _MD
-    _idx = read("index.html")
+    _idx = read("timeline.html")
     _D = _MD.index_dates(_idx)
     _bad = []
     def _ge(a, b):
@@ -348,11 +354,11 @@ try:
     _gb = _MD._graph_block(_idx)
     for _g in (_MD.GRAPH_RE.finditer(_idx, _gb[0], _gb[1]) if _gb else []):
         _n, _p, _m = int(_g.group(2)), _g.group(3), _g.group(5)
-        _pub_ok("index.html @graph", _n, _p)
+        _pub_ok("timeline.html @graph", _n, _p)
         if not _ge(_m, _p):
-            _bad.append(f"index.html @graph: ENTRY {_n} dateModified {_m} is earlier than datePublished {_p}")
+            _bad.append(f"timeline.html @graph: ENTRY {_n} dateModified {_m} is earlier than datePublished {_p}")
         if _page_pub.get(_n, {_p}) != {_p}:
-            _bad.append(f"index.html @graph: ENTRY {_n} datePublished {_p} ≠ its pages' {sorted(_page_pub[_n])}")
+            _bad.append(f"timeline.html @graph: ENTRY {_n} datePublished {_p} ≠ its pages' {sorted(_page_pub[_n])}")
     _at = read("atom.xml")
     _ups = []
     for _e in re.findall(r"<entry>.*?</entry>", _at, re.S):
@@ -419,7 +425,7 @@ except Exception as _e:
     errors.append(f"agent-wording check crashed — {_e}")
 
 # 13. Firm figures (2026-12-29, the author's decision): the homepages and press pages carry no fund size, cash returned, DPI
-#     claim, investor testimonial or portfolio-company valuation. Diary cards on index.html (id="entry-N") are left out:
+#     claim, investor testimonial or portfolio-company valuation. Diary cards on timeline.html (id="entry-N") are left out:
 #     a published entry is never edited silently.
 FIRM = re.compile(r"(?:天际|FutureX)[^。\n<>]{0,40}(?:\bAUM\b|管理规模|管理(?:着)?(?:约|近|超过?)? ?[$\d]|under management|manag(?:es|ing) (?:about |over |around |more than |nearly |~)?(?:US)?\$)|"
                   r'<(?:dt|div class="(?:lp-)?metric-lbl")[^>]*>[^<]*(?:AUM|管理规模|現金|现金回报|Cash Returned)|'
@@ -437,11 +443,33 @@ def _no_cards(_s):
         _out.append(_s[_at:_m.start()]); _at = _m.start() + _t.end()
     return "".join(_out) + _s[_at:]
 try:
-    for _f in ("index.html", "en.html", "ja.html", "press.html", "press-en.html"):
+    for _f in ("index.html", "en.html", "ja.html", "timeline.html", "timeline-en.html", "timeline-ja.html", "press.html", "press-en.html"):
         for _x in sorted({_m.group(0)[-60:] for _m in FIRM.finditer(_no_cards(read(_f)))}):
             errors.append(f"{_f}: firm figure or holding valuation is back — {_x!r}")
+    # 13b (2026-12-31): no fund-raising wording on any outward page. Old diary entries keep their text (never edited silently),
+    # so cards and the entry pages up to 184 are left out; the README, Q&A, topic, founder and press pages are all covered.
+    FUND = re.compile(r"合格投资者|qualified investor|海外 ?LP|家族办公室|family office|旗舰基金|flagship fund|Fund VIII|邀请码|invite code|募资中|lp@|contact\?type=lp|/fund-viii|/disclosures|Data Room 申请|申请数据室", re.I)
+    _outward = sorted(set(glob.glob("*.html") + glob.glob("answers/*.html") + glob.glob("answers/en/*.html") + glob.glob("topics/*.html") + ["llms.txt", "README.md"]
+                          + [_p for _p in glob.glob("entries/*.html") + glob.glob("entries/en/*.html") if re.search(r"/(\d+)\.html$", _p) and int(re.search(r"/(\d+)\.html$", _p).group(1)) > 184]))
+    for _f in _outward:
+        for _x in sorted({_m.group(0) for _m in FUND.finditer(_no_cards(read(_f)))}):
+            errors.append(f"{_f}: fund-raising wording {_x!r}")
 except Exception as _e:
     errors.append(f"firm-figure check crashed — {_e}")
+
+# 14. Homepages (generated by scripts/gen-home.py from timeline*.html): present, small, newest entry shown, old #entry-N links forwarded
+try:
+    for _f, _own in (("index.html", ""), ("en.html", "en.html"), ("ja.html", "ja.html")):
+        _h = read(_f)
+        if 'id="entry-' in _h: errors.append(f"{_f}: holds diary cards — the card source is timeline*.html; run scripts/gen-home.py")
+        if len(_h.encode("utf-8")) > 400_000: errors.append(f"{_f}: {len(_h.encode('utf-8'))} bytes — the homepage must stay under 400 KB")
+        if f'<link rel="canonical" href="{BASE}{_own}"' not in _h: errors.append(f"{_f}: canonical is not {BASE}{_own}")
+        if f'"@id": "{BASE}#cynthia"' not in _h or f'"@id": "{BASE}#blog"' not in _h: errors.append(f"{_f}: JSON-LD does not define #cynthia and #blog")
+        if "gen-home:hash" not in _h: errors.append(f"{_f}: the redirect for old #entry-N links is missing")
+    if m and not re.search(r'href="(?:%s)?entries/%s\.html"' % (re.escape(BASE), num), read("index.html")):
+        errors.append(f"index.html: the newest entry (entries/{num}.html) is not linked — run scripts/gen-home.py")
+except Exception as _e:
+    errors.append(f"homepage check crashed — {_e}")
 
 if errors:
     print("GEO health check FAILED:")

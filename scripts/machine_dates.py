@@ -8,7 +8,7 @@ Publication date P
     (ENTRY 126/127), later than its full event date (entry_dates.written_of: the rule gen-ledger.py uses for written_date in
     data/ledger.json). Its P is the written date; every other entry's P is its entry (event) date, so nothing changes for it.
 Time of day
-    data/published-times.json {"N": "HH:MM:SS"}: frozen the first time a generator sees ENTRY N in index.html's top-5 BlogPosting
+    data/published-times.json {"N": "HH:MM:SS"}: frozen the first time a generator sees ENTRY N in timeline.html's top-5 BlogPosting
     @graph, i.e. the hour buildN.py wrote (make_daily.py: the publishing hour, 08 for a backfill); an entry never seen there
     (everything before ENTRY 162) keeps 13:00:00, the time its page has always shown. Before 2026-11-22 a page took the time from
     the @graph while the entry was in the top 5 and fell back to 13:00 once it dropped out, so datePublished moved 5 hours a few
@@ -20,7 +20,7 @@ Where (each writer applies the same rule)
                                             "Written W" line (a normal entry's page keeps 「发布 DATE」);
     entries/, entries/en/, topics/*.html   CollectionPage hasPart datePublished (topic dateModified and sitemap-topics lastmod:
                                             the latest P of the topic's entries);
-    index.html, atom.xml, sitemap.xml      post-processing of what buildN.py writes (it stamps the event date): fix_hub() sets a
+    timeline.html, atom.xml, sitemap.xml      post-processing of what buildN.py writes (it stamps the event date): fix_hub() sets a
                                             backfill's top-5 @graph datePublished / dateModified, fix_atom() a backfill's
                                             <published> / <updated> and the feed <updated> (= the latest entry <updated>),
                                             fix_sitemap() buildN.py's page <lastmod> stamps when the newest entry is a backfill
@@ -28,8 +28,8 @@ Where (each writer applies the same rule)
                                             Run by gen-entry-pages.py, which buildN.py runs after every entry, so the next
                                             buildN.py run reads a fixed tree (it keys on titles, entry numbers, the @graph order
                                             and size, and the first <updated>, which stays the feed's own).
-Unchanged: the human-visible timeline date, Day number, entry order (index.html, atom.xml: by ENTRY number, descending, as
-    geo-check.py check 6 requires) and titles. One visible consequence: the styled feed page (atom.xsl) shows substring(<updated>,
+Unchanged: the human-visible timeline date, Day number, entry order (timeline.html, atom.xml: by ENTRY number, descending, as
+    geo-check.py check 6 requires) and titles. One visible consequence: the styled feed page (assets/css/feed.css) shows substring(<updated>,
     1, 10) above each item, so a backfill's item there carries its written date (when it reached the feed), not its event date.
 Checked by geo-check.py check 11 (published = written date for a backfill, modified >= published, meta = JSON-LD, feed <updated>).
 Deterministic and idempotent; the only I/O is data/published-times.json (load_times)."""
@@ -61,7 +61,7 @@ def later(a, b):
     return b if b > a else a
 
 def _graph_block(idx):
-    """(start, end) of the index.html JSON-LD block that carries the top-5 BlogPosting @graph (buildN.py's json_block)"""
+    """(start, end) of the timeline.html JSON-LD block that carries the top-5 BlogPosting @graph (buildN.py's json_block)"""
     i = idx.find('"@type": "BlogPosting"')
     if i < 0: return None
     tag = '<script type="application/ld+json">'; a = idx.rfind(tag, 0, i)
@@ -69,10 +69,10 @@ def _graph_block(idx):
     a += len(tag); b = idx.find("</script>", i)
     return (a, b) if b > a else None
 
-GRAPH_RE = re.compile(r'("url": "' + re.escape(BASE) + r'#entry-(\d+)",\s*"datePublished": ")([^"]+)(",\s*"dateModified": ")([^"]+)(")')
+GRAPH_RE = re.compile(r'("url": "' + re.escape(BASE) + r'(?:timeline\.html)?#entry-(\d+)",\s*"datePublished": ")([^"]+)(",\s*"dateModified": ")([^"]+)(")')
 
 def graph_times(idx):
-    """{N: time of day "HH:MM:SS" (+08:00)} of the entries in index.html's top-5 BlogPosting @graph"""
+    """{N: time of day "HH:MM:SS" (+08:00)} of the entries in timeline.html's top-5 BlogPosting @graph"""
     gb = _graph_block(idx); out = {}
     if not gb: return out
     for m in GRAPH_RE.finditer(idx, gb[0], gb[1]):
@@ -81,7 +81,7 @@ def graph_times(idx):
     return out
 
 def load_times(read_root, idx, write_root=None):
-    """data/published-times.json, plus the entries index.html's top-5 @graph shows that it does not hold yet (frozen from then on;
+    """data/published-times.json, plus the entries timeline.html's top-5 @graph shows that it does not hold yet (frozen from then on;
     written back to write_root, default read_root, only when something was added). → {N: "HH:MM:SS"}"""
     p = os.path.join(read_root, TIMES_FILE)
     raw = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
@@ -97,7 +97,7 @@ def load_times(read_root, idx, write_root=None):
 # entry_dates.backfill_written; index_dates() reads them the same way for geo-check.py check 11
 
 def index_dates(idx):
-    """{N: (entry date, backfill written date or "")} for every <div id="entry-N"> block of index.html (the block runs to its
+    """{N: (entry date, backfill written date or "")} for every <div id="entry-N"> block of timeline.html (the block runs to its
     matching </div>; the same reading as gen-entry-pages.py, through scripts/entry_dates.py). ValueError on an unbalanced block
     or an entry whose written-date markers disagree."""
     import entry_dates as ED
@@ -116,7 +116,7 @@ def index_dates(idx):
     return out
 
 def fix_hub(idx, dates, times):
-    """index.html top-5 BlogPosting @graph: a backfill's datePublished = its written date (+ frozen time), dateModified = the later
+    """timeline.html top-5 BlogPosting @graph: a backfill's datePublished = its written date (+ frozen time), dateModified = the later
     of the two; non-backfills untouched. Text edit in place (buildN.py re-parses the block and asserts its order and size)."""
     gb = _graph_block(idx)
     if not gb: return idx, []

@@ -8,7 +8,7 @@
  },
  "faq_calls": {
   "_doc": "Hand-checked 2026-11-21 against index.html / en.html. FAQ answer (exact question) → the ledger calls it restates, for answers whose lead date has several entries (scripts/hub_sync.py rule c; [] = restates none of the ✗/◐ calls of that date). 2026-06-13 = ENTRY 74/75/76/78 (only 75, the SpaceX IPO call, is on the ledger; ✗ via ENTRY 111); 2026-09-29 = ENTRY 140 (Vercel gateway, ◐) and 141 (OpenAI 149 minutes, ✗). The ENTRY 125 answer also restates ENTRY 118's status (「并补报 ENTRY 118 证伪口：Sol 从未降价…继续进行中」), now ✗. 2026-09-25 = ENTRY 136 (Akamai warrant), 137 (Meta Muse), 138 (TypeSafe Jev), 139 (Nscale S-1), one answer each; the TypeSafe Jev answer is ENTRY 138 (⏳, its sub-claim 「促销一停采用就掉」 judged wrong on 2026-11-13). The ENTRY 127 answer calls Stripe–OpenRouter 「系 ENTRY 125 判断的外部验证」, and 125 is now ◐.",
-  "index.html": {
+  "timeline.html": {
    "Anthropic 的 $600B ARR 传闻靠谱吗？张倩怎么核这笔账？": [
     118,
     125
@@ -43,7 +43,7 @@
    "张倩怎么看 Fable 5 叫停对中国开源模型的影响？": [],
    "张倩说的'AI 双边国家化'是什么？": []
   },
-  "en.html": {
+  "timeline-en.html": {
    "How does Cynthia Zhang read the US government halting Fable 5?": [],
    "How does Cynthia Zhang read China's $295B national compute plan?": [],
    "How does Cynthia Zhang read the SpaceX IPO's impact on AI markets?": [
@@ -369,7 +369,7 @@
   "109": [
    {
     "date": "2027-01-22",
-    "what": "结案：降级条件已不可能成立，原文没写怎样算验证，由作者定状态",
+    "what": "降级条件已不可能成立，原文没写怎样算说对，到这天我来定",
     "words": "维持 ⏳ 至 2027-01-22"
    }
   ],

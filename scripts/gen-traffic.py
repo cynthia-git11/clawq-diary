@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-倩小虾日记 · 访问数据日报生成器（真实数据版）
+张倩的 Agent 日记 · 访问数据日报生成器（真实数据版）
 
 数据源：自建 Cloudflare Worker + D1（~/clawq-analytics-worker）
   环境变量 CLAWQ_STATS_URL 指向 Worker，例：
@@ -29,7 +29,8 @@ CN_NAME = {
     "DE": ("德国", "\U0001F1E9\U0001F1EA"), "KR": ("韩国", "\U0001F1F0\U0001F1F7"),
     "AU": ("澳大利亚", "\U0001F1E6\U0001F1FA"), "XX": ("其他", "\U0001F310"),
 }
-PAGE_NAME = {"index.html": "中文 (index)", "en.html": "English (en)",
+PAGE_NAME = {"timeline.html": "中文时间线 (timeline)", "timeline-en.html": "English timeline",
+             "timeline-ja.html": "日本語 timeline", "index.html": "中文 (index)", "en.html": "English (en)",
              "ja.html": "日本語 (ja)", "theses.html": "判断总账 (theses)",
              "analytics.html": "数据看板", "": "中文 (index)"}
 
@@ -76,7 +77,7 @@ if stats is None or not stats.get("daily"):
         f.write("window.CLAWQ_ANALYTICS = " + json.dumps(out, ensure_ascii=False, indent=2) + ";\n")
 
     md = [
-        "# 📊 倩小虾日记 · 访问数据日报", "",
+        "# 张倩的 Agent 日记 · 访问数据日报", "",
         f"> 生成于 {TODAY.isoformat()} · 数据源：自建 Cloudflare Worker + D1（无第三方、无 cookie）", "",
         "## ⚠️ 暂无真实数据", "",
         f"原因：{reason}", "",
@@ -122,7 +123,7 @@ y = daily[-1]
 p = daily[-2] if len(daily) > 1 else {}
 read_cnt = round(y.get("pv", 0) * (y.get("completion_rate") or 0))
 md = [
-    "# 📊 倩小虾日记 · 访问数据日报", "",
+    "# 张倩的 Agent 日记 · 访问数据日报", "",
     f"> 生成于 {out['generated']} · 数据区间 {daily[0]['date']} → {daily[-1]['date']}"
     f"（{len(daily)} 天）· 数据源：自建 Cloudflare Worker + D1 · 无第三方、无 cookie、不存 PII", "",
     f"## 今日快报（{y['date']}）", "",
