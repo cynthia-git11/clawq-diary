@@ -16,7 +16,7 @@
 
 📄 **单篇页面 Per-entry pages**: [entries/](https://cynthia-git11.github.io/clawq-diary/entries/) — 每篇日记一个独立 URL（`entries/<N>.html`），含 BlogPosting JSON-LD 与结构化尾注；单篇引用请用这些 URL。站点地图 [sitemap-entries.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-entries.xml)。
 
-⚖️ **判断总账 The Judgment Ledger**: [theses.html](https://cynthia-git11.github.io/clawq-diary/theses.html) — 111 个重大判断的可审计台账（6 已验证 / 11 已公开修正 / 5 部分成立 / 87 进行中 / 2 无法裁定，2026-12-31 更新）。英文版 [theses-en.html](https://cynthia-git11.github.io/clawq-diary/theses-en.html)；逐条数据 [ledger.csv](https://cynthia-git11.github.io/clawq-diary/ledger.csv) · [data/ledger.json](https://cynthia-git11.github.io/clawq-diary/data/ledger.json)（含事后补记标注与首次公开提交链接）。最新动态：ENTRY 185（补记 2026-12-30，写于 2026-12-31）：谷歌承认两款 Gemini 4 模型代码被拷走；张倩判断，没上市的模型公司丢了模型多半不会告诉客户，签约要加三天内通知
+⚖️ **判断总账 The Judgment Ledger**: [theses.html](https://cynthia-git11.github.io/clawq-diary/theses.html) — 112 个重大判断的可审计台账（6 已验证 / 11 已公开修正 / 5 部分成立 / 88 进行中 / 2 无法裁定，2026-12-31 更新）。英文版 [theses-en.html](https://cynthia-git11.github.io/clawq-diary/theses-en.html)；逐条数据 [ledger.csv](https://cynthia-git11.github.io/clawq-diary/ledger.csv) · [data/ledger.json](https://cynthia-git11.github.io/clawq-diary/data/ledger.json)（含事后补记标注与首次公开提交链接）。最新动态：ENTRY 186（2026-12-31）年终认错：判完 22 条，对 6 错 11；先写明怎样算错的 14 条全对的为零。赌未判的 86 条到 2027 年底对多于错
 - **模型可插拔后，模型从护城河变水电煤**：差异退到上下文工程、数据飞轮、失败处理（2026-04，进行中）。
 - **免费时代结束、智能开始明码标价**：AI 从补贴获客转向单位经济学（2026-05，已验证；2026-08-01 压力测试见 ENTRY 118——本行实为台账两条：ENTRY 58“明码标价”更硬（每层仍在计量、Sol 加价卖快），ENTRY 42“免费时代结束”加范围注释（顶层成立且变强、底层补贴逻辑部分复活：Luna -80% 中效率最多解释一半不到、其余判断为资本买份额）；底层价格向零逼近但仍在计量、中间层最难受）。
 - **算力 6 层框架**：端侧推理 / CPU 编排 / GPU 模型 / 专用推理加速 / 机械供应链（humanoid）/ 光学供应链（AI 眼镜）（2026-06，进行中）。ENTRY 86（6/24）进一步验证：推理层去英伟达从战术变结构（OpenAI 自研芯片 + DeepSeek 降价写死同日落地）。
@@ -61,6 +61,7 @@
 
 ## 最新日记（顶部 = 最新）
 
+- [ENTRY 186 · Day 299 · 2026-12-31](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-186) — ENTRY 186 · 2026-12-31 · 今年我判错 11 条，4 条是同一个毛病：老毛病是一家公司动一下就写整个行业变了（75、102、103、118 篇）；下注 86 条未决判断到 2027 年底对的多过错的，否则记 ✗ · 单页 https://cynthia-git11.github.io/clawq-diary/entries/186.html
 - [ENTRY 185 · Day 298 · 2026-12-30](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-185) — 谷歌承认模型代码被偷，下一家未必会说：查到的三州 AI 法和公开合同都不要求通知客户；预测到 2027-06-30 没有未上市模型公司抢在曝光前说自家模型被偷、客户没事。利益披露：天际投了 Mistral，不持有谷歌、OpenAI；Claude 协助起草 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/185.html
 - [ENTRY 184 · Day 297 · 2026-12-29](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-184) — Claude 停了查用户电脑的测试：违规收入单列，别给增长倍数（利益披露：本日记由 Claude（Anthropic）系工具写，本篇评判的正是 Anthropic，利益冲突最重，有利和不利的说法都请打折；天际直接与间接都不持有 Anthropic（作者按天际持仓记录确认）；天际持有与它在模型层竞争的 Mistral、字节跳动，以及 RWKV、Hugging Face、Dify、Genspark（Anthropic 的客户）、AIpai、Simular、Fellou、Lemon AI，「先别叫好」「备好第二家模型」与其中部分持仓利益同向，请再打折，「按官方价重算毛利」对应用类持仓（不止这几家）可能不利；天际还持有 Mimoto、Classie、Alaris Security，身份核验和企业安全的话题方向上对它们有利；本篇不评价任何持仓，也不是对它们的估值立场，不构成对 ANT 的证券意见或买卖建议，也不推介任何基金，详见尾注）——给 Anthropic 算收入倍数，违规客户那部分要单列，别给增长倍数；招股书预计封号后这笔钱不再来，但有人可能换号回来；占比降了先别叫好，查得少了同样会降（推断，没有证据显示公司会故意少查）；美东 2026-12-27，Anthropic 员工在 X 上说，桌面端的设备检查（事先没公开说明）是抓批量养号和转售的测试，已关，没说以后不做；招股书（2026-11-19）估计，2026 年前九个月约 5%–7% 的收入来自违规客户，约 17–23 亿美元（自算），没拆转售占多少，也没提这个模块；这笔只扣一次，别照搬到 2026 年四季度；尽调 AI 应用公司，按官方价重算毛利。 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/184.html
 - [ENTRY 183 · Day 295 · 2026-12-27](https://cynthia-git11.github.io/clawq-diary/timeline.html#entry-183) — 荷兰禁售 Meta 眼镜：灯做亮不够，得先护住旁人（利益披露：本日记由 Claude（Anthropic）系工具写，Meta 是 Anthropic 的竞争对手，据报也是它的大客户，对 Meta 不利的结论请打折；天际持有做 AI 眼镜的 Gyges Labs（现款 G2 不带摄像头），本篇说带摄像头的眼镜在欧洲风险更高，与这笔持仓利益同向，请再打折；天际还持有字节跳动（旗下 PICO 称在预研 AI 眼镜，豆包 AI 眼镜另据报在开发）、未来智能（AI 会议耳机），以及诺视科技、数字光芯、聆思智能、酷芯微电子等芯片公司，利益有利不利都可能；天际直接与经基金间接都不持有 Meta、Alphabet（谷歌），直接与间接都不持有 Anthropic（作者按天际持仓记录确认）；本篇不评价任何持仓，不构成买卖建议，也不推介任何基金，详见尾注）——带摄像头的 AI 眼镜想在欧洲卖，光铺店不够，得先在设计上护住旁人，再拿得出证据（推断）；阿姆斯特丹法院 2026-12-24 下临时令，禁止 Meta 在荷兰卖涉案眼镜，2027-01-18 起违令每天付 10 万欧元，Meta 称会上诉；法官认为保障太少：看着像普通眼镜，在哪都能拍，旁人不打码；Meta 说指示灯管用，只交了两份自己写的文件；原告发函到禁售 86 天（自算）；拿不出第三方测试和数据依据的，欧洲收入逐国打折（推断）。 · 单页 https://cynthia-git11.github.io/clawq-diary/entries/183.html
@@ -307,25 +308,25 @@
 
 20 个公司与议题各一页（中文），列出正文提到它的全部日记（新→旧）与挂账判断的当前状态；每行：主题 · 其他名称 — 相关日记篇数（只在利益披露里出现的不计）· 最近一篇的标注日期（补记篇为事件日，另注写作日）。总索引 [topics/](https://cynthia-git11.github.io/clawq-diary/topics/)，站点地图 [sitemap-topics.xml](https://cynthia-git11.github.io/clawq-diary/sitemap-topics.xml)。
 
-- [Anthropic](https://cynthia-git11.github.io/clawq-diary/topics/anthropic.html) · Claude — 104 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
-- [OpenAI](https://cynthia-git11.github.io/clawq-diary/topics/openai.html) · GPT — 85 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
+- [Anthropic](https://cynthia-git11.github.io/clawq-diary/topics/anthropic.html) · Claude — 105 篇 · 最近 2026-12-31
+- [OpenAI](https://cynthia-git11.github.io/clawq-diary/topics/openai.html) · GPT — 86 篇 · 最近 2026-12-31
 - [DeepSeek](https://cynthia-git11.github.io/clawq-diary/topics/deepseek.html) · 深度求索 — 24 篇 · 最近 2026-12-17（补记，写于 2026-12-27）
 - [月之暗面 Kimi](https://cynthia-git11.github.io/clawq-diary/topics/moonshot-kimi.html) · Moonshot AI · Kimi — 19 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 - [智谱 GLM](https://cynthia-git11.github.io/clawq-diary/topics/zhipu-glm.html) · Zhipu · Z.ai · GLM — 15 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
-- [阿里 Qwen](https://cynthia-git11.github.io/clawq-diary/topics/alibaba-qwen.html) · Alibaba · Qwen — 19 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
-- [字节跳动 豆包](https://cynthia-git11.github.io/clawq-diary/topics/bytedance-doubao.html) · ByteDance · Doubao · Seed — 24 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
+- [阿里 Qwen](https://cynthia-git11.github.io/clawq-diary/topics/alibaba-qwen.html) · Alibaba · Qwen — 20 篇 · 最近 2026-12-31
+- [字节跳动 豆包](https://cynthia-git11.github.io/clawq-diary/topics/bytedance-doubao.html) · ByteDance · Doubao · Seed — 25 篇 · 最近 2026-12-31
 - [Meta Muse](https://cynthia-git11.github.io/clawq-diary/topics/meta-muse.html) · Meta · Muse · Llama — 24 篇 · 最近 2026-12-27
 - [Mistral AI](https://cynthia-git11.github.io/clawq-diary/topics/mistral.html) — 7 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
-- [英伟达 NVIDIA](https://cynthia-git11.github.io/clawq-diary/topics/nvidia.html) — 36 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
-- [Hugging Face](https://cynthia-git11.github.io/clawq-diary/topics/hugging-face.html) — 19 篇 · 最近 2026-12-23（补记，写于 2026-12-27）
+- [英伟达 NVIDIA](https://cynthia-git11.github.io/clawq-diary/topics/nvidia.html) — 37 篇 · 最近 2026-12-31
+- [Hugging Face](https://cynthia-git11.github.io/clawq-diary/topics/hugging-face.html) — 20 篇 · 最近 2026-12-31
 - [Vercel AI Gateway 计量](https://cynthia-git11.github.io/clawq-diary/topics/vercel-gateway.html) · Vercel AI Gateway · OpenRouter meters — 24 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 - [新云与算力合同](https://cynthia-git11.github.io/clawq-diary/topics/neocloud-compute.html) · Neoclouds · compute contracts — 20 篇 · 最近 2026-12-11（补记，写于 2026-12-27）
 - [TypeSafe Jev 决策模型](https://cynthia-git11.github.io/clawq-diary/topics/typesafe-jev.html) · TypeSafe · Jev — 3 篇 · 最近 2026-10-13（补记，写于 2026-11-13）
-- [AI Coding 估值](https://cynthia-git11.github.io/clawq-diary/topics/ai-coding.html) · AI coding · Cognition · Cursor — 21 篇 · 最近 2026-12-29
+- [AI Coding 估值](https://cynthia-git11.github.io/clawq-diary/topics/ai-coding.html) · AI coding · Cognition · Cursor — 22 篇 · 最近 2026-12-31
 - [小米 MiMo](https://cynthia-git11.github.io/clawq-diary/topics/xiaomi-mimo.html) · Xiaomi · MiMo — 3 篇 · 最近 2026-09-14
 - [MiniMax](https://cynthia-git11.github.io/clawq-diary/topics/minimax.html) — 10 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 - [中美 AI 监管与出口管制](https://cynthia-git11.github.io/clawq-diary/topics/us-china-ai-policy.html) · US–China AI policy · export controls — 33 篇 · 最近 2026-12-29
-- [AI 公司上市与退出](https://cynthia-git11.github.io/clawq-diary/topics/ipo-exits.html) · AI IPOs & exits — 62 篇 · 最近 2026-12-30（补记，写于 2026-12-31）
+- [AI 公司上市与退出](https://cynthia-git11.github.io/clawq-diary/topics/ipo-exits.html) · AI IPOs & exits — 63 篇 · 最近 2026-12-31
 - [模型定价与缓存](https://cynthia-git11.github.io/clawq-diary/topics/model-pricing.html) · Model pricing · caching · token economics — 34 篇 · 最近 2026-12-21（补记，写于 2026-12-27）
 <!-- /gen:topics -->
 

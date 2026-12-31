@@ -2134,6 +2134,43 @@
     "title": "グーグルはモデルのコード盗難を認めた。次の会社が言うとは限らない",
     "hook": "OpenAIは2023年に侵入され、社員と取締役会にしか伝えなかったと報じられた"
    }
+  },
+  "186": {
+   "kind": "native",
+   "date": "2026-12-31",
+   "shape": "confess",
+   "title": "今年我判错 11 条，4 条是同一个毛病",
+   "hook": "看见一家公司动，我就写整个行业变了",
+   "body": [
+    "今年我公开记下的判断，到今早判完 22 条：对 6 条，错 11 条，部分对 5 条。",
+    "错的里头有 4 条是同一个毛病：看见一家公司动，我就写整个行业变了。SpaceX 首日涨 19%，我写退出通道打通了，一个月后它跌破发行价。阿里禁用 Claude Code，我就说中国企业的采购要脱钩，一个月过去没有第二家，我拖到 11 月 13 日才认。",
+    "还有一条隔天就错了。11 月 21 日我写，英伟达谁当 CEO 得先过华盛顿那关，股东写信没用。第二天，董事会把黄仁勋请回来了。这几家天际都不持有，英伟达正要买我们投的 Hugging Face。",
+    "有人跟你讲「某某都这么干了，全行业会跟」，先问第二家是谁。我就是没等第二家出来就下笔的。",
+    "对的 6 条也没什么好吹的。写的时候，没有一条说过怎样算我错。公开清单上的第 59 篇，说跨模型一致性「会成为产品功能」，写的时候已经有产品上线了。后来我学乖了，先写清楚怎样算我错。这样的 14 条，错 9 条，部分对 5 条，全对的一条没有。",
+    "我有个现成的借口：错的常常半路就判了，对的多半要等到期。行，那就等。不算今天新写的 2 条，没判完的还有 86 条，我赌到明年年底，对的比错的多。以后写的也不算，到期拖着不判算我错。裁判是我自己，欢迎来翻案。"
+   ],
+   "quote": "",
+   "en": {
+    "title": "I was wrong 11 times this year, four times the same way",
+    "hook": "One company moved, and I wrote that a whole industry had turned.",
+    "body": [
+     "I log my calls in public, and as of this morning 22 of this year's are settled. Six right, eleven wrong, five partly right. More wrong than right.",
+     "Four of the misses are the same mistake: one company moves, and I write that the whole industry has turned. SpaceX rose 19% on its first day and I wrote that the exit window was open. A month later it traded below its IPO price. Alibaba banned Claude Code, so I said Chinese corporate buyers were decoupling. A month went by and no second company followed. I didn't own up until November 13.",
+     "One call lasted a day. On November 21 I wrote that whoever ran Nvidia had to clear Washington first and that shareholder letters wouldn't change it. The next day the board brought Jensen Huang back. FutureX owns none of the companies named here, though Nvidia is buying Hugging Face, which we've invested in.",
+     "So when someone tells you a big name has already done it and everyone else will follow, ask who the second one is. Four times this year, I didn't wait to find out.",
+     "The six I got right are nothing to brag about. When I wrote them, not one said what would prove me wrong. Take call 59: my ledger has it down as “cross-model consistency will become a product feature.” A product had already shipped it the day I wrote that entry. Then I got stricter and spelled out what would prove me wrong before making the call. Fourteen settled calls were written that way. Nine wrong, five partly right, none fully right.",
+     "I do have an excuse ready: a miss often shows up early, while a hit mostly has to wait for its due date. Fine, let's wait. As of this morning 86 calls were still open, and I'm betting that by the end of 2027 more of them will be right than wrong. The two I wrote today don't count, nor does anything later. If one comes due and I stall, that's a miss. I'm the referee, so come and challenge me."
+    ]
+   },
+   "ja": {
+    "title": "今年は11件外した。うち4件は同じ癖だった",
+    "hook": "1社が動くと、業界全体が変わったと書いてしまう。",
+    "body": [
+     "今年公開で書いた判断のうち、今朝の時点で22件に決着がつきました。当たり6、外れ11、一部当たり5。外れのほうが多いです。",
+     "外れのうち4件は同じ間違いです。1社が動いただけで、業界全体が変わったと書いてしまう。SpaceXが上場初日に19%上がったのを見て、出口は開いたと書きました。1か月あまりで公開価格を割りました。アリババがClaude Codeを禁止したときは、中国の大企業が調達先を切り離し始めたと書きました。1か月たっても2社目は現れず、間違いを認めたのは11月13日でした。翌日に外れたものもあります。11月21日、エヌビディアのCEOが誰になるにせよ、まずワシントンの関門を越えなければならないと書きました。翌日、取締役会はジェンスン・フアン氏をCEOに復帰させました。ここに挙げた会社に、FutureXは投資していません（ただしエヌビディアは、私たちが投資するHugging Faceの買収を発表しています）。",
+     "今日書いた2件を除いて、まだ決着していない判断が86件あります。2027年末までに、当たりが外れを上回るほうに賭けています。"
+    ]
+   }
   }
  }
 }
