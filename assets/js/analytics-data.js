@@ -1,12 +1,12 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 581,
-    "uniques": 624,
+    "pv": 587,
+    "uniques": 632,
     "median_time_sec": 0,
     "completion_rate": 0.005,
     "shares": 0
@@ -214,8 +214,16 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2026-12-31",
-      "pv": 139,
-      "uniques": 134,
+      "pv": 142,
+      "uniques": 139,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
+    },
+    {
+      "date": "2027-01-01",
+      "pv": 3,
+      "uniques": 3,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -227,13 +235,13 @@ window.CLAWQ_ANALYTICS = {
       "code": "SG",
       "flag": "🇸🇬",
       "pct": 0.635,
-      "pv": 369
+      "pv": 373
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.143,
+      "pct": 0.141,
       "pv": 83
     },
     {
@@ -265,15 +273,15 @@ window.CLAWQ_ANALYTICS = {
       "pv": 9
     },
     {
-      "name": "MY",
-      "code": "MY",
-      "flag": "🌐",
-      "pct": 0.012,
-      "pv": 7
-    },
-    {
       "name": "BR",
       "code": "BR",
+      "flag": "🌐",
+      "pct": 0.014,
+      "pv": 8
+    },
+    {
+      "name": "MY",
+      "code": "MY",
       "flag": "🌐",
       "pct": 0.012,
       "pv": 7
@@ -310,14 +318,22 @@ window.CLAWQ_ANALYTICS = {
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.052
+      "pct": 0.051
     },
     {
       "lang": "topics/zhipu-glm",
       "pct": 0.012
     },
     {
+      "lang": "topics/mistral",
+      "pct": 0.009
+    },
+    {
       "lang": "判断总账 (theses)",
+      "pct": 0.009
+    },
+    {
+      "lang": "answers/index",
       "pct": 0.009
     },
     {
@@ -325,15 +341,7 @@ window.CLAWQ_ANALYTICS = {
       "pct": 0.007
     },
     {
-      "lang": "topics/mistral",
-      "pct": 0.007
-    },
-    {
       "lang": "topics/index",
-      "pct": 0.007
-    },
-    {
-      "lang": "answers/index",
       "pct": 0.007
     },
     {
@@ -341,18 +349,18 @@ window.CLAWQ_ANALYTICS = {
       "pct": 0.005
     },
     {
-      "lang": "entries/175",
+      "lang": "entries/184",
       "pct": 0.005
     },
     {
-      "lang": "entries/168",
+      "lang": "entries/175",
       "pct": 0.005
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 574
+      "pv": 580
     },
     {
       "ref": "cynthia-git11.github.io",
