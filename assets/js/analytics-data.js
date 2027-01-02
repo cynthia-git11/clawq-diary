@@ -1,14 +1,14 @@
 /* 自建追踪 · 真实数据（Cloudflare Worker + D1）· 无第三方、无 cookie、不存 PII */
 window.CLAWQ_ANALYTICS = {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "range_days": 30,
   "source": "self-hosted-worker-d1",
   "status": "live",
   "totals": {
-    "pv": 611,
-    "uniques": 663,
+    "pv": 659,
+    "uniques": 711,
     "median_time_sec": 0,
-    "completion_rate": 0.005,
+    "completion_rate": 0.004,
     "shares": 0
   },
   "daily": [
@@ -222,8 +222,16 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "date": "2027-01-01",
-      "pv": 27,
-      "uniques": 34,
+      "pv": 56,
+      "uniques": 63,
+      "shares": 0,
+      "median_time_sec": 0,
+      "completion_rate": 0
+    },
+    {
+      "date": "2027-01-02",
+      "pv": 19,
+      "uniques": 19,
       "shares": 0,
       "median_time_sec": 0,
       "completion_rate": 0
@@ -234,49 +242,49 @@ window.CLAWQ_ANALYTICS = {
       "name": "新加坡",
       "code": "SG",
       "flag": "🇸🇬",
-      "pct": 0.65,
-      "pv": 397
+      "pct": 0.671,
+      "pv": 442
     },
     {
       "name": "美国",
       "code": "US",
       "flag": "🇺🇸",
-      "pct": 0.136,
-      "pv": 83
+      "pct": 0.129,
+      "pv": 85
     },
     {
       "name": "日本",
       "code": "JP",
       "flag": "🇯🇵",
-      "pct": 0.034,
+      "pct": 0.032,
       "pv": 21
     },
     {
       "name": "ID",
       "code": "ID",
       "flag": "🌐",
-      "pct": 0.021,
+      "pct": 0.02,
       "pv": 13
     },
     {
       "name": "VN",
       "code": "VN",
       "flag": "🌐",
-      "pct": 0.018,
+      "pct": 0.017,
       "pv": 11
     },
     {
       "name": "BD",
       "code": "BD",
       "flag": "🌐",
-      "pct": 0.015,
+      "pct": 0.014,
       "pv": 9
     },
     {
       "name": "BR",
       "code": "BR",
       "flag": "🌐",
-      "pct": 0.013,
+      "pct": 0.012,
       "pv": 8
     },
     {
@@ -287,38 +295,38 @@ window.CLAWQ_ANALYTICS = {
       "pv": 7
     },
     {
-      "name": "CO",
-      "code": "CO",
-      "flag": "🌐",
-      "pct": 0.01,
-      "pv": 6
-    },
-    {
       "name": "EC",
       "code": "EC",
       "flag": "🌐",
-      "pct": 0.008,
-      "pv": 5
+      "pct": 0.009,
+      "pv": 6
+    },
+    {
+      "name": "CO",
+      "code": "CO",
+      "flag": "🌐",
+      "pct": 0.009,
+      "pv": 6
     },
     {
       "name": "TH",
       "code": "TH",
       "flag": "🌐",
-      "pct": 0.007,
+      "pct": 0.006,
       "pv": 4
     },
     {
       "name": "MX",
       "code": "MX",
       "flag": "🌐",
-      "pct": 0.007,
+      "pct": 0.006,
       "pv": 4
     }
   ],
   "by_lang": [
     {
       "lang": "中文 (index)",
-      "pct": 0.049
+      "pct": 0.046
     },
     {
       "lang": "topics/zhipu-glm",
@@ -338,29 +346,29 @@ window.CLAWQ_ANALYTICS = {
     },
     {
       "lang": "topics/model-pricing",
-      "pct": 0.007
+      "pct": 0.006
     },
     {
       "lang": "topics/index",
-      "pct": 0.007
+      "pct": 0.006
     },
     {
       "lang": "entries/en/131",
       "pct": 0.005
     },
     {
-      "lang": "entries/184",
+      "lang": "entries/en/124",
       "pct": 0.005
     },
     {
-      "lang": "entries/175",
+      "lang": "entries/184",
       "pct": 0.005
     }
   ],
   "referrers": [
     {
       "ref": "(direct)",
-      "pv": 604
+      "pv": 652
     },
     {
       "ref": "cynthia-git11.github.io",
